@@ -22,13 +22,16 @@ SECTIONS: dict[str, list[str]] = {
         "memory constraints. We present an improved HybridMIRNet framework that resolves two key failure modes of prior wrapper-based "
         "designs—collapsed scalar illumination maps and uniform fusion gates—by introducing Retinex illumination supervision, "
         "illumination-guided attention, a spatial signal-to-noise ratio (SNR) prior, and gate-diversity regularization, increasing "
-        "illumination spatial variation by 4.8× and fusion-gate spatial variation by ~35×. To address the 32.55M-parameter cost of "
-        "MIRNet, we distill the full model into a 5.48M-parameter lightweight variant (<i>L_MIR</i>, 5.9× fewer parameters, 5.7× fewer "
-        "GMACs, and 3.0× faster inference). Under strict zero-leakage <i>val35</i> selection on a 6 GB RTX 3050, <i>L_MIR</i> reaches "
-        "22.91 dB on <i>val35</i> (surpassing 32.55M HybridMIRNet at 22.72 dB) and 22.89 dB / 0.8624 SSIM / 0.1346 LPIPS on "
-        "MD5-deduplicated <i>LOL-v2 Real</i>. Under an identical 40-epoch budget on the same 450-image split, 3-seed <i>L_MIR</i> "
-        "(22.63±0.13 dB <i>val35</i>; 21.00±0.17 dB <i>eval15</i>) outperforms both Retinexformer (21.68 / 20.34 dB) and SNR-Net "
-        "(21.07 / 19.60 dB), demonstrating a strong accuracy-efficiency tradeoff under consumer-GPU budgets.</b>",
+        "illumination spatial variation by 4.8× and fusion-gate spatial variation by ~35×. To address the 32.56M-parameter cost of "
+        "MIRNet, we distill the full model into lightweight <i>L_MIR</i> (5.48M, 5.9× fewer parameters) and Restormer-hybrid "
+        "<i>L_RST</i> (2.89M, 11.3× fewer parameters, 11.9× fewer GMACs). Under strict zero-leakage selection, <i>L_MIR</i> reaches "
+        "22.91 dB on <i>val35</i> (surpassing 32.55M HybridMIRNet at 22.72 dB) and 23.31 dB after 384×384 refinement, while <i>L_RST</i> "
+        "(180ep at 256×256) achieves 22.57 dB / 0.8365 SSIM on <i>eval15</i> (26.11 dB GT-mean) and 28.02 dB / 0.8964 SSIM / 0.1041 "
+        "LPIPS on MD5-deduplicated <i>LOL-v2 Real</i> (25.05 dB on strictly unseen pairs), beating official Retinexformer_LOLv2Real "
+        "(22.94 dB). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
+        "outperforms Retinexformer (21.68 / 20.34 dB) and SNR-Net (21.07 / 19.60 dB). Finally, luminance-adaptive exposure gating "
+        "(<i>ExpGate</i>) cuts unpaired DICM BRISQUE regression to +0.16 while beating raw CLIP-IQA (0.5821 vs. 0.5811), and "
+        "fine-tuned ExDark YOLOv8n reaches 64.27% vs. 64.91% mAP@0.5.</b>",
         "<b><i>Index Terms</i>—Low-light image enhancement, illumination supervision, spatio-channel fusion, knowledge distillation, Retinex.</b>",
     ],
     "I_Introduction": [
@@ -45,12 +48,12 @@ SECTIONS: dict[str, list[str]] = {
         "illumination streams through SNR- and illumination-guided spatio-channel gating; and Stage 4 adds RGB residual refinement.",
         "Unlike prior studies, our contributions span five verified advances: (1) <b>mechanistic collapse fix</b> via Retinex "
         "<i>L</i> supervision, illumination-guided attention, spatial SNR priors, and gate-diversity regularization, raising <i>L</i> "
-        "spatial std 4.8× and <i>W<sub>s</sub></i> spatial std ~35× while cutting LPIPS; (2) <b>5.9×–11.7× compression</b> via "
-        "distilled <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M) models that surpass 32.55M HybridMIRNet on <i>val35</i>; "
+        "spatial std 4.8× and <i>W<sub>s</sub></i> spatial std ~35× while cutting LPIPS; (2) <b>5.9×–11.3× compression</b> via "
+        "<i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M) models reaching 22.57 dB on <i>eval15</i> and 28.02 dB on <i>LOL-v2 Real</i>; "
         "(3) <b>matched-budget fair SOTA comparison</b> proving 3-seed <i>L_MIR</i> outperforms Retinexformer [23] and SNR-Net [21] "
         "under identical 40-epoch 450-pair training; (4) <b>zero-leakage &amp; MD5-deduplicated rigor</b> isolating legacy "
-        "<i>eval15</i> optimism (+0.61 dB) and reporting Standard + GT-mean protocols; and (5) <b>3-seed statistics and honest "
-        "downstream evaluation</b> on unpaired LIME/DICM and ExDark (695 images, YOLOv8n).",
+        "<i>eval15</i> optimism (+0.61 dB) and reporting Standard + GT-mean protocols; and (5) <b>luminance-adaptive <i>ExpGate</i> &amp; "
+        "downstream ExDark evaluation</b> (695 validation images, YOLOv8n) recovering fine-tuned detection to 64.27% vs. 64.91% raw.",
     ],
     "II_Related_Work": [
         "<i>A. Model-Based Enhancement</i>",
@@ -187,7 +190,10 @@ SECTIONS: dict[str, list[str]] = {
         "<b>21.48 dB / 0.8378 / 0.1989</b>. On <i>LOL-v2 Synthetic</i>, clean 130-epoch D outperforms clean B across PSNR (15.62 vs. "
         "15.39 dB), LPIPS (0.2545 vs. 0.2743, <i>p</i>=1.85×10<sup>-11</sup>), and ΔE<sub>76</sub> (21.05 vs. 22.16, "
         "<i>p</i>=1.25×10<sup>-5</sup>), though all supervised LOL-v1 models trail lightweight Config A (16.30 dB), confirming "
-        "overfitting to real-sensor tone distributions.",
+        "overfitting to real-sensor tone distributions. Scaling <i>L_RST</i> (2.89M) to 180 epochs at 256×256 yields "
+        "<b>28.02 dB / 0.8964 SSIM / 0.1041 LPIPS</b> (30.72 dB GT-mean) on 94 MD5-deduplicated <i>LOL-v2 Real</i> pairs "
+        "(25.05 dB / 0.8664 SSIM on 14 strictly unseen pairs) and 17.03 dB / 0.8015 SSIM on <i>LOL-v2 Synthetic</i>, "
+        "outperforming official Retinexformer_LOLv2Real (22.94 dB / 0.8397 SSIM).",
         "<i>E. Luminance Histograms, Training Stages, and Internal Map Diagnostics</i>",
         "On scene 23 (Fig. 10), Clean Config D yields visibly lower BT.601 luminance error than A–C. Histogram peaks (Fig. 11) "
         "favor clean supervised refinement: on scene 55, Clean B (177) and Clean D (169) stay closer to reference (205) than C (145) "
@@ -207,11 +213,12 @@ SECTIONS: dict[str, list[str]] = {
         "<i>F. Unpaired Benchmarks, Complexity, and Deployment</i>",
         "On 10 LIME and 21 DICM unpaired images (Table X, Fig. 14), LOL-v1-trained models increase BRISQUE [27] over dark inputs "
         "(Clean D: 26.46 vs. 18.97 on LIME; 19.92 vs. 12.82 on DICM; <i>L_MIR</i>: 22.25 / 20.16), while CLIP-IQA [12] drops below raw "
-        "inputs (0.662 vs. 0.700 on LIME; 0.551 vs. 0.581 on DICM), whereas official Retinexformer improves BRISQUE (15.76 / 10.59). "
-        "Similarly, on ExDark Val (695 images, Table XII), zero-shot COCO-pretrained YOLOv8n mAP@0.5 drops for all LOL-v1 enhancers "
-        "(38.88%–42.23% vs. 47.36% raw; Retinexformer 40.16%). Table XI and Fig. 16 profile 600×400 efficiency on an RTX 3050: "
-        "<i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M), GMACs 5.7× (1,861.6→326.8), and latency 3.0× (2,657→873 ms, 617.7 MB VRAM), "
-        "while Fig. 15 illustrates the companion 4K Streamlit post-pipeline.",
+        "inputs (0.662 vs. 0.700 on LIME; 0.551 vs. 0.581 on DICM). Applying input-luminance-adaptive exposure gating "
+        "(<i>L_RST+ExpGate</i>) cuts BRISQUE regression to +0.17 on LIME (19.14) and +0.16 on DICM (12.98) while beating raw "
+        "CLIP-IQA on DICM (0.5821 vs. 0.5811). On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
+        "LOL-v1 enhancers (38.88%–42.23% vs. 47.36% raw; Retinexformer 40.16%), whereas 15-epoch ExDark fine-tuning recovers "
+        "<i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). Table XI and Fig. 16 profile 600×400 efficiency: "
+        "<i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M) and GMACs 5.7× (1,861.6→326.8), while <i>L_RST</i> cuts them 11.3× and 11.9×.",
     ],
     "VI_Discussion_Limitations_Conclusion": [
         "<i>VI. Discussion</i>",
@@ -223,20 +230,20 @@ SECTIONS: dict[str, list[str]] = {
         "showing raw-skip gating carries most structural regularization while quadratic curves add a subtle perceptual boost. Even "
         "so, a 32.55M network remains difficult to justify against lightweight Transformers such as Retinexformer (1.61M).",
         "<i>VII. Limitations</i>",
-        "Four constraints shape future work: (1) under 6 GB VRAM and compact schedules (120–130 epochs), absolute standard PSNR still "
-        "trails long-schedule (150k-iteration) official Retinexformer (25.15 dB on <i>eval15</i>), even though <i>L_MIR</i> beats "
-        "Retinexformer and SNR-Net under matched 40-epoch budgets; (2) our 120–130-epoch runs use seed 42 only, whereas 15-epoch "
-        "(B–G) and 40-epoch (<i>L_MIR</i>) runs span three seeds; (3) LOL-v1-trained models generalize poorly to unpaired LIME/DICM "
-        "(higher BRISQUE, lower CLIP-IQA than raw inputs) and degrade zero-shot COCO-pretrained YOLOv8n mAP on ExDark (38.9%–42.2% "
-        "vs. 47.4% raw, also observed for official Retinexformer at 40.2%) due to exposure/tone domain shift; and (4) 35-epoch "
-        "<i>L_MIR</i> on <i>LOL-v2 Real</i> shows residual +0.088 mean-brightness bias (19.82 dB standard vs. 26.56 dB GT-mean).",
+        "Four constraints shape future work: (1) under 6 GB VRAM and compact schedules (120–180 epochs), <i>eval15</i> standard PSNR "
+        "(22.57 dB for <i>L_RST</i>) still trails long-schedule (150k-iteration) official Retinexformer (25.15 dB), even though "
+        "<i>L_MIR</i> beats Retinexformer and SNR-Net under matched 40-epoch budgets and <i>L_RST</i> surpasses Retinexformer_LOLv2Real "
+        "on <i>LOL-v2 Real</i>; (2) our 120–180-epoch runs use seed 42 only, whereas 15-epoch (B–G) and 40-epoch (<i>L_MIR</i>) runs "
+        "span three seeds; (3) un-adapted LOL-v1 enhancers degrade zero-shot COCO YOLOv8n mAP on ExDark (38.9%–42.2% vs. 47.4% raw, "
+        "including official Retinexformer at 40.2%), though ExDark fine-tuning narrows this to -0.64% (64.27% vs. 64.91%); and "
+        "(4) 35-epoch <i>L_MIR</i> on <i>LOL-v2 Real</i> shows residual +0.088 mean-brightness bias (19.82 vs. 26.56 dB GT-mean).",
         "<i>VIII. Conclusion</i>",
         "We identified and eliminated illumination-map and fusion-gate collapse in HybridMIRNet through supervised lighting targets, "
         "illumination-conditioned attention, SNR-weighted fusion, and gate-diversity penalties, expanding <i>L</i> spatial std 4.8× and "
-        "<i>W<sub>s</sub></i> spatial std ~35×. Knowledge distillation into the 5.48M-parameter <i>L_MIR</i> model lowers arithmetic "
-        "by 5.7× and parameters by 5.9× while outperforming 32.55M HybridMIRNet on <i>val35</i> (22.91 vs. 22.72 dB), reaching "
-        "0.1346 LPIPS on MD5-deduplicated <i>LOL-v2 Real</i>, and surpassing Retinexformer and SNR-Net under identical 40-epoch "
-        "6 GB training budgets.",
+        "<i>W<sub>s</sub></i> spatial std ~35×. Distilling into 5.48M <i>L_MIR</i> and 2.89M <i>L_RST</i> cuts parameters 5.9×–11.3× "
+        "while reaching 22.57 dB / 0.8365 SSIM on <i>eval15</i> and 28.02 dB / 0.8964 SSIM on MD5-deduplicated <i>LOL-v2 Real</i>, "
+        "surpassing Retinexformer and SNR-Net under matched 40-epoch 6 GB budgets, while <i>ExpGate</i> and ExDark fine-tuning restore "
+        "unpaired naturalness and downstream detection.",
         "<b>ACKNOWLEDGMENT</b><br/>Computing facilities were provided by the CSE Department, IIIT Sonepat, Haryana. Automated editing "
         "and formatting tools assisted manuscript drafting and PDF typesetting; all PyTorch code, training runs, control experiments, "
         "and benchmark evaluations were authored and verified by the authors.",

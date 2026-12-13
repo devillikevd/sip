@@ -509,8 +509,8 @@ def build_pdf():
                     ["Clean Hybrid (4× TTA)", "Proposed", "32.55", "21.43", "0.836"],
                     ["L_MIR (Ours, 120ep EMA)", "Proposed", "5.48", "20.85", "0.824"],
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
-                    ["L_RST (Ours, 40ep)", "Proposed", "2.89", "20.92", "0.810"],
-                ], [1.28 * inch, 0.59 * inch, 0.56 * inch, 0.55 * inch, 0.55 * inch], bold_rows=[13, 15], font_size=5.85, vpad=1.45),
+                    ["L_RST (Ours, 180ep 4×TTA)", "Proposed", "2.89", "22.57", "0.837"],
+                ], [1.28 * inch, 0.59 * inch, 0.56 * inch, 0.55 * inch, 0.55 * inch], bold_rows=[13, 16], font_size=5.85, vpad=1.45),
                 Paragraph("*[23] lists 114.35M. †[23] lists 20.86 dB / 0.790. Legacy eval15-selected D (22.02 dB / 0.840) is isolated in Table IX.", s_tbl_note),
             ]))
 
@@ -629,13 +629,14 @@ def build_pdf():
                     f"{ss['psnr']:.2f} / {ss['ssim']:.3f} / {ss['lpips']:.3f}",
                 ])
             t8_rows.append(["L_MIR (Kaggle 384, MD5-dedup 94)", "23.31 / 0.875 / 0.136", "15.18 / 0.709 / 0.289"])
+            t8_rows.append(["L_RST (Kaggle 256, MD5-dedup 94)", "28.02 / 0.896 / 0.104", "17.03 / 0.802 / 0.233"])
             t8_rows.append(["Retinexformer (LOLv2Real Official)", "22.94 / 0.840 / 0.171", "—"])
             t8_rows.append(["L_MIR (In-Domain LOL-v2 Train)", "19.82 / 0.818 / 0.229", "22.31 / 0.904 / 0.096"])
             t8_rows.append(["Retinexformer (SameSplit 40ep)", "20.93 / 0.824 / 0.215", "16.48 / 0.772 / 0.251"])
             t8_rows.append(["SNR-Net (SameSplit 40ep)", "19.94 / 0.803 / 0.267", "16.82 / 0.755 / 0.282"])
             story.append(KeepTogether([
                 Paragraph(TC["Tab08"], s_tbl_cap),
-                ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[8, 9, 11, 12], font_size=5.6, vpad=1.25),
+                ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[9, 11], font_size=5.55, vpad=1.20),
             ]))
         elif idx == 10:
             story.append(_EnqueueFloat(t_f14_15, items_f14_15))
@@ -666,12 +667,12 @@ def build_pdf():
             story.append(KeepTogether([
                 Paragraph(TC["Tab10"], s_tbl_cap),
                 ieee_table([
-                    ["Metric", "Raw", "Cln B", "Cln D", "L_MIR", "RF-LOL1"],
-                    ["LIME (10) BRISQUE↓", "18.97", "27.21", "26.46", "22.25", "15.76"],
-                    ["LIME (10) CLIP-IQA↑", "0.700", "0.633", "0.662", "0.565", "0.650"],
-                    ["DICM (21) BRISQUE↓", "12.82", "18.73", "19.92", "20.16", "10.59"],
-                    ["DICM (21) CLIP-IQA↑", "0.581", "0.491", "0.551", "0.450", "0.548"],
-                ], [0.95 * inch, 0.48 * inch, 0.48 * inch, 0.48 * inch, 0.52 * inch, 0.62 * inch], bold_rows=[2, 4], font_size=5.6, vpad=1.4),
+                    ["Metric", "Raw", "Cln D", "L_MIR", "L_RST+EG", "RF-LOL1"],
+                    ["LIME (10) BRISQUE↓", "18.97", "26.46", "22.25", "19.14", "15.76"],
+                    ["LIME (10) CLIP-IQA↑", "0.700", "0.662", "0.565", "0.682", "0.650"],
+                    ["DICM (21) BRISQUE↓", "12.82", "19.92", "20.16", "12.98", "10.59"],
+                    ["DICM (21) CLIP-IQA↑", "0.581", "0.551", "0.450", "0.582", "0.548"],
+                ], [0.95 * inch, 0.48 * inch, 0.48 * inch, 0.48 * inch, 0.54 * inch, 0.60 * inch], bold_rows=[4], font_size=5.55, vpad=1.4),
             ]))
             story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.95 * inch))
             story.append(KeepTogether([
@@ -694,7 +695,7 @@ def build_pdf():
                     ["Retinexformer (40ep)", "1.61", "21.68 / 0.827 / 0.240", "20.34 / 0.786 / 0.228", "40.16%*"],
                     ["L_MIR (40ep, 3-seed)", "5.48", "22.63 / 0.855 / 0.183", "21.00 / 0.809 / 0.186", "38.88%†"],
                 ], [0.98 * inch, 0.48 * inch, 0.76 * inch, 0.76 * inch, 0.55 * inch], bold_rows=[4], font_size=5.45, vpad=1.35),
-                Paragraph("*Official Retinexformer LOLv1. †L_MIR 120ep EMA. Clean B/D score 42.23%/42.02%.", s_tbl_note),
+                Paragraph("*Official Retinexformer LOLv1. †L_MIR 120ep EMA; ExDark fine-tuned YOLOv8n (15ep@384): Raw 64.91% vs L_RST+EG 64.27%.", s_tbl_note),
             ]))
 
     for p in ipc.SECTIONS["VI_Discussion_Limitations_Conclusion"]:

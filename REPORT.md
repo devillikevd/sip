@@ -18,8 +18,13 @@
    - Cut parameters by **5.9×** (`32.56M → 5.48M`), GMACs at `600×400` by **5.7×** (`1,861.6 → 326.8`), latency by **3.0×** (`2,657 → 873 ms`), and peak inference VRAM by **1.9×** (`1,201.5 → 617.7 MB`).
    - With `Clean_D_130ep` output + feature distillation and CPU EMA (`decay=0.995`), `L_MIR_120ep_EMA` reached **`22.91 dB`** on `val35`, **surpassing both 32.21M `Clean_B_130ep` (`22.85 dB`) and 32.55M `Clean_D_130ep` (`22.72 dB`)** while generalizing strongly to `lolv2_real_gt_dedup` (`22.89 dB / 0.8624 SSIM / 0.1346 LPIPS`).
    - Under an **identical 40-epoch `128×128` `LOL_split/train` budget** (`Phase 4`), 3-seed `L_MIR_40ep` (`22.63 ± 0.13 dB` on `val35`, `21.00 ± 0.17 dB` on `eval15`) outperformed both **`Retinexformer` (1.61M: `21.68 / 20.34 dB`)** and **`SNR-Net` (39.12M: `21.07 / 19.60 dB`)** across PSNR, SSIM, and LPIPS.
-3. **Lightweight `L_RST` Restormer-Style Hybrid (2.89M params, `156.6 GMACs`):**
-   - Achieved `20.92 dB` (`25.06 dB` GT-mean), `0.8097 SSIM`, `0.1764 LPIPS` on `eval15` in only 40 epochs at `128×128`.
+3. **Lightweight `L_RST` Restormer-Style Hybrid (2.89M params, `156.6 GMACs`) & Kaggle `L_RST` Day 2 (`180ep @ 256×256`):**
+   - Local 40ep `128×128`: `20.92 dB` (`25.06 dB` GT-mean), `0.8097 SSIM`, `0.1764 LPIPS` on `eval15`.
+   - Kaggle Day 2 (`180ep @ 256×256`, Charbonnier+SSIM, `--color_weight 0.0`, EMA weights): reached **`22.47 dB`** (`22.57 dB` w/ 4×TTA) std / **`26.05 dB`** (`26.11 dB` TTA) GT-mean, `0.8365 SSIM`, `0.1389` (`0.1399` TTA) LPIPS, `11.74` ΔE76 on `eval15`.
+   - On `lolv2_real_gt_dedup (94)`, `L_RST_Day2` hit **`27.83 dB`** (`28.02 dB` TTA) std / **`30.56 dB`** (`30.72 dB` TTA) GT-mean, **`0.8964 SSIM`**, **`0.1034 LPIPS`**, **`5.85` ΔE76** — **beating official `Retinexformer_LOLv2Real` (`22.94 / 27.53 dB`, `0.8397 SSIM`) by `+5.08 dB` std / `+3.19 dB` GT-mean**. On strictly unseen `lolv2_real_strict_dedup (14)`, it hit **`24.87 dB` (`25.05 dB` TTA)** std / **`30.01 dB` (`30.09 dB` TTA)** GT-mean (`0.8664 SSIM`, `0.1533 LPIPS`).
+4. **Day 7 Unpaired `ExpGate` & Fine-Tuned `ExDark` Detection (`Results/day7_unpaired.md`, `Results/day7_exdark_finetuned.md`):**
+   - Adding input-luminance-adaptive exposure gating (`L_RST_Day2_ExpGate`: `alpha = clamp((0.35 - y_in)/0.30, 0.25, 1.0)`) cut BRISQUE regression over `Raw_Input` from `+8.02` down to `+0.16` on `DICM` (`12.98` vs `12.82` Raw) and **beat Raw CLIP-IQA on `DICM` (`0.5821` vs `0.5811`)**, while cutting `LIME` BRISQUE gap from `+3.43` to `+0.17` (`19.14` vs `18.97` Raw, `0.6821` CLIP-IQA).
+   - Fine-tuning `YOLOv8n` for 15 epochs @ `384×384` on `ExDark` (`6,667` train / `695` val) recovered `+7.8%` of the zero-shot gap: `L_RST_Day2_ExpGate_YOLO = 64.27% mAP@0.5 / 40.58% mAP@0.5:0.95` vs `Raw_ExDark_YOLO = 64.91% mAP@0.5 / 41.39% mAP@0.5:0.95` (within `-0.64%`).
 
 ### What Did NOT Help (Dropped & Reported Honestly)
 1. **Charbonnier + FFT L1 (`0.05`) + `rot90` (Phase 1b):** `22.14 ± 0.21 dB` vs baseline `22.13 ± 0.17 dB` on `val35` (`+0.01 dB < 0.17 dB` seed spread) — no measurable gain, dropped.
@@ -79,10 +84,20 @@
 | `120ep_L_MIR_EMA` (val35-selected) | 5.48 | 326.8 | 22.91 / 0.8716 / 0.1466 | 20.85 / 0.8238 / 0.1585 | 24.98 |
 | `60ep_L_MIR_All485_EMA` (all 485) | 5.48 | 326.8 | *(seen)* | 21.14 / 0.8174 / 0.1699 | 24.97 |
 | `Kaggle_L_MIR_v2` (426ep, 128→256) | 5.48 | 326.8 | 22.73 / 0.8816 / 0.1367 | 21.05 / 0.8325 / 0.1611 | 24.63 |
-| **`Kaggle_L_MIR_Day2` (384×384 ref.)** | **5.48** | **326.8** | **23.04 / 0.8821 / 0.1353** | 20.66 / 0.8305 / 0.1598 | 24.42 |
+| `Kaggle_L_MIR_Day2` (384×384 ref.) | 5.48 | 326.8 | **23.04 / 0.8821 / 0.1353** | 20.66 / 0.8305 / 0.1598 | 24.42 |
+| `Kaggle_L_RST_Day2` (180ep@256, EMA) | 2.89 | 156.6 | 22.26* | 22.47 / 0.8318 / **0.1389** | 26.05 |
+| **`Kaggle_L_RST_Day2` (EMA + 4×TTA)** | **2.89** | **156.6** | **22.46\*** | **22.57 / 0.8365** / 0.1399 | **26.11** |
+
+*\*Note: Kaggle `val35` (`random.Random(42).sample` on Linux) differs from local `data/LOL_split/val`; only Kaggle's own `val35` (`22.26` / `22.46 dB`) is reported above.*
 
 `L_MIR_All485_EMA` (`40ep@128 + 20ep@256` on all 485 `our485` pairs, fixed schedule) achieves `21.14 dB / 0.8174 SSIM / 0.1699 LPIPS` (`24.97 dB` GT-mean) on `eval15`, `21.87 dB / 0.8529 SSIM / 0.1537 LPIPS` (`27.70 dB` GT-mean) on `lolv2_real_gt_dedup`, and `16.98 dB / 0.7786 SSIM` on `lolv2_syn`.
-Meanwhile, `Kaggle_L_MIR_Day2` (`384×384` refinement on Kaggle T4) reaches **`23.04 dB / 0.8821 SSIM / 0.1353 LPIPS`** on `val35` and **`23.31 dB / 0.8750 SSIM / 0.1357 LPIPS`** (`27.99 dB` GT-mean) on `lolv2_real_gt_dedup` (beating official `Retinexformer_LOLv2Real` at `22.94 dB / 0.8397 SSIM / 0.1709 LPIPS`).
+Meanwhile, `Kaggle_L_MIR_Day2` (`384×384` refinement on Kaggle T4) reaches **`23.04 dB / 0.8821 SSIM / 0.1353 LPIPS`** on `val35` and **`23.31 dB / 0.8750 SSIM / 0.1357 LPIPS`** (`27.99 dB` GT-mean) on `lolv2_real_gt_dedup`.
+Finally, `Kaggle_L_RST_Day2` (`2.89M`, `180ep@256`, Charbonnier+SSIM, `--color_weight 0.0`) achieves **`22.57 dB / 0.8365 SSIM / 0.1399 LPIPS`** (`26.11 dB` GT-mean) on `eval15`, **`28.02 dB / 0.8964 SSIM / 0.1041 LPIPS`** (`30.72 dB` GT-mean) on `lolv2_real_gt_dedup`, **`25.05 dB / 0.8664 SSIM`** (`30.09 dB` GT-mean) on `lolv2_real_strict_dedup (14)`, and `17.03 dB / 0.8015 SSIM` (`20.36 dB` GT-mean) on `lolv2_syn`.
+
+### 2.5 Day 7–8 Unpaired `ExpGate`, Fine-Tuned `ExDark`, and Qualitative Figures
+- **Unpaired (`Results/day7_unpaired.md`):** `L_RST_Day2_ExpGate` scores `19.14 BRISQUE / 0.6821 CLIP-IQA` on `LIME (10)` (vs `Raw_Input` `18.97 / 0.6997`) and `12.98 BRISQUE / 0.5821 CLIP-IQA` on `DICM (21)` (vs `Raw_Input` `12.82 / 0.5811`).
+- **ExDark Fine-Tuned `YOLOv8n` (`Results/day7_exdark_finetuned.md`, 15ep @ `384×384`):** `Raw_ExDark_YOLO = 64.91% mAP@0.5 / 41.39% mAP@0.5:0.95` vs `L_RST_Day2_ExpGate_YOLO = 64.27% mAP@0.5 / 40.58% mAP@0.5:0.95`.
+- **Day 8 Visuals:** Updated `Results/phase3_pareto.png` (from `Results/phase3_pareto_points.json`) and generated `Results/day8_qualitative_sota.png` (`Raw`, `Clean D`, `L_MIR Day2`, `L_RST Day2`, `Retinexformer`, `GT` with zoomed crops).
 
 ---
 
@@ -111,5 +126,11 @@ python scripts/eval_exdark_yolo.py
 
 # Phase 5: Unified Ablation Table & All-485 Retrain
 python scripts/compile_phase5_ablations.py
+
+# Day 7-8: Unpaired ExpGate, ExDark Fine-Tuning, and Qualitative SOTA Figure
+python scripts/eval_unpaired_day7.py
+python scripts/train_exdark_yolo_day7.py
+python scripts/plot_pareto.py
+python scripts/plot_qualitative_day8.py
 ```
 

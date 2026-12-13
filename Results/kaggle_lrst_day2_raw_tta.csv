@@ -1,0 +1,5 @@
+model,config,split,n_images,protocol,psnr,ssim,lpips,de76,bright_err,abs_bright_err
+L_RST_Day2_Raw_TTA,L_RST,val35,35,standard,25.919,0.8984,0.1094,6.8117,-0.0212,0.03515
+L_RST_Day2_Raw_TTA,L_RST,val35,35,gt_mean,28.7261,0.9025,0.1066,5.2728,-0.00067,0.00067
+L_RST_Day2_Raw_TTA,L_RST,eval15,15,standard,21.0989,0.8325,0.1439,13.003,-0.0166,0.08096
+L_RST_Day2_Raw_TTA,L_RST,eval15,15,gt_mean,25.9369,0.8555,0.1343,8.8978,-0.00095,0.00095

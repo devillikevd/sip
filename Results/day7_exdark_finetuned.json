@@ -1,0 +1,12 @@
+[
+  {
+    "model": "Raw_ExDark_YOLO",
+    "mAP50": 64.91,
+    "mAP50_95": 41.39
+  },
+  {
+    "model": "L_RST_Day2_ExpGate_YOLO",
+    "mAP50": 64.27,
+    "mAP50_95": 40.58
+  }
+]

@@ -1,0 +1,11 @@
+model,config,split,n_images,protocol,psnr,ssim,lpips,de76,bright_err,abs_bright_err
+L_RST_Day2_Raw,L_RST,val35,35,standard,25.847,0.8932,0.1108,6.8922,-0.02002,0.03492
+L_RST_Day2_Raw,L_RST,val35,35,gt_mean,28.5998,0.8971,0.108,5.3949,-0.00065,0.00065
+L_RST_Day2_Raw,L_RST,eval15,15,standard,20.8592,0.8272,0.1431,13.2284,-0.01722,0.08376
+L_RST_Day2_Raw,L_RST,eval15,15,gt_mean,25.8661,0.8505,0.1329,8.9869,-0.00098,0.00098
+L_RST_Day2_Raw,L_RST,lolv2_real_gt_dedup,94,standard,27.9696,0.8901,0.104,6.033,0.00504,0.02543
+L_RST_Day2_Raw,L_RST,lolv2_real_gt_dedup,94,gt_mean,30.4966,0.8965,0.102,4.7875,-0.00022,0.00022
+L_RST_Day2_Raw,L_RST,lolv2_real_strict_dedup,14,standard,24.4732,0.8558,0.1562,9.986,0.04224,0.05569
+L_RST_Day2_Raw,L_RST,lolv2_real_strict_dedup,14,gt_mean,30.0255,0.8851,0.1489,6.1806,-0.00012,0.00012
+L_RST_Day2_Raw,L_RST,lolv2_syn,100,standard,16.9506,0.7966,0.2366,18.8887,-0.01468,0.09948
+L_RST_Day2_Raw,L_RST,lolv2_syn,100,gt_mean,20.0395,0.8266,0.2285,15.327,-0.01565,0.01565

@@ -1,0 +1,58 @@
+[
+  {
+    "model": "Raw_Input",
+    "dataset": "LIME",
+    "n": 10,
+    "brisque": 18.97,
+    "clip_iqa": 0.6997
+  },
+  {
+    "model": "Raw_Input",
+    "dataset": "DICM",
+    "n": 21,
+    "brisque": 12.82,
+    "clip_iqa": 0.5811
+  },
+  {
+    "model": "L_MIR_Day2_EMA",
+    "dataset": "LIME",
+    "n": 10,
+    "brisque": 21.67,
+    "clip_iqa": 0.6433
+  },
+  {
+    "model": "L_MIR_Day2_EMA",
+    "dataset": "DICM",
+    "n": 21,
+    "brisque": 20.13,
+    "clip_iqa": 0.5059
+  },
+  {
+    "model": "L_RST_Day2",
+    "dataset": "LIME",
+    "n": 10,
+    "brisque": 22.4,
+    "clip_iqa": 0.6378
+  },
+  {
+    "model": "L_RST_Day2",
+    "dataset": "DICM",
+    "n": 21,
+    "brisque": 20.84,
+    "clip_iqa": 0.478
+  },
+  {
+    "model": "L_RST_Day2_ExpGate",
+    "dataset": "LIME",
+    "n": 10,
+    "brisque": 19.14,
+    "clip_iqa": 0.6821
+  },
+  {
+    "model": "L_RST_Day2_ExpGate",
+    "dataset": "DICM",
+    "n": 21,
+    "brisque": 12.98,
+    "clip_iqa": 0.5821
+  }
+]
