@@ -99,7 +99,7 @@ Finally, `Kaggle_L_RST_Day2` (`2.89M`, `180ep@256`, Charbonnier+SSIM, `--color_w
 
 ### 2.5 Extended `L_RST` Scaling (`Day 3`, `LOL-v2 Syn`, `All-485 @ 384×384` + `8× TTA`)
 - **`LOL-v2 Real` (94 MD5-dedup, `L_RST_All485_384_Polish` + `8× TTA`):** Reaches **`30.58 dB` std / `32.10 dB` GT-Mean | `0.9075` SSIM (`0.9106` GT-Mean) | `0.0880` LPIPS | `4.41` ΔE76** (`3.79` GT-Mean), surpassing `HVI-CIDNet` (CVPR 2025: `23.90 / 28.39 dB`, `0.8705 SSIM`) and `Retinexformer_LOLv2Real` (`22.94 / 27.53 dB`). On strictly unseen `lolv2_real_strict_dedup (14)`, it achieves **`25.84 dB` std / `31.03 dB` GT-Mean | `0.8814` SSIM | `0.1352` LPIPS**.
-- **`LOL-v2 Synthetic` (100 unseen, `L_RST_Syn_Raw_8TTA`):** Reaches **`25.66 dB` std / `29.11 dB` GT-Mean | `0.9404` SSIM (`0.9495` GT-Mean) | `0.0507` LPIPS | `7.31` ΔE76**, outperforming official `Retinexformer_LOLv2Syn` in SSIM (`0.9404` vs `0.9287`) and GT-Mean PSNR (`29.11` vs `29.03 dB`).
+- **`LOL-v2 Synthetic` (100 unseen, `L_RST_Syn_Polish` + `8× TTA`):** Reaches **`25.84 dB` std / `29.41 dB` GT-Mean | `0.9413` SSIM (`0.9502` GT-Mean) | `0.0485` LPIPS | `7.18` ΔE76**, outperforming official `Retinexformer_LOLv2Syn` across **every metric** (`25.67 / 29.03 dB`, `0.9287` SSIM).
 - **`eval15` (15, `All-485 @ 384×384` + `8× TTA`):** Reaches **`23.08 dB` std (`23.10 dB` at Ep 40) / `26.74 dB` GT-Mean | `0.8473` SSIM (`0.8650` GT-Mean) | `0.1279` LPIPS (`0.1239` GT-Mean)**.
 
 ### 2.6 Day 7–8 Unpaired `ExpGate`, Fine-Tuned `ExDark`, and Qualitative Figures
