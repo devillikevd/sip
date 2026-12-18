@@ -644,8 +644,8 @@ SAMPLE_LOW_DIR = ROOT_DIR / "baseline_results" / "samples" / "low"
 RESULTS_DIR = ROOT_DIR / "Results" / "ui_outputs"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-CONFIG_COLORS = {"A": "#F4D03F", "B": "#5DADE2", "C": "#58D68D", "D": "#E74C3C"}
-CONFIG_ICONS  = {"A": "💡", "B": "🔬", "C": "⚡", "D": "🚀"}
+CONFIG_COLORS = {"L_RST": "#9B59B6", "L_MIR": "#1ABC9C", "A": "#F4D03F", "B": "#5DADE2", "C": "#58D68D", "D": "#E74C3C"}
+CONFIG_ICONS  = {"L_RST": "✨", "L_MIR": "⚡", "A": "💡", "B": "🔬", "C": "⚡", "D": "🚀"}
 
 HISTORY_KEY = "enhancement_history"
 MAX_HISTORY = 10
@@ -1076,12 +1076,26 @@ tr:hover td { background: rgba(255, 255, 255, 0.08); }
 # Helpers
 # ──────────────────────────────────────────────────────────
 def _default_ckpt_for_config(cfg: str) -> Optional[str]:
-    """Resolve the best available trained checkpoint for Config A/B/C/D."""
-    for cand in (
-        ROOT_DIR / "experiments" / f"clean_{cfg}_130ep" / "checkpoints" / "best_model.pth",
-        ROOT_DIR / "experiments" / f"config_{cfg}" / "checkpoints" / "best_model.pth",
-        ROOT_DIR / "experiments" / f"ablation_{cfg}_15ep" / "checkpoints" / "best_model.pth",
-    ):
+    """Resolve the best available trained checkpoint for L_RST/L_MIR/A/B/C/D."""
+    cands = []
+    if cfg == "L_RST":
+        cands = [
+            ROOT_DIR / "experiments" / "colab_lrst_all485_400" / "best_ema_model.pth",
+            ROOT_DIR / "experiments" / "local_lrst_384_polish" / "checkpoints" / "best_model.pth",
+            ROOT_DIR / "experiments" / "kaggle_outputs_lrst_day3" / "sip1" / "experiments" / "kaggle_lrst_day3_256" / "checkpoints" / "best_model.pth",
+        ]
+    elif cfg == "L_MIR":
+        cands = [
+            ROOT_DIR / "experiments" / "kaggle_outputs_day2" / "sip1" / "experiments" / "kaggle_lmir_day2_384" / "checkpoints" / "best_ema_model.pth",
+            ROOT_DIR / "experiments" / "p3_lmir_s2_256" / "checkpoints" / "best_ema_model.pth",
+        ]
+    else:
+        cands = [
+            ROOT_DIR / "experiments" / f"clean_{cfg}_130ep" / "checkpoints" / "best_model.pth",
+            ROOT_DIR / "experiments" / f"config_{cfg}" / "checkpoints" / "best_model.pth",
+            ROOT_DIR / "experiments" / f"ablation_{cfg}_15ep" / "checkpoints" / "best_model.pth",
+        ]
+    for cand in cands:
         if cand.is_file():
             return str(cand)
     return None
@@ -1090,15 +1104,25 @@ def _default_ckpt_for_config(cfg: str) -> Optional[str]:
 @st.cache_resource(max_entries=1, show_spinner="Loading model weights…")
 def load_model(config: str, checkpoint_path: Optional[str], device_str: str):
     device = torch.device(device_str)
-    model = build_ablation_model(config).to(device).eval()
+    ckpt = None
+    model_kwargs = {}
     loaded_ckpt = None
     if checkpoint_path and Path(checkpoint_path).is_file():
         ckpt = torch.load(checkpoint_path, map_location=device, weights_only=False)
-        sd = (
-            ckpt["model_state_dict"]
-            if isinstance(ckpt, dict) and "model_state_dict" in ckpt
-            else ckpt
-        )
+        if isinstance(ckpt, dict) and isinstance(ckpt.get("args"), dict):
+            cargs = ckpt["args"]
+            if config.upper() in ("D", "F", "G", "L_MIR", "L_RST"):
+                for k in ("use_illum_attn", "use_snr_prior", "color_space"):
+                    if k in cargs:
+                        model_kwargs[k] = cargs[k]
+    model = build_ablation_model(config, **model_kwargs).to(device).eval()
+    if ckpt is not None:
+        if "ema" in Path(checkpoint_path).name.lower() and isinstance(ckpt, dict) and ckpt.get("ema_state_dict") is not None:
+            sd = ckpt["ema_state_dict"]
+        elif isinstance(ckpt, dict) and "model_state_dict" in ckpt:
+            sd = ckpt["model_state_dict"]
+        else:
+            sd = ckpt
         model.load_state_dict(sd)
         loaded_ckpt = checkpoint_path
     total_params = sum(p.numel() for p in model.parameters())
@@ -2033,17 +2057,23 @@ def render_sidebar():
         st.subheader("🧠 Model Architecture")
         config = st.selectbox(
             "Select Configuration",
-            options=["D", "B", "A", "C"],
-            format_func=lambda k: f"{CONFIG_ICONS[k]} Config {k}",
-            help="D = Full Hybrid (best quality) | B = Baseline MIRNet | A = Illumination only | C = MIRNet + Illum",
+            options=["L_RST", "L_MIR", "D", "B", "A", "C"],
+            format_func=lambda k: f"{CONFIG_ICONS.get(k, '🚀')} {k}" if k.startswith("L_") else f"{CONFIG_ICONS[k]} Config {k}",
+            help="L_RST = Best 2.89M Restormer-Hybrid | L_MIR = 5.48M Distilled | D = Full Hybrid (32.55M) | B = Baseline MIRNet",
         )
         col_badge, _ = st.columns([3, 1])
         with col_badge:
             clr = CONFIG_COLORS[config]
+            desc = CONFIG_DESCRIPTIONS.get(
+                config,
+                "Lightweight Restormer-Hybrid (2.89M) with Retinex Illumination, SNR Prior & AFF (30.58 dB LOL-v2 Real)"
+                if config == "L_RST"
+                else "Lightweight Distilled HybridMIRNet (5.48M, 5.9× compressed)",
+            )
             st.markdown(
                 f'<div style="border-left:3px solid {clr};padding:6px 10px;'
                 f'background:#161b22;border-radius:4px;font-size:12px;color:#cdd9e5">'
-                f"{CONFIG_DESCRIPTIONS[config]}</div>",
+                f"{desc}</div>",
                 unsafe_allow_html=True,
             )
         use_tta = st.checkbox(
