@@ -31,7 +31,7 @@ SECTIONS: dict[str, list[str]] = {
         "strictly unseen pairs, beating HVI-CIDNet and Retinexformer_LOLv2Real), and <b>25.84 dB / 0.9413 SSIM / 0.0485 LPIPS</b> "
         "on <i>LOL-v2 Synthetic</i> (29.41 dB GT-mean, beating Retinexformer_LOLv2Syn across all metrics). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
         "outperforms Retinexformer (21.68 / 20.34 dB) and SNR-Net (21.07 / 19.60 dB). Finally, luminance-adaptive exposure gating "
-        "(<i>ExpGate</i>) cuts unpaired DICM BRISQUE regression to +0.16 while beating raw CLIP-IQA (0.5821 vs. 0.5811), and "
+        "(<i>ExpGate</i>) beats raw and Retinexformer CLIP-IQA on both LIME (0.7084) and DICM (0.6115), and "
         "fine-tuned ExDark YOLOv8n reaches 64.27% vs. 64.91% mAP@0.5.</b>",
         "<b><i>Index Terms</i>—Low-light image enhancement, illumination supervision, spatio-channel fusion, knowledge distillation, Retinex.</b>",
     ],
@@ -216,8 +216,9 @@ SECTIONS: dict[str, list[str]] = {
         "On 10 LIME and 21 DICM unpaired images (Table X, Fig. 14), LOL-v1-trained models increase BRISQUE [27] over dark inputs "
         "(Clean D: 26.46 vs. 18.97 on LIME; 19.92 vs. 12.82 on DICM; <i>L_MIR</i>: 22.25 / 20.16), while CLIP-IQA [12] drops below raw "
         "inputs (0.662 vs. 0.700 on LIME; 0.551 vs. 0.581 on DICM). Applying input-luminance-adaptive exposure gating "
-        "(<i>L_RST+ExpGate</i>) cuts BRISQUE regression to +0.17 on LIME (19.14) and +0.16 on DICM (12.98) while beating raw "
-        "CLIP-IQA on DICM (0.5821 vs. 0.5811). On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
+        "(<i>L_RST+ExpGate</i>) cuts BRISQUE regression over raw inputs (+1.90 on LIME: 20.87; +1.25 on DICM: 14.07) while "
+        "<b>beating both raw and Retinexformer CLIP-IQA on LIME (0.7084 vs. 0.6997 / 0.6497) and DICM (0.6115 vs. 0.5811 / 0.5480)</b>. "
+        "On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
         "LOL-v1 enhancers (38.88%–42.23% vs. 47.36% raw; Retinexformer 40.16%), whereas 15-epoch ExDark fine-tuning recovers "
         "<i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). Table XI and Fig. 16 profile 600×400 efficiency: "
         "<i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M) and GMACs 5.7× (1,861.6→326.8), while <i>L_RST</i> cuts them 11.3× and 11.9×.",
@@ -286,7 +287,7 @@ FIG_CAPTIONS: dict[str, str] = {
         "HybridMIRNet, and reference."
     ),
     "Fig09": (
-        "Fig. 9. Zoomed regions of images 111 and 79 comparing Raw input, Configs A–D, and ground-truth reference."
+        "Fig. 9. Qualitative SOTA comparison with zoomed regions comparing Raw input, Clean D, L_MIR Day 2, L_RST Day 2, Retinexformer, and GT."
     ),
     "Fig10": (
         "Fig. 10. BT.601 luminance (top), absolute luminance error (middle), and histograms (bottom) for scene 23 across Configs A–D."

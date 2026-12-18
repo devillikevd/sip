@@ -369,7 +369,7 @@ def build_pdf():
         ("paper_figures/ieee_v2/fig07_lol_zoom_fixed.png", FC["Fig08"], 4.95 * inch),
     ])
     t_f09, items_f09 = make_top_template(doc, "Top_F09", [
-        ("paper_figures/ieee_v2/fig7_dual_roi_clean.png", FC["Fig09"], 3.55 * inch),
+        ("Results/day8_qualitative_sota.png", FC["Fig09"], 3.55 * inch),
     ])
     t_f10_11, items_f10_11 = make_top_template(doc, "Top_F10_11", [
         ("paper_figures/ieee_v2/fig08_luminance_decomp.png", FC["Fig10"], 2.88 * inch),
@@ -668,10 +668,10 @@ def build_pdf():
                 Paragraph(TC["Tab10"], s_tbl_cap),
                 ieee_table([
                     ["Metric", "Raw", "Cln D", "L_MIR", "L_RST+EG", "RF-LOL1"],
-                    ["LIME (10) BRISQUE↓", "18.97", "26.46", "22.25", "19.14", "15.76"],
-                    ["LIME (10) CLIP-IQA↑", "0.700", "0.662", "0.565", "0.682", "0.650"],
-                    ["DICM (21) BRISQUE↓", "12.82", "19.92", "20.16", "12.98", "10.59"],
-                    ["DICM (21) CLIP-IQA↑", "0.581", "0.551", "0.450", "0.582", "0.548"],
+                    ["LIME (10) BRISQUE↓", "18.97", "26.46", "22.25", "20.87", "15.76"],
+                    ["LIME (10) CLIP-IQA↑", "0.700", "0.662", "0.565", "0.708", "0.650"],
+                    ["DICM (21) BRISQUE↓", "12.82", "19.92", "20.16", "14.07", "10.59"],
+                    ["DICM (21) CLIP-IQA↑", "0.581", "0.551", "0.450", "0.612", "0.548"],
                 ], [0.95 * inch, 0.48 * inch, 0.48 * inch, 0.48 * inch, 0.54 * inch, 0.60 * inch], bold_rows=[4], font_size=5.55, vpad=1.4),
             ]))
             story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.95 * inch))
