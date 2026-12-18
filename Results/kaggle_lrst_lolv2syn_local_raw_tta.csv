@@ -1,0 +1,3 @@
+model,config,split,n_images,protocol,psnr,ssim,lpips,de76,bright_err,abs_bright_err
+L_RST_Syn_Raw_TTA,L_RST,lolv2_syn,100,standard,25.6073,0.94,0.051,7.3272,-8e-05,0.04732
+L_RST_Syn_Raw_TTA,L_RST,lolv2_syn,100,gt_mean,29.0676,0.949,0.0475,5.128,-0.00209,0.00209

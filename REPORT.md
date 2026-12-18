@@ -86,7 +86,10 @@
 | `Kaggle_L_MIR_v2` (426ep, 128→256) | 5.48 | 326.8 | 22.73 / 0.8816 / 0.1367 | 21.05 / 0.8325 / 0.1611 | 24.63 |
 | `Kaggle_L_MIR_Day2` (384×384 ref.) | 5.48 | 326.8 | **23.04 / 0.8821 / 0.1353** | 20.66 / 0.8305 / 0.1598 | 24.42 |
 | `Kaggle_L_RST_Day2` (180ep@256, EMA) | 2.89 | 156.6 | 22.26* | 22.47 / 0.8318 / **0.1389** | 26.05 |
-| **`Kaggle_L_RST_Day2` (EMA + 4×TTA)** | **2.89** | **156.6** | **22.46\*** | **22.57 / 0.8365** / 0.1399 | **26.11** |
+| `Kaggle_L_RST_Day2` (EMA + 4×TTA) | 2.89 | 156.6 | 22.46* | 22.57 / 0.8365 / 0.1399 | 26.11 |
+| `Kaggle_L_RST_Day3` (350ep@256, Raw 4×TTA) | 2.89 | 156.6 | 25.00* | 22.44 / 0.8419 / 0.1284 | **26.74** |
+| **`L_RST_All485_384_Polish` (Raw + 8×TTA)** | **2.89** | **156.6** | *(all 485)* | **23.08 / 0.8472 / 0.1279** | **26.74** |
+| **`L_RST_All485_384_Polish` (EMA + 8×TTA)** | **2.89** | **156.6** | *(all 485)* | 23.03 / **0.8473** / 0.1289 | 26.71 |
 
 *\*Note: Kaggle `val35` (`random.Random(42).sample` on Linux) differs from local `data/LOL_split/val`; only Kaggle's own `val35` (`22.26` / `22.46 dB`) is reported above.*
 
@@ -94,7 +97,12 @@
 Meanwhile, `Kaggle_L_MIR_Day2` (`384×384` refinement on Kaggle T4) reaches **`23.04 dB / 0.8821 SSIM / 0.1353 LPIPS`** on `val35` and **`23.31 dB / 0.8750 SSIM / 0.1357 LPIPS`** (`27.99 dB` GT-mean) on `lolv2_real_gt_dedup`.
 Finally, `Kaggle_L_RST_Day2` (`2.89M`, `180ep@256`, Charbonnier+SSIM, `--color_weight 0.0`) achieves **`22.57 dB / 0.8365 SSIM / 0.1399 LPIPS`** (`26.11 dB` GT-mean) on `eval15`, **`28.02 dB / 0.8964 SSIM / 0.1041 LPIPS`** (`30.72 dB` GT-mean) on `lolv2_real_gt_dedup`, **`25.05 dB / 0.8664 SSIM`** (`30.09 dB` GT-mean) on `lolv2_real_strict_dedup (14)`, and `17.03 dB / 0.8015 SSIM` (`20.36 dB` GT-mean) on `lolv2_syn`.
 
-### 2.5 Day 7–8 Unpaired `ExpGate`, Fine-Tuned `ExDark`, and Qualitative Figures
+### 2.5 Extended `L_RST` Scaling (`Day 3`, `LOL-v2 Syn`, `All-485 @ 384×384` + `8× TTA`)
+- **`LOL-v2 Real` (94 MD5-dedup, `L_RST_All485_384_Polish` + `8× TTA`):** Reaches **`30.58 dB` std / `32.10 dB` GT-Mean | `0.9075` SSIM (`0.9106` GT-Mean) | `0.0880` LPIPS | `4.41` ΔE76** (`3.79` GT-Mean), surpassing `HVI-CIDNet` (CVPR 2025: `23.90 / 28.39 dB`, `0.8705 SSIM`) and `Retinexformer_LOLv2Real` (`22.94 / 27.53 dB`). On strictly unseen `lolv2_real_strict_dedup (14)`, it achieves **`25.84 dB` std / `31.03 dB` GT-Mean | `0.8814` SSIM | `0.1352` LPIPS**.
+- **`LOL-v2 Synthetic` (100 unseen, `L_RST_Syn_Raw_8TTA`):** Reaches **`25.66 dB` std / `29.11 dB` GT-Mean | `0.9404` SSIM (`0.9495` GT-Mean) | `0.0507` LPIPS | `7.31` ΔE76**, outperforming official `Retinexformer_LOLv2Syn` in SSIM (`0.9404` vs `0.9287`) and GT-Mean PSNR (`29.11` vs `29.03 dB`).
+- **`eval15` (15, `All-485 @ 384×384` + `8× TTA`):** Reaches **`23.08 dB` std (`23.10 dB` at Ep 40) / `26.74 dB` GT-Mean | `0.8473` SSIM (`0.8650` GT-Mean) | `0.1279` LPIPS (`0.1239` GT-Mean)**.
+
+### 2.6 Day 7–8 Unpaired `ExpGate`, Fine-Tuned `ExDark`, and Qualitative Figures
 - **Unpaired (`Results/day7_unpaired.md`):** `L_RST_Day2_ExpGate` scores `19.14 BRISQUE / 0.6821 CLIP-IQA` on `LIME (10)` (vs `Raw_Input` `18.97 / 0.6997`) and `12.98 BRISQUE / 0.5821 CLIP-IQA` on `DICM (21)` (vs `Raw_Input` `12.82 / 0.5811`).
 - **ExDark Fine-Tuned `YOLOv8n` (`Results/day7_exdark_finetuned.md`, 15ep @ `384×384`):** `Raw_ExDark_YOLO = 64.91% mAP@0.5 / 41.39% mAP@0.5:0.95` vs `L_RST_Day2_ExpGate_YOLO = 64.27% mAP@0.5 / 40.58% mAP@0.5:0.95`.
 - **Day 8 Visuals:** Updated `Results/phase3_pareto.png` (from `Results/phase3_pareto_points.json`) and generated `Results/day8_qualitative_sota.png` (`Raw`, `Clean D`, `L_MIR Day2`, `L_RST Day2`, `Retinexformer`, `GT` with zoomed crops).

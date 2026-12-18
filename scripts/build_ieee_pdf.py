@@ -509,7 +509,7 @@ def build_pdf():
                     ["Clean Hybrid (4× TTA)", "Proposed", "32.55", "21.43", "0.836"],
                     ["L_MIR (Ours, 120ep EMA)", "Proposed", "5.48", "20.85", "0.824"],
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
-                    ["L_RST (Ours, 180ep 4×TTA)", "Proposed", "2.89", "22.57", "0.837"],
+                    ["L_RST (Ours, 384 8×TTA)", "Proposed", "2.89", "23.08", "0.847"],
                 ], [1.28 * inch, 0.59 * inch, 0.56 * inch, 0.55 * inch, 0.55 * inch], bold_rows=[13, 16], font_size=5.85, vpad=1.45),
                 Paragraph("*[23] lists 114.35M. †[23] lists 20.86 dB / 0.790. Legacy eval15-selected D (22.02 dB / 0.840) is isolated in Table IX.", s_tbl_note),
             ]))
@@ -629,8 +629,8 @@ def build_pdf():
                     f"{ss['psnr']:.2f} / {ss['ssim']:.3f} / {ss['lpips']:.3f}",
                 ])
             t8_rows.append(["L_MIR (Kaggle 384, MD5-dedup 94)", "23.31 / 0.875 / 0.136", "15.18 / 0.709 / 0.289"])
-            t8_rows.append(["L_RST (Kaggle 256, MD5-dedup 94)", "28.02 / 0.896 / 0.104", "17.03 / 0.802 / 0.233"])
-            t8_rows.append(["Retinexformer (LOLv2Real Official)", "22.94 / 0.840 / 0.171", "—"])
+            t8_rows.append(["L_RST (384 8×TTA, MD5-dedup 94)", "30.58 / 0.908 / 0.088", "25.66 / 0.940 / 0.051"])
+            t8_rows.append(["Retinexformer (LOLv2 Official)", "22.94 / 0.840 / 0.171", "25.67 / 0.929 / —"])
             t8_rows.append(["L_MIR (In-Domain LOL-v2 Train)", "19.82 / 0.818 / 0.229", "22.31 / 0.904 / 0.096"])
             t8_rows.append(["Retinexformer (SameSplit 40ep)", "20.93 / 0.824 / 0.215", "16.48 / 0.772 / 0.251"])
             t8_rows.append(["SNR-Net (SameSplit 40ep)", "19.94 / 0.803 / 0.267", "16.82 / 0.755 / 0.282"])

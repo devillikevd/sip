@@ -1,0 +1,5 @@
+model,config,split,n_images,protocol,psnr,ssim,lpips,de76,bright_err,abs_bright_err
+Colab_Ep120_Raw_TTA,L_RST,eval15,15,standard,21.8097,0.8383,0.1384,12.0312,-0.01373,0.07248
+Colab_Ep120_Raw_TTA,L_RST,eval15,15,gt_mean,26.5495,0.8595,0.13,8.3226,-0.00119,0.00119
+Colab_Ep120_Raw_TTA,L_RST,lolv2_real_gt_dedup,94,standard,29.2108,0.9015,0.1028,5.2396,0.00091,0.02069
+Colab_Ep120_Raw_TTA,L_RST,lolv2_real_gt_dedup,94,gt_mean,31.2672,0.9054,0.1014,4.389,-0.00014,0.00014

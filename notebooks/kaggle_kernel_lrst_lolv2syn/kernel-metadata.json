@@ -1,0 +1,19 @@
+{
+  "id": "vdkivibes/hybridmirnet-l-rst-lolv2syn",
+  "title": "HybridMIRNet L_RST LOLv2Syn",
+  "code_file": "Kaggle_L_RST_LOLv2Syn.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "tanhyml/lol-v2-dataset",
+    "vdkivibes/lrst-day1-ckpt"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
+
