@@ -509,7 +509,7 @@ def build_pdf():
                     ["Clean Hybrid (4× TTA)", "Proposed", "32.55", "21.43", "0.836"],
                     ["L_MIR (Ours, 120ep EMA)", "Proposed", "5.48", "20.85", "0.824"],
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
-                    ["L_RST (Ours, 400 8×TTA)", "Proposed", "2.89", "23.16", "0.847"],
+                    ["L_RST (Ours, 400 8×TTA)", "Proposed", "2.89", "23.42", "0.846"],
                 ], [1.28 * inch, 0.59 * inch, 0.56 * inch, 0.55 * inch, 0.55 * inch], bold_rows=[13, 16], font_size=5.85, vpad=1.45),
                 Paragraph("*[23] lists 114.35M. †[23] lists 20.86 dB / 0.790. Legacy eval15-selected D (22.02 dB / 0.840) is isolated in Table IX.", s_tbl_note),
             ]))
