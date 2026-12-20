@@ -1,0 +1,114 @@
+[
+  {
+    "id": 0,
+    "dataset": "LIME",
+    "file": "10.bmp",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 1,
+    "dataset": "LIME",
+    "file": "5.bmp",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 2,
+    "dataset": "LIME",
+    "file": "9.bmp",
+    "left": "Retinexformer",
+    "right": "L_RST_ISP"
+  },
+  {
+    "id": 3,
+    "dataset": "LIME",
+    "file": "7.bmp",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 4,
+    "dataset": "DICM",
+    "file": "63.jpg",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 5,
+    "dataset": "DICM",
+    "file": "57.jpg",
+    "left": "Retinexformer",
+    "right": "L_RST_ISP"
+  },
+  {
+    "id": 6,
+    "dataset": "DICM",
+    "file": "31.jpg",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 7,
+    "dataset": "DICM",
+    "file": "01.JPG",
+    "left": "Retinexformer",
+    "right": "L_RST_ISP"
+  },
+  {
+    "id": 8,
+    "dataset": "MEF",
+    "file": "Tower.png",
+    "left": "Retinexformer",
+    "right": "L_RST_ISP"
+  },
+  {
+    "id": 9,
+    "dataset": "MEF",
+    "file": "Landscape.png",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 10,
+    "dataset": "MEF",
+    "file": "Candle.png",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 11,
+    "dataset": "MEF",
+    "file": "Farmhouse.png",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 12,
+    "dataset": "VV",
+    "file": "test3453.jpg",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 13,
+    "dataset": "VV",
+    "file": "P1020741.jpg",
+    "left": "Retinexformer",
+    "right": "L_RST_ISP"
+  },
+  {
+    "id": 14,
+    "dataset": "VV",
+    "file": "P1090828.jpg",
+    "left": "L_RST_ISP",
+    "right": "Retinexformer"
+  },
+  {
+    "id": 15,
+    "dataset": "VV",
+    "file": "P1000511.jpg",
+    "left": "Retinexformer",
+    "right": "L_RST_ISP"
+  }
+]

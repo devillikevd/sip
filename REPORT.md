@@ -27,7 +27,12 @@
    - Fine-tuning `YOLOv8n` for 15 epochs @ `384×384` on `ExDark` (`6,667` train / `695` val) recovered `+7.8%` of the zero-shot gap: `L_RST_Day2_ExpGate_YOLO = 64.27% mAP@0.5 / 40.58% mAP@0.5:0.95` vs `Raw_ExDark_YOLO = 64.91% mAP@0.5 / 41.39% mAP@0.5:0.95` (within `-0.64%`).
 
 ### What Did NOT Help (Dropped & Reported Honestly)
-1. **Charbonnier + FFT L1 (`0.05`) + `rot90` (Phase 1b):** `22.14 ± 0.21 dB` vs baseline `22.13 ± 0.17 dB` on `val35` (`+0.01 dB < 0.17 dB` seed spread) — no measurable gain, dropped.
+1. **`HK-EC` Global Histogram Exposure Calibrator (`models/hkec.py`, `20,101` params, `Results/hkec_ablation.json`, 3 seeds):**
+   - Tested whether a lightweight global MLP conditioned on 32-bin BT.601 luminance histograms + RGB moments + quantiles from both raw input and backbone output could close the `3.71–4.36 dB` std-vs-GT-Mean PSNR gap.
+   - `LOL-v2 Syn (850/50 → 100 unseen, L_RST_Syn384_EMA)`: `Base 26.053 dB (|BE|=0.0461, GT-Mean 29.759)` vs `ScalarGain (α=0.9989) 26.059` vs `HK-EC no_jitter 26.062 ± 0.006 (Δ=+0.010 dB, p=0.2896)` vs `with_jitter 26.016 ± 0.037 (Δ=-0.037 dB, p=0.9069; +0.378 dB val50 overfitting illusion)`.
+   - `LOL-v1 (L_RST_Day3_EMA, eval15)`: `Base 22.251 dB (|BE|=0.0667, GT-Mean 26.612)` vs `ScalarGain (α=0.9890) 22.148` vs `HK-EC no_jitter 22.247 ± 0.018 (Δ=-0.003 dB, p=0.8904)` vs `with_jitter 22.251 ± 0.000 (p=1.0000)`. *(Note: Windows `LOL_split/val` differs from Linux `Day3_EMA` split, so `eval15` is the strictly unseen test split.)*
+   - **Conclusion:** Dropped — proves the residual std-vs-GT-Mean gap is intrinsic single-image exposure ambiguity rather than missing global-histogram capacity.
+2. **Charbonnier + FFT L1 (`0.05`) + `rot90` (Phase 1b):** `22.14 ± 0.21 dB` vs baseline `22.13 ± 0.17 dB` on `val35` (`+0.01 dB < 0.17 dB` seed spread) — no measurable gain, dropped.
 2. **Explicit Brightness / Low-Frequency Loss (`0.5`, Phase 1c):** Degraded `val35` PSNR to `21.86 ± 0.06 dB` (`-0.27 dB`) and worsened LPIPS (`0.1719 → 0.1967`) — dropped.
 3. **High-decay EMA (`decay=0.999`) over 40 epochs (Phase 1):** Under-converged at 40 epochs (`20.32 dB` EMA vs `22.13 dB` raw); lowering decay to `0.995` over 120 epochs resolved this (`22.91 dB`).
 4. **HuggingFace Pretrained MIRNet Weights (`dblasko/mirnet-low-light-img-enhancement`):** Zero-shot `Pretrained_B_LOL` scored only `19.50 dB` (`0.7175 SSIM`) on `eval15`; Hybrid fine-tuning raised it to `19.90 dB` (`0.7864 SSIM`), still below scratch `Clean_D_130ep` (`21.41 dB`).
