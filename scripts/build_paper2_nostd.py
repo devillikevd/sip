@@ -37,6 +37,33 @@ def main():
     with open(bip_path, "r", encoding="utf-8") as f:
         src = f.read()
 
+    # Redirect fig_image to JPEG-compressed cache so Paper_2.pdf stays portal-friendly (~3-6 MB)
+    # without modifying any original PNGs or legacy PDFs.
+    cache_dir = os.path.join(ROOT, ".cache_paper2_imgs")
+    os.makedirs(cache_dir, exist_ok=True)
+    comp_helper = f'''
+def _p2_opt_img(path):
+    import hashlib
+    from PIL import Image as _PI
+    if "equations" in path or not path.lower().endswith(".png"):
+        return path
+    st = os.stat(path)
+    key = hashlib.md5(f"{{path}}:{{st.st_size}}:{{st.st_mtime_ns}}".encode()).hexdigest()[:12]
+    out_j = os.path.join(r"{cache_dir}", key + ".jpg")
+    if not os.path.isfile(out_j):
+        with _PI.open(path) as im:
+            im = im.convert("RGB")
+            if im.width > 1600:
+                nh = int(im.height * (1600.0 / im.width))
+                im = im.resize((1600, nh), _PI.LANCZOS)
+            im.save(out_j, format="JPEG", quality=86, optimize=True)
+    return out_j
+'''
+    src = src.replace('def fig_image(', comp_helper + '\ndef fig_image(')
+    src = src.replace('    img = RLImage(path, width=width, height=height)', '    img = RLImage(_p2_opt_img(path), width=width, height=height)')
+    src = src.replace('    items_with_path = [(', '    items_with_path = [(')
+    src = src.replace('RLImage(os.path.join(ROOT, rp),', 'RLImage(_p2_opt_img(os.path.join(ROOT, rp)),')
+    src = src.replace('RLImage(p,', 'RLImage(_p2_opt_img(p),')
     src = src.replace('±{np.std(p_v, ddof=1):.2f}', '')
     src = src.replace('±{np.std(s_v, ddof=1):.3f}', '')
     src = src.replace('±{np.std(l_v, ddof=1):.3f}', '')

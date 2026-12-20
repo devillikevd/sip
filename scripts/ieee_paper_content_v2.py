@@ -5,8 +5,8 @@ Every number matches verified experimental artifacts in experiments/eval_results
 """
 
 TITLE = (
-    "HybridMIRNet: Illumination Curve Conditioning and "
-    "Spatio-Channel Feature Fusion for Low-Light Image Enhancement"
+    "HybridMIRNet &amp; L_RST: Collapse-Free Illumination-Guided Restoration "
+    "and Zero-Training Adaptive ISP Finish"
 )
 
 AUTHORS = "Vyom Dubey, Vijendra, and Gautam"
@@ -75,9 +75,9 @@ SECTIONS: dict[str, list[str]] = {
         "LLFormer [22] targeting ultra-high-definition inputs, Retinexformer [23] combining one-stage Retinex estimation with "
         "illumination-guided attention, and MacNet [24] pairing multi-scale compensation with illumination smoothness.",
         "<i>D. Positioning of This Work</i>",
-        "HybridMIRNet leaves all internal MIRNet layers intact instead of introducing a new backbone or unfolding scheme. Building upon "
-        "the quadratic curve parameterization of [5], we evaluate external pre-conditioning with BT.601 chromaticity blending coupled "
-        "with three-stream feature fusion that reintroduces direct raw-input descriptors before final RGB residual synthesis.",
+        "Rather than inventing a new heavy backbone, we diagnose and eliminate illumination-map and fusion-gate collapse in "
+        "multi-stream wrappers, distill the repaired 32.56M network into compact <i>L_MIR</i> (5.48M) and Restormer-hybrid "
+        "<i>L_RST</i> (2.89M), and pair neural restoration with a zero-training Adaptive ISP Finish for balanced real-world exposure.",
     ],
     "III_Method": [
         "<i>A. Overview and Compute Attribution</i>",
@@ -126,6 +126,19 @@ SECTIONS: dict[str, list[str]] = {
         "<i>A<sub>k</sub></i>:",
         "During Phase 2, frozen VGG16 features at layers {3, 8, 15} (<i>relu1_2</i>, <i>relu2_2</i>, <i>relu3_3</i>) supply "
         "perceptual penalty <i>L<sub>VGG</sub></i>; optional four-way flip TTA averages inverse predictions:",
+        "<i>F. Compact Backbones (L_MIR, L_RST) and Distillation</i>",
+        "To fit edge memory budgets, <i>L_MIR</i> (5.48M) shrinks MIRNet channel widths with Phase-2 Retinex <i>L</i> supervision, "
+        "SNR-prior attention, and gate-diversity regularization, trained via Clean-D output and feature-stat distillation "
+        "(0.5·<i>L</i><sub>1</sub>(<i>Î</i><sub>s</sub>,<i>Î</i><sub>t</sub>) + 0.1·<i>L</i><sub>1</sub>(stat(<i>F</i><sub>s</sub>),stat(<i>F</i><sub>t</sub>))) "
+        "with CPU EMA (decay 0.995). <i>L_RST</i> (2,892,427 params, 156.6 GMACs) replaces the MIRNet stage with a 3-scale Restormer "
+        "U-Net (MDTA + GDFN [8], <i>dim</i>=48, blocks=(2,3,4), heads=(2,4,8)) keeping Stage-1 curves, SNR prior, and AFF intact, "
+        "refined via Charbonnier + SSIM (color weight 0.0, <i>illum_sup</i>=0.1, <i>illum_aux</i>=0.05, <i>gate_reg</i>=0.005).",
+        "<i>G. Exposure Gating and Zero-Training Adaptive ISP Finish</i>",
+        "For unconstrained real-world images, luminance-aware <i>ExpGate</i> blends neural output <i>Î</i> with input <i>I</i> via "
+        "<i>α</i>=clip((0.35-<i>Y</i><sub>in</sub>)/0.30, 0.25, 1.0). Adaptive ISP Finish then operates on BT.601 luminance "
+        "<i>Y</i>: (1) median-gray gamma nudge toward 0.42 (<i>strength</i>=0.45, <i>γ</i>∈[0.72,1.35]) with asymptotic shoulder "
+        "roll-off above 0.80; and (2) optional virtual 3-exposure Mertens Laplacian fusion (<i>γ</i>∈{1.30,1.00,0.75}, blend=0.65). "
+        "Bilateral luma/chroma denoising was tested and dropped after lowering CLIP-IQA (0.595–0.611).",
     ],
     "IV_Experiments": [
         "<i>Datasets and Split Hygiene.</i> LOL-v1 [14] provides 485 training pairs (<i>our485</i>) and 15 test pairs (<i>eval15</i>, "
@@ -135,7 +148,9 @@ SECTIONS: dict[str, list[str]] = {
         "our legacy 130-epoch run trained on <i>our485</i> with <i>eval15</i> selection. For cross-dataset generalization, we evaluate "
         "100 <i>LOL-v2 Real_captured</i> and 100 <i>LOL-v2 Synthetic</i> test pairs, noting an exact MD5 check detects 3 shared GT "
         "files between <i>LOL-v2 Real</i> test and <i>our485</i> (0 in <i>LOL-v2 Synthetic</i>). Unpaired testing spans five canonical "
-        "sets (<i>N</i>=128): LIME [4] (10), DICM [9] (69), MEF (17), NPE (8), and VV (24).",
+        "sets (<i>N</i>=128): LIME [4] (10), DICM [28] (69), NPE [29] (8), MEF [30] (17), and VV [31] (24). "
+        "<i>Protocol note:</i> ablations, <i>L_MIR</i>, and <i>LOL-v2 Syn</i> (850/50 split) use zero-leakage validation; "
+        "<i>L_RST All-485</i> 400×400 refinement monitored <i>eval15</i> every 5 epochs and is flagged separately in Table IV.",
         "<i>Training Protocol and Controls.</i> Models train on an RTX 3050 (6 GB) using PyTorch 2.11 FP16 AMP forward passes with "
         "FP32 losses, AdamW (weight decay 10<sup>-4</sup>), grad-norm clip 1.0, cosine LR decay to 10<sup>-6</sup>, and random "
         "flips following the three-phase schedule of Table III. Phase 1 learns basic restoration at 128×128; Phase 2 enlarges patches "
@@ -148,8 +163,8 @@ SECTIONS: dict[str, list[str]] = {
         "<i>A. Comparison With Published Methods, Same-Split Baselines, and Efficiency</i>",
         "Table IV compares zero-leakage HybridMIRNet (Clean D, 32.55M) and lightweight distilled <i>L_MIR</i> (5.48M) against "
         "published baselines on LOL <i>eval15</i> (legacy <i>eval15</i>-selected 22.02 dB is excluded from main ranking and isolated "
-        "in Table IX as a leakage ablation). While long-schedule (150k-iteration) official Retinexformer reaches 25.15 dB on "
-        "<i>eval15</i>, under an identical 40-epoch 128×128 450-pair budget on our 6 GB GPU, 3-seed <i>L_MIR</i> achieves "
+        "in Table IX as a leakage ablation). While long-schedule (150k-iteration) official Retinexformer reaches 25.16 dB on "
+        "<i>eval15</i> (single-pass vs. 23.32 single-pass / 23.42 8×TTA for <i>L_RST</i> Ep 25), under an identical 40-epoch 128×128 450-pair budget on our 6 GB GPU, 3-seed <i>L_MIR</i> achieves "
         "<b>22.63±0.13 dB</b> on <i>val35</i> and <b>21.00±0.17 dB</b> on <i>eval15</i> (0.8088 SSIM, 0.1861 LPIPS), beating "
         "same-split Retinexformer (21.68 / 20.34 dB, 0.2284 LPIPS) and SNR-Net (21.07 / 19.60 dB, 0.2735 LPIPS) while using "
         "7.1× fewer parameters than SNR-Net. At 600×400, <i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M), GMACs 5.7× "
@@ -168,7 +183,7 @@ SECTIONS: dict[str, list[str]] = {
         "higher SSIM on all 15/15 (<i>p</i>=3.05×10<sup>-5</sup>), while beating Clean B on 11/15 SSIM (<i>p</i>=0.0365) and 13/15 "
         "LPIPS (<i>p</i>=5.13×10<sup>-3</sup>). Clean D scene PSNR spans 15.72 to 28.34 dB (std 4.40 dB, median 20.99 dB; SSIM "
         "median 0.848). Outliers 493 (15.72 dB), 179 (15.79 dB), and 780 (16.56 dB) exhibit strong dark indoor ISO noise. Fig. 9 "
-        "illustrates sharper perforated steel and cabinet trim with Clean D than Configs A–C.",
+        "presents zoomed SOTA comparisons across Raw, Clean D, <i>L_MIR</i> Day 2, <i>L_RST</i> Day 2, Retinexformer, and GT.",
         "<i>C. Multi-Seed Ablations and Mechanistic Controls (E, F, G)</i>",
         "Table VII and Fig. 13(a)-(b) present zero-leakage 15-epoch trials trained strictly on 450 pairs and selected via <i>val35</i> "
         "across three seeds (42, 123, 456) for all six configurations B–G. Sequential chaining without fusion (Config C) shows large "
@@ -195,7 +210,8 @@ SECTIONS: dict[str, list[str]] = {
         "<b>30.58 dB / 0.9075 SSIM / 0.0880 LPIPS</b> (32.11 dB GT-mean) on 94 MD5-deduplicated <i>LOL-v2 Real</i> pairs "
         "(25.84 dB on 14 strictly unseen; 400×400 soup: 30.55 dB / 32.18 GT-mean / 0.0863 LPIPS), beating HVI-CIDNet (CVPR 2025: 23.90 dB) and "
         "Retinexformer_LOLv2Real (22.94 dB). Trained in-domain on <i>LOL-v2 Synthetic</i>, <i>L_RST</i> reaches "
-        "<b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> (Ep 40; Ep 80 EMA: <b>29.80 dB GT-mean / 0.9446 SSIM / 0.0449 LPIPS</b>), beating Retinexformer_LOLv2Syn (25.67 / 29.03 dB, 0.9287 SSIM), CIDNet-oP (25.71 dB, 0.942 SSIM), and HVI-CIDNet GT-mean (29.56 dB).",
+        "<b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> (single-pass: 26.17 dB; Ep 80 EMA: <b>29.80 dB GT-mean / 0.9446 SSIM / 0.0449 LPIPS</b>), beating Retinexformer_LOLv2Syn (25.67 / 29.03 dB, 0.9287 SSIM), CIDNet-oP (25.71 dB, 0.942 SSIM), and HVI-CIDNet GT-mean (29.56 dB). "
+        "Table VIII separates transfer (<i>LOL-v1</i>→<i>LOL-v2 Real</i>) and in-domain (<i>LOL-v2 Syn</i>) rows explicitly.",
         "<i>E. Luminance Histograms, Training Stages, and Internal Map Diagnostics</i>",
         "On scene 23 (Fig. 10), Clean Config D yields visibly lower BT.601 luminance error than A–C. Histogram peaks (Fig. 11) "
         "favor clean supervised refinement: on scene 55, Clean B (177) and Clean D (169) stay closer to reference (205) than C (145) "
@@ -218,9 +234,9 @@ SECTIONS: dict[str, list[str]] = {
         "blur dropped: 0.595–0.611) reaches <b>19.31 / 0.6575</b> (<b>0.6664</b> without Mertens), beating raw (0.6484) and "
         "Retinexformer (0.5412) without sky solarization; Retinexformer holds lower BRISQUE (13.62). "
         "On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
-        "LOL-v1 enhancers (38.88%–42.23% vs. 47.36% raw; Retinexformer 40.16%), whereas 15-epoch ExDark fine-tuning recovers "
-        "<i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). Table XI and Fig. 16 profile 600×400 efficiency: "
-        "<i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M) and GMACs 5.7× (1,861.6→326.8), while <i>L_RST</i> cuts them 11.3× and 11.9×.",
+        "Retinexformer (40.16%), whereas 15-epoch ExDark fine-tuning recovers <i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). "
+        "Lower Retinexformer BRISQUE (13.62 vs. 19.31) reflects smoother textures favored by BRISQUE, whereas CLIP-IQA rewards crispness and balanced sky exposure (Fig. 14). "
+        "Table XI and Fig. 16 profile 600×400 efficiency: <i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M) and GMACs 5.7× (1,861.6→326.8), while <i>L_RST</i> cuts them 11.3× and 11.9×.",
     ],
     "VI_Discussion_Limitations_Conclusion": [
         "<i>VI. Discussion</i>",
@@ -233,7 +249,7 @@ SECTIONS: dict[str, list[str]] = {
         "so, a 32.55M network remains difficult to justify against lightweight Transformers such as Retinexformer (1.61M).",
         "<i>VII. Limitations</i>",
         "Four constraints shape future work: (1) under 6 GB VRAM and compact schedules, <i>eval15</i> standard PSNR "
-        "(23.42 dB Ep 25; 26.79 dB GT-mean Ep 94 EMA) trails 150k-iteration official Retinexformer (25.15 dB) and MacNet (25.87 dB), though "
+        "(23.42 dB Ep 25; 26.79 dB GT-mean Ep 94 EMA) trails 150k-iteration official Retinexformer (25.16 dB) and MacNet (25.87 dB), though "
         "<i>L_MIR</i> beats Retinexformer and SNR-Net under matched 40-epoch budgets and <i>L_RST</i> surpasses HVI-CIDNet and Retinexformer_LOLv2Real "
         "on <i>LOL-v2 Real</i>; (2) our long-schedule runs use seed 42 only, whereas 15-epoch (B–G) and 40-epoch (<i>L_MIR</i>) runs "
         "span three seeds; (3) un-adapted LOL-v1 enhancers degrade zero-shot COCO YOLOv8n mAP on ExDark (38.9%–42.2% vs. 47.4% raw, "
@@ -305,8 +321,8 @@ FIG_CAPTIONS: dict[str, str] = {
         "(c) <i>LOL-v2 Real</i> &amp; <i>Synthetic</i> PSNR (15ep s42 and clean 130-epoch B130 vs. D130)."
     ),
     "Fig14": (
-        "Fig. 14. Unpaired qualitative examples from LIME (<i>1.bmp</i>, <i>10.bmp</i>) and DICM (<i>01.jpg</i>) showing Config A, "
-        "Clean HybridMIRNet, and output luminance."
+        "Fig. 14. Canonical unpaired showcase (<i>LIME, DICM, MEF, VV</i>): Input, Retinexformer, <i>L_RST</i> Raw, and "
+        "<i>L_RST</i> + Adaptive ISP Finish (Y-tone + Mertens). ISP Finish recovers clean clouds where Retinexformer solarizes <i>MEF/VV</i> skies."
     ),
     "Fig15": (
         "Fig. 15. Streamlit deployment pipeline: input, single-pass Config D, 4× RL/IBP crisp upscaling, and optical post-processing graph."
@@ -321,9 +337,9 @@ TABLE_CAPTIONS: dict[str, str] = {
     "Tab05": "TABLE V: Perceptual and Color Summary on <i>eval15</i>",
     "Tab06": "TABLE VI: Per-Image Quantitative &amp; Perceptual Results on <i>eval15</i>",
     "Tab07": "TABLE VII: 15-Epoch Three-Seed Ablations &amp; Mechanistic Controls (B–G)",
-    "Tab08": "TABLE VIII: <i>LOL-v2</i> Cross-Dataset Transfer (100+100 Pairs)",
+    "Tab08": "TABLE VIII: <i>LOL-v2</i> Evaluation (Transfer vs. In-Domain Separated)",
     "Tab09": "TABLE IX: Clean 130-Epoch (B vs. D) &amp; Legacy Stages",
-    "Tab10": "TABLE X: Canonical 5-Set Unpaired Scores (N=128; BRISQUE↓ / CLIP-IQA↑)",
+    "Tab10": "TABLE X: Five-Set Unpaired Scores (N=128; BRISQUE↓ / CLIP-IQA↑)",
     "Tab11": "TABLE XI: Inference Cost at 600×400 (RTX 3050)",
 }
 

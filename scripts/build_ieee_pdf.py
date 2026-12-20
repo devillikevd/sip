@@ -84,8 +84,8 @@ s_h2 = ParagraphStyle(
     alignment=TA_LEFT, textColor=DARK_INK, spaceBefore=4.5, spaceAfter=2.2,
 )
 s_body = ParagraphStyle(
-    "Body", fontName="Times-Roman", fontSize=9.65, leading=11.6,
-    alignment=TA_JUSTIFY, textColor=DARK_INK, spaceAfter=3.4,
+    "Body", fontName="Times-Roman", fontSize=9.30, leading=10.95,
+    alignment=TA_JUSTIFY, textColor=DARK_INK, spaceAfter=2.85,
 )
 s_cap = ParagraphStyle(
     "Cap", fontName="Times-Roman", fontSize=7.8, leading=9.3,
@@ -116,8 +116,8 @@ s_alg_line = ParagraphStyle(
     alignment=TA_LEFT, textColor=DARK_INK, leftIndent=4, firstLineIndent=-4,
 )
 s_ref = ParagraphStyle(
-    "Ref", fontName="Times-Roman", fontSize=8.1, leading=9.8,
-    alignment=TA_JUSTIFY, textColor=DARK_INK, leftIndent=13, firstLineIndent=-13, spaceAfter=2.1,
+    "Ref", fontName="Times-Roman", fontSize=7.45, leading=8.9,
+    alignment=TA_JUSTIFY, textColor=DARK_INK, leftIndent=12, firstLineIndent=-12, spaceAfter=1.25,
 )
 
 
@@ -239,7 +239,7 @@ def draw_chrome(canvas, doc):
         y_hdr = PAGE_H - MARGIN_Y + 7
         canvas.setFont("Times-Roman", 7.4)
         canvas.setFillColor(MUTED_INK)
-        canvas.drawString(MARGIN_X, y_hdr, "HYBRIDMIRNET: ILLUMINATION CURVE CONDITIONING AND SPATIO-CHANNEL FEATURE FUSION")
+        canvas.drawString(MARGIN_X, y_hdr, "HYBRIDMIRNET & L_RST: COLLAPSE-FREE ILLUMINATION-GUIDED RESTORATION AND ADAPTIVE ISP FINISH")
         canvas.drawRightString(PAGE_W - MARGIN_X, y_hdr, f"Page {doc.page}")
         canvas.setStrokeColor(BORDER_GRAY)
         canvas.setLineWidth(0.5)
@@ -380,9 +380,9 @@ def build_pdf():
         ("paper_figures/ieee_v2/fig11_ablation_dual_split.png", FC["Fig13"], 2.45 * inch),
     ], gap_between=5.0)
     t_f14_15, items_f14_15 = make_top_template(doc, "Top_F14_15", [
-        ("paper_figures/ieee_v2/fig12_realworld_clean.png", FC["Fig14"], 3.35 * inch),
-        ("paper_figures/ieee_v2/fig14_deployment_pipeline.png", FC["Fig15"], 2.45 * inch),
-    ], gap_between=5.0)
+        ("Results/isp_finish_showcase.png", FC["Fig14"], 3.15 * inch),
+        ("paper_figures/ieee_v2/fig14_deployment_pipeline.png", FC["Fig15"], 2.25 * inch),
+    ], gap_between=4.0)
 
     eval15_rows, comp, clean = load_stats()
     story: list = []
@@ -503,15 +503,17 @@ def build_pdf():
                     ["LLFormer [22]", "AAAI 23", "24.52", "23.65", "0.816"],
                     ["MIRNet [7]", "ECCV 20", "31.79", "24.14", "0.830"],
                     ["SNR-Net [21]", "CVPR 22", "4.01", "24.61", "0.842"],
+                    ["HVI-CIDNet [11]", "CVPR 25", "1.88", "24.74", "—"],
                     ["Retinexformer [23]", "ICCV 23", "1.61", "25.16", "0.845"],
+                    ["MacNet [24]", "TMM 26", "—", "25.87", "0.848"],
                     ["Clean MIRNet (Ours, val35)", "130ep", "32.21", "21.18", "0.829"],
                     ["Clean HybridMIRNet (Ours)", "Proposed", "32.55", "21.41", "0.834"],
                     ["Clean Hybrid (4× TTA)", "Proposed", "32.55", "21.43", "0.836"],
                     ["L_MIR (Ours, 120ep EMA)", "Proposed", "5.48", "20.85", "0.824"],
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
-                    ["L_RST (Ours, 400 8×TTA)", "Proposed", "2.89", "23.42", "0.846"],
-                ], [1.28 * inch, 0.59 * inch, 0.56 * inch, 0.55 * inch, 0.55 * inch], bold_rows=[13, 16], font_size=5.85, vpad=1.45),
-                Paragraph("*[23] lists 114.35M. †[23] lists 20.86 dB / 0.790. Legacy eval15-selected D (22.02 dB / 0.840) is isolated in Table IX.", s_tbl_note),
+                    ["L_RST (400‡, 1-pass/8×TTA)", "Proposed", "2.89", "23.32/23.42", "0.846"],
+                ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 18], font_size=5.65, vpad=1.25),
+                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 400×400 monitored eval15; Ep94 EMA: 0.848 SSIM / 26.79 GT-mean. Legacy D (22.02) in Table IX.", s_tbl_note),
             ]))
 
     add_heading(story, "V. RESULTS", s_h1, min_space=75.0)
@@ -628,15 +630,17 @@ def build_pdf():
                     f"{sr['psnr']:.2f} / {sr['ssim']:.3f} / {sr['lpips']:.3f}",
                     f"{ss['psnr']:.2f} / {ss['ssim']:.3f} / {ss['lpips']:.3f}",
                 ])
-            t8_rows.append(["L_MIR (Kaggle 384, MD5-dedup 94)", "23.31 / 0.875 / 0.136", "15.18 / 0.709 / 0.289"])
-            t8_rows.append(["L_RST (384 8×TTA, MD5-dedup 94)", "30.58 / 0.908 / 0.088", "26.20 / 0.944 / 0.046"])
+            t8_rows.append(["L_MIR (Kaggle 384, dedup 94)", "23.31 / 0.875 / 0.136", "15.18 / 0.709 / 0.289"])
+            t8_rows.append(["L_RST (LOL1→v2R, 384 8×TTA)*", "30.58 / 0.908 / 0.088", "—"])
+            t8_rows.append(["L_RST (In-Domain Syn, 8×TTA)†", "—", "26.20 / 0.944 / 0.046"])
             t8_rows.append(["Retinexformer (LOLv2 Official)", "22.94 / 0.840 / 0.171", "25.67 / 0.929 / —"])
             t8_rows.append(["L_MIR (In-Domain LOL-v2 Train)", "19.82 / 0.818 / 0.229", "22.31 / 0.904 / 0.096"])
             t8_rows.append(["Retinexformer (SameSplit 40ep)", "20.93 / 0.824 / 0.215", "16.48 / 0.772 / 0.251"])
             t8_rows.append(["SNR-Net (SameSplit 40ep)", "19.94 / 0.803 / 0.267", "16.82 / 0.755 / 0.282"])
             story.append(KeepTogether([
                 Paragraph(TC["Tab08"], s_tbl_cap),
-                ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[9, 11], font_size=5.55, vpad=1.20),
+                ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[9, 10, 12], font_size=5.35, vpad=1.05),
+                Paragraph("*Strict unseen v2R (14): 25.84 dB / 31.08 GT-mean. †Single-pass Syn: 26.17 dB; Ep80 EMA: 29.80 GT-mean / 0.945 SSIM (val50-selected).", s_tbl_note),
             ]))
         elif idx == 10:
             story.append(_EnqueueFloat(t_f14_15, items_f14_15))
@@ -674,7 +678,7 @@ def build_pdf():
                     ["L_RST-Ep94+EG", "21.1/.717", "21.0/.700", "26.7/.647", "18.0/.706", "17.5/.463", "20.9/.646"],
                     ["L_RST+ISP(T+M)", "19.3/.753", "20.0/.715", "24.1/.696", "17.0/.657", "16.3/.466", "19.3/.658"],
                     ["L_RST+ISP(T)", "20.4/.765", "21.1/.726", "25.8/.699", "18.4/.662", "17.7/.480", "20.7/.666"],
-                ], [0.75 * inch, 0.46 * inch, 0.48 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5, 6], font_size=4.9, vpad=1.05),
+                ], [0.76 * inch, 0.46 * inch, 0.47 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5, 6], font_size=5.25, vpad=1.15),
             ]))
             story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.95 * inch))
             story.append(KeepTogether([
@@ -739,6 +743,10 @@ def build_pdf():
         "[25] Z. Wang et al., \"Image quality assessment: From error visibility to structural similarity,\" <i>IEEE TIP</i>, vol. 13, no. 4, pp. 600–612, 2004.",
         "[26] R. Zhang et al., \"The unreasonable effectiveness of deep features as a perceptual metric,\" in <i>Proc. CVPR</i>, 2018, pp. 586–595.",
         "[27] A. Mittal, A. K. Moorthy, and A. C. Bovik, \"No-reference image quality assessment in the spatial domain,\" <i>IEEE TIP</i>, vol. 21, no. 12, pp. 4695–4708, 2012.",
+        "[28] C. Lee, C. Lee, and C.-S. Kim, \"Contrast enhancement based on layered difference representation of 2D histograms,\" <i>IEEE TIP</i>, vol. 22, no. 12, pp. 5372–5384, 2013.",
+        "[29] S. Wang, J. Zheng, H.-M. Hu, and B. Li, \"Naturalness preserved enhancement algorithm for non-uniform illumination images,\" <i>IEEE TIP</i>, vol. 22, no. 9, pp. 3538–3548, 2013.",
+        "[30] K. Ma, K. Zeng, and Z. Wang, \"Perceptual quality assessment for multi-exposure image fusion,\" <i>IEEE TIP</i>, vol. 24, no. 11, pp. 3345–3356, 2015.",
+        "[31] V. Vonikakis, \"Busting image enhancement and tone-mapping algorithms: A collection of the most challenging cases,\" Dataset, 2022.",
     ]
     for r in refs:
         story.append(Paragraph(r, s_ref))
