@@ -1,0 +1,314 @@
+{
+  "unpaired": {
+    "Raw_Model": {
+      "LIME": {
+        "brisque": 24.07,
+        "clip_iqa": 0.7037
+      },
+      "DICM": {
+        "brisque": 27.14,
+        "clip_iqa": 0.6904
+      },
+      "MEF": {
+        "brisque": 31.2,
+        "clip_iqa": 0.6283
+      },
+      "NPE": {
+        "brisque": 26.31,
+        "clip_iqa": 0.5661
+      },
+      "VV": {
+        "brisque": 28.63,
+        "clip_iqa": 0.3936
+      },
+      "MEAN5": {
+        "brisque": 27.47,
+        "clip_iqa": 0.5964
+      }
+    },
+    "ExpGate": {
+      "LIME": {
+        "brisque": 21.09,
+        "clip_iqa": 0.7166
+      },
+      "DICM": {
+        "brisque": 20.95,
+        "clip_iqa": 0.6996
+      },
+      "MEF": {
+        "brisque": 26.73,
+        "clip_iqa": 0.6471
+      },
+      "NPE": {
+        "brisque": 18.04,
+        "clip_iqa": 0.7061
+      },
+      "VV": {
+        "brisque": 17.46,
+        "clip_iqa": 0.4626
+      },
+      "MEAN5": {
+        "brisque": 20.86,
+        "clip_iqa": 0.6464
+      }
+    },
+    "ExpGate+Tone": {
+      "LIME": {
+        "brisque": 20.44,
+        "clip_iqa": 0.7647
+      },
+      "DICM": {
+        "brisque": 21.13,
+        "clip_iqa": 0.7258
+      },
+      "MEF": {
+        "brisque": 25.79,
+        "clip_iqa": 0.6991
+      },
+      "NPE": {
+        "brisque": 18.42,
+        "clip_iqa": 0.6624
+      },
+      "VV": {
+        "brisque": 17.74,
+        "clip_iqa": 0.4801
+      },
+      "MEAN5": {
+        "brisque": 20.7,
+        "clip_iqa": 0.6664
+      }
+    },
+    "ExpGate+Tone+DenoiseDetail": {
+      "LIME": {
+        "brisque": 19.93,
+        "clip_iqa": 0.6558
+      },
+      "DICM": {
+        "brisque": 21.23,
+        "clip_iqa": 0.6298
+      },
+      "MEF": {
+        "brisque": 26.01,
+        "clip_iqa": 0.628
+      },
+      "NPE": {
+        "brisque": 18.48,
+        "clip_iqa": 0.6531
+      },
+      "VV": {
+        "brisque": 18.55,
+        "clip_iqa": 0.4069
+      },
+      "MEAN5": {
+        "brisque": 20.84,
+        "clip_iqa": 0.5947
+      }
+    },
+    "ExpGate+Tone+Mertens": {
+      "LIME": {
+        "brisque": 19.28,
+        "clip_iqa": 0.7529
+      },
+      "DICM": {
+        "brisque": 19.96,
+        "clip_iqa": 0.7148
+      },
+      "MEF": {
+        "brisque": 24.07,
+        "clip_iqa": 0.696
+      },
+      "NPE": {
+        "brisque": 16.95,
+        "clip_iqa": 0.6574
+      },
+      "VV": {
+        "brisque": 16.3,
+        "clip_iqa": 0.4662
+      },
+      "MEAN5": {
+        "brisque": 19.31,
+        "clip_iqa": 0.6575
+      }
+    },
+    "ISP_Full": {
+      "LIME": {
+        "brisque": 19.16,
+        "clip_iqa": 0.6312
+      },
+      "DICM": {
+        "brisque": 20.4,
+        "clip_iqa": 0.6044
+      },
+      "MEF": {
+        "brisque": 25.03,
+        "clip_iqa": 0.5997
+      },
+      "NPE": {
+        "brisque": 17.1,
+        "clip_iqa": 0.6484
+      },
+      "VV": {
+        "brisque": 17.49,
+        "clip_iqa": 0.3834
+      },
+      "MEAN5": {
+        "brisque": 19.84,
+        "clip_iqa": 0.5734
+      }
+    },
+    "ISP_Full+SoftWB": {
+      "LIME": {
+        "brisque": 18.77,
+        "clip_iqa": 0.6295
+      },
+      "DICM": {
+        "brisque": 20.04,
+        "clip_iqa": 0.6009
+      },
+      "MEF": {
+        "brisque": 24.53,
+        "clip_iqa": 0.6006
+      },
+      "NPE": {
+        "brisque": 16.67,
+        "clip_iqa": 0.6453
+      },
+      "VV": {
+        "brisque": 17.3,
+        "clip_iqa": 0.3835
+      },
+      "MEAN5": {
+        "brisque": 19.46,
+        "clip_iqa": 0.572
+      }
+    }
+  },
+  "eval15": {
+    "Raw_Model": {
+      "standard": {
+        "psnr": 23.0448,
+        "ssim": 0.8439,
+        "lpips": 0.1248,
+        "de76": 10.9905,
+        "bright_err": -0.0006,
+        "abs_bright_err": 0.0571
+      },
+      "gt_mean": {
+        "psnr": 26.736,
+        "ssim": 0.862,
+        "lpips": 0.1202,
+        "de76": 8.3525,
+        "bright_err": -0.0014,
+        "abs_bright_err": 0.0014
+      }
+    },
+    "ExpGate": {
+      "standard": {
+        "psnr": 21.5728,
+        "ssim": 0.84,
+        "lpips": 0.1281,
+        "de76": 12.2,
+        "bright_err": -0.0222,
+        "abs_bright_err": 0.0721
+      },
+      "gt_mean": {
+        "psnr": 26.6966,
+        "ssim": 0.8622,
+        "lpips": 0.1186,
+        "de76": 8.34,
+        "bright_err": -0.0016,
+        "abs_bright_err": 0.0016
+      }
+    },
+    "ExpGate+Tone": {
+      "standard": {
+        "psnr": 19.9494,
+        "ssim": 0.8231,
+        "lpips": 0.1327,
+        "de76": 14.0428,
+        "bright_err": -0.059,
+        "abs_bright_err": 0.0964
+      },
+      "gt_mean": {
+        "psnr": 25.2099,
+        "ssim": 0.8508,
+        "lpips": 0.1183,
+        "de76": 8.7863,
+        "bright_err": -0.0013,
+        "abs_bright_err": 0.0013
+      }
+    },
+    "ExpGate+Tone+DenoiseDetail": {
+      "standard": {
+        "psnr": 19.8343,
+        "ssim": 0.8156,
+        "lpips": 0.1443,
+        "de76": 14.2168,
+        "bright_err": -0.059,
+        "abs_bright_err": 0.0965
+      },
+      "gt_mean": {
+        "psnr": 25.0123,
+        "ssim": 0.8433,
+        "lpips": 0.1302,
+        "de76": 8.9788,
+        "bright_err": -0.0013,
+        "abs_bright_err": 0.0013
+      }
+    },
+    "ExpGate+Tone+Mertens": {
+      "standard": {
+        "psnr": 20.0537,
+        "ssim": 0.8242,
+        "lpips": 0.132,
+        "de76": 13.6144,
+        "bright_err": -0.0392,
+        "abs_bright_err": 0.0935
+      },
+      "gt_mean": {
+        "psnr": 25.4908,
+        "ssim": 0.8488,
+        "lpips": 0.1201,
+        "de76": 8.8567,
+        "bright_err": -0.0008,
+        "abs_bright_err": 0.0008
+      }
+    },
+    "ISP_Full": {
+      "standard": {
+        "psnr": 19.9515,
+        "ssim": 0.8169,
+        "lpips": 0.1438,
+        "de76": 13.7866,
+        "bright_err": -0.0392,
+        "abs_bright_err": 0.0935
+      },
+      "gt_mean": {
+        "psnr": 25.2911,
+        "ssim": 0.8415,
+        "lpips": 0.1322,
+        "de76": 9.0441,
+        "bright_err": -0.0008,
+        "abs_bright_err": 0.0008
+      }
+    },
+    "ISP_Full+SoftWB": {
+      "standard": {
+        "psnr": 19.8989,
+        "ssim": 0.8166,
+        "lpips": 0.1447,
+        "de76": 13.9423,
+        "bright_err": -0.0392,
+        "abs_bright_err": 0.0936
+      },
+      "gt_mean": {
+        "psnr": 25.1873,
+        "ssim": 0.8412,
+        "lpips": 0.1332,
+        "de76": 9.2248,
+        "bright_err": -0.0008,
+        "abs_bright_err": 0.0008
+      }
+    }
+  }
+}

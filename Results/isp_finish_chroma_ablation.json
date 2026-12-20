@@ -1,0 +1,132 @@
+{
+  "ExpGate+Tone": {
+    "LIME": {
+      "brisque": 20.44,
+      "clip_iqa": 0.7647
+    },
+    "DICM": {
+      "brisque": 21.13,
+      "clip_iqa": 0.7258
+    },
+    "MEF": {
+      "brisque": 25.79,
+      "clip_iqa": 0.6991
+    },
+    "NPE": {
+      "brisque": 18.42,
+      "clip_iqa": 0.6624
+    },
+    "VV": {
+      "brisque": 17.74,
+      "clip_iqa": 0.4801
+    },
+    "MEAN5": {
+      "brisque": 20.7,
+      "clip_iqa": 0.6664
+    }
+  },
+  "ExpGate+Tone+Chroma": {
+    "LIME": {
+      "brisque": 20.46,
+      "clip_iqa": 0.6788
+    },
+    "DICM": {
+      "brisque": 21.15,
+      "clip_iqa": 0.6508
+    },
+    "MEF": {
+      "brisque": 25.79,
+      "clip_iqa": 0.6443
+    },
+    "NPE": {
+      "brisque": 18.44,
+      "clip_iqa": 0.6714
+    },
+    "VV": {
+      "brisque": 17.74,
+      "clip_iqa": 0.4073
+    },
+    "MEAN5": {
+      "brisque": 20.71,
+      "clip_iqa": 0.6105
+    }
+  },
+  "ExpGate+Tone+Mertens": {
+    "LIME": {
+      "brisque": 19.28,
+      "clip_iqa": 0.753
+    },
+    "DICM": {
+      "brisque": 19.96,
+      "clip_iqa": 0.7148
+    },
+    "MEF": {
+      "brisque": 24.07,
+      "clip_iqa": 0.696
+    },
+    "NPE": {
+      "brisque": 16.95,
+      "clip_iqa": 0.6574
+    },
+    "VV": {
+      "brisque": 16.3,
+      "clip_iqa": 0.4662
+    },
+    "MEAN5": {
+      "brisque": 19.31,
+      "clip_iqa": 0.6575
+    }
+  },
+  "ExpGate+Tone+Mertens+Chroma": {
+    "LIME": {
+      "brisque": 19.79,
+      "clip_iqa": 0.6537
+    },
+    "DICM": {
+      "brisque": 20.58,
+      "clip_iqa": 0.6303
+    },
+    "MEF": {
+      "brisque": 24.94,
+      "clip_iqa": 0.6188
+    },
+    "NPE": {
+      "brisque": 17.42,
+      "clip_iqa": 0.6676
+    },
+    "VV": {
+      "brisque": 17.01,
+      "clip_iqa": 0.3912
+    },
+    "MEAN5": {
+      "brisque": 19.95,
+      "clip_iqa": 0.5923
+    }
+  },
+  "ExpGate+Tone+Mertens+Chroma+WB": {
+    "LIME": {
+      "brisque": 19.5,
+      "clip_iqa": 0.6502
+    },
+    "DICM": {
+      "brisque": 20.32,
+      "clip_iqa": 0.6269
+    },
+    "MEF": {
+      "brisque": 24.48,
+      "clip_iqa": 0.6206
+    },
+    "NPE": {
+      "brisque": 17.12,
+      "clip_iqa": 0.6654
+    },
+    "VV": {
+      "brisque": 16.86,
+      "clip_iqa": 0.3909
+    },
+    "MEAN5": {
+      "brisque": 19.66,
+      "clip_iqa": 0.5908
+    }
+  }
+}

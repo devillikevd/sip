@@ -670,10 +670,11 @@ def build_pdf():
                     ["Model", "LIME(10)", "DICM(69)", "MEF(17)", "NPE(8)", "VV(24)", "Mean-5"],
                     ["Raw Input", "19.0/.700", "20.1/.678", "21.2/.598", "16.7/.741", "11.4/.526", "17.7/.648"],
                     ["Retinexformer", "15.8/.650", "16.0/.606", "13.6/.645", "13.1/.449", "9.6/.357", "13.6/.541"],
-                    ["L_RST-D2+EG", "19.1/.682", "19.9/.678", "25.9/.630", "16.2/.688", "16.0/.458", "19.4/.627"],
                     ["L_RST-384+EG", "20.8/.709", "21.0/.694", "27.2/.646", "17.8/.707", "17.6/.456", "20.9/.642"],
                     ["L_RST-Ep94+EG", "21.1/.717", "21.0/.700", "26.7/.647", "18.0/.706", "17.5/.463", "20.9/.646"],
-                ], [0.75 * inch, 0.46 * inch, 0.48 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5], font_size=5.0, vpad=1.3),
+                    ["L_RST+ISP(T+M)", "19.3/.753", "20.0/.715", "24.1/.696", "17.0/.657", "16.3/.466", "19.3/.658"],
+                    ["L_RST+ISP(T)", "20.4/.765", "21.1/.726", "25.8/.699", "18.4/.662", "17.7/.480", "20.7/.666"],
+                ], [0.75 * inch, 0.46 * inch, 0.48 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5, 6], font_size=4.9, vpad=1.05),
             ]))
             story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.95 * inch))
             story.append(KeepTogether([

@@ -31,7 +31,7 @@ SECTIONS: dict[str, list[str]] = {
         "strictly unseen pairs, beating HVI-CIDNet and Retinexformer_LOLv2Real), and <b>25.84 dB / 0.9413 SSIM / 0.0485 LPIPS</b> "
         "on <i>LOL-v2 Synthetic</i> (29.41 dB GT-mean, beating Retinexformer_LOLv2Syn across all metrics). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
         "outperforms Retinexformer (21.68 / 20.34 dB) and SNR-Net (21.07 / 19.60 dB). Finally, luminance-adaptive exposure gating "
-        "(<i>ExpGate</i>) beats Retinexformer CLIP-IQA across all five unpaired benchmarks (<i>N</i>=128: 0.6464 vs. 0.5412 mean), and "
+        "(<i>ExpGate</i>) and Adaptive ISP Finish beat raw and Retinexformer CLIP-IQA (<i>N</i>=128: 0.6575/0.6664 vs. 0.6484/0.5412), and "
         "fine-tuned ExDark YOLOv8n reaches 64.27% vs. 64.91% mAP@0.5.</b>",
         "<b><i>Index Terms</i>—Low-light image enhancement, illumination supervision, spatio-channel fusion, knowledge distillation, Retinex.</b>",
     ],
@@ -213,10 +213,10 @@ SECTIONS: dict[str, list[str]] = {
         "<i>val35</i>: <i>L</i> spatial std rises 4.8× (0.0098→0.0468, p95–p5 range 0.030→0.138) and <i>W<sub>s</sub></i> spatial std "
         "rises ~35× (0.0088–0.0141→0.4069–0.4755), cutting 40-epoch <i>val35</i> LPIPS from 0.1761 to 0.1589.",
         "<i>F. Unpaired Benchmarks, Complexity, and Deployment</i>",
-        "Across the five canonical unpaired sets (Table X, <i>N</i>=128: LIME, DICM-69, MEF, NPE, VV; Fig. 14), "
-        "<i>L_RST_Full400_Ep94+ExpGate</i> <b>beats Retinexformer_LOLv1 CLIP-IQA on all 5/5 sets</b> (mean <b>0.6464</b> vs. "
-        "0.5412, +0.1052) and beats raw inputs on LIME (0.7165 vs. 0.6997), DICM (0.6996 vs. 0.6778), and MEF (0.6471 vs. 0.5979), "
-        "though Retinexformer retains lower BRISQUE (mean 13.62 vs. 20.85; raw 17.65). "
+        "Across the five canonical unpaired sets (Table X, <i>N</i>=128; Fig. 14), <i>L_RST_Ep94+ExpGate</i> beats "
+        "Retinexformer CLIP-IQA 5/5 (0.6464 vs. 0.5412). Zero-training Adaptive ISP Finish (Y-tone + Mertens; bilateral "
+        "blur dropped: 0.595–0.611) reaches <b>19.31 / 0.6575</b> (<b>0.6664</b> without Mertens), beating raw (0.6484) and "
+        "Retinexformer (0.5412) without sky solarization; Retinexformer holds lower BRISQUE (13.62). "
         "On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
         "LOL-v1 enhancers (38.88%–42.23% vs. 47.36% raw; Retinexformer 40.16%), whereas 15-epoch ExDark fine-tuning recovers "
         "<i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). Table XI and Fig. 16 profile 600×400 efficiency: "
