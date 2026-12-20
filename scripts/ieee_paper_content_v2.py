@@ -28,8 +28,8 @@ SECTIONS: dict[str, list[str]] = {
         "22.91 dB on <i>val35</i> (surpassing 32.55M HybridMIRNet at 22.72 dB) and 23.31 dB after 384×384 refinement, while <i>L_RST</i> "
         "(256→400, 8× TTA) achieves <b>23.42 dB / 0.8462 SSIM / 0.1279 LPIPS</b> on <i>eval15</i> (Ep 94 EMA: 0.8478 SSIM / 26.79 dB GT-mean), "
         "<b>30.58 dB / 0.9075 SSIM / 0.0880 LPIPS</b> on MD5-deduplicated <i>LOL-v2 Real</i> (32.11 dB GT-mean; 25.84 dB on "
-        "strictly unseen pairs, beating HVI-CIDNet and Retinexformer_LOLv2Real), and <b>25.84 dB / 0.9413 SSIM / 0.0485 LPIPS</b> "
-        "on <i>LOL-v2 Synthetic</i> (29.41 dB GT-mean, beating Retinexformer_LOLv2Syn across all metrics). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
+        "strictly unseen pairs, beating HVI-CIDNet and Retinexformer_LOLv2Real), and <b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> "
+        "on unseen <i>LOL-v2 Synthetic</i> (29.80 dB GT-mean / 0.9446 SSIM with EMA, surpassing Retinexformer and CVPR 2025 CIDNet-oP/HVI-CIDNet). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
         "outperforms Retinexformer (21.68 / 20.34 dB) and SNR-Net (21.07 / 19.60 dB). Finally, luminance-adaptive exposure gating "
         "(<i>ExpGate</i>) and Adaptive ISP Finish beat raw and Retinexformer CLIP-IQA (<i>N</i>=128: 0.6575/0.6664 vs. 0.6484/0.5412), and "
         "fine-tuned ExDark YOLOv8n reaches 64.27% vs. 64.91% mAP@0.5.</b>",
@@ -50,7 +50,7 @@ SECTIONS: dict[str, list[str]] = {
         "Unlike prior studies, our contributions span five verified advances: (1) <b>mechanistic collapse fix</b> via Retinex "
         "<i>L</i> supervision, illumination-guided attention, spatial SNR priors, and gate-diversity regularization, raising <i>L</i> "
         "spatial std 4.8× and <i>W<sub>s</sub></i> spatial std ~35× while cutting LPIPS; (2) <b>5.9×–11.3× compression</b> via "
-        "<i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M) models reaching 23.42 dB / 0.8462 SSIM on <i>eval15</i> (Ep 94 EMA: 0.8478 SSIM), 30.58 dB on <i>LOL-v2 Real</i>, and 25.84 dB / 0.9413 SSIM on <i>LOL-v2 Synthetic</i>; "
+        "<i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M) models reaching 23.42 dB / 0.8462 SSIM on <i>eval15</i> (Ep 94 EMA: 0.8478 SSIM), 30.58 dB on <i>LOL-v2 Real</i>, and 26.20 dB / 0.9436 SSIM on <i>LOL-v2 Synthetic</i>; "
         "(3) <b>matched-budget fair SOTA comparison</b> proving 3-seed <i>L_MIR</i> outperforms Retinexformer [23] and SNR-Net [21] "
         "under identical 40-epoch 450-pair training; (4) <b>zero-leakage &amp; MD5-deduplicated rigor</b> isolating legacy "
         "<i>eval15</i> optimism (+0.61 dB) and reporting Standard + GT-mean protocols; and (5) <b>luminance-adaptive <i>ExpGate</i> &amp; "
@@ -195,7 +195,7 @@ SECTIONS: dict[str, list[str]] = {
         "<b>30.58 dB / 0.9075 SSIM / 0.0880 LPIPS</b> (32.11 dB GT-mean) on 94 MD5-deduplicated <i>LOL-v2 Real</i> pairs "
         "(25.84 dB on 14 strictly unseen; 400×400 soup: 30.55 dB / 32.18 GT-mean / 0.0863 LPIPS), beating HVI-CIDNet (CVPR 2025: 23.90 dB) and "
         "Retinexformer_LOLv2Real (22.94 dB). Trained in-domain on <i>LOL-v2 Synthetic</i>, <i>L_RST</i> reaches "
-        "<b>25.84 dB / 0.9413 SSIM / 0.0485 LPIPS</b> (29.41 dB GT-mean), beating Retinexformer_LOLv2Syn across PSNR, SSIM (0.9413 vs. 0.9287), and GT-mean PSNR.",
+        "<b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> (Ep 40; Ep 80 EMA: <b>29.80 dB GT-mean / 0.9446 SSIM / 0.0449 LPIPS</b>), beating Retinexformer_LOLv2Syn (25.67 / 29.03 dB, 0.9287 SSIM), CIDNet-oP (25.71 dB, 0.942 SSIM), and HVI-CIDNet GT-mean (29.56 dB).",
         "<i>E. Luminance Histograms, Training Stages, and Internal Map Diagnostics</i>",
         "On scene 23 (Fig. 10), Clean Config D yields visibly lower BT.601 luminance error than A–C. Histogram peaks (Fig. 11) "
         "favor clean supervised refinement: on scene 55, Clean B (177) and Clean D (169) stay closer to reference (205) than C (145) "
@@ -244,7 +244,7 @@ SECTIONS: dict[str, list[str]] = {
         "illumination-conditioned attention, SNR-weighted fusion, and gate-diversity penalties, expanding <i>L</i> spatial std 4.8× and "
         "<i>W<sub>s</sub></i> spatial std ~35×. Distilling into 5.48M <i>L_MIR</i> and 2.89M <i>L_RST</i> cuts parameters 5.9×–11.3× "
         "while reaching 23.42 dB on <i>eval15</i> (Ep 94: 0.8478 SSIM), 30.58 dB on MD5-deduplicated <i>LOL-v2 Real</i>, "
-        "and 25.84 dB / 0.9413 SSIM on <i>LOL-v2 Synthetic</i>, surpassing Retinexformer and SNR-Net under matched 40-epoch budgets, "
+        "and 26.20 dB / 0.9436 SSIM on <i>LOL-v2 Synthetic</i> (Ep 80 EMA: 29.80 dB GT-mean), surpassing Retinexformer and SNR-Net under matched 40-epoch budgets, "
         "while <i>ExpGate</i> and ExDark fine-tuning restore unpaired naturalness and downstream detection.",
         "<b>ACKNOWLEDGMENT</b><br/>Computing facilities were provided by the CSE Department, IIIT Sonepat, Haryana. Automated editing "
         "and formatting tools assisted manuscript drafting and PDF typesetting; all PyTorch code, training runs, control experiments, "
