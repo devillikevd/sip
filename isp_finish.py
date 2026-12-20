@@ -28,9 +28,9 @@ def _to_f32(u8: np.ndarray) -> np.ndarray:
 def apply_exp_gate(
     pred_rgb: np.ndarray,
     in_rgb: np.ndarray,
-    y_low: float = 0.05,
+    y_low: float = 0.04,
     y_span: float = 0.30,
-    min_alpha: float = 0.25,
+    min_alpha: float = 0.12,
 ) -> np.ndarray:
     """Blend neural output with input based on input BT.601 mean luminance."""
     y_in = float((0.299 * in_rgb[..., 0] + 0.587 * in_rgb[..., 1] + 0.114 * in_rgb[..., 2]).mean())
@@ -40,11 +40,11 @@ def apply_exp_gate(
 
 def adaptive_tone_map_y(
     rgb: np.ndarray,
-    target_median: float = 0.42,
-    strength: float = 0.45,
-    gamma_min: float = 0.72,
+    target_median: float = 0.36,
+    strength: float = 0.35,
+    gamma_min: float = 0.80,
     gamma_max: float = 1.35,
-    shoulder_start: float = 0.80,
+    shoulder_start: float = 0.74,
 ) -> np.ndarray:
     """Gentle luminance-only median-gray nudge with soft highlight shoulder roll-off."""
     ycrcb = cv2.cvtColor(_to_u8(rgb), cv2.COLOR_RGB2YCrCb).astype(np.float32) / 255.0
@@ -80,11 +80,11 @@ def adaptive_tone_map_y(
 
 def virtual_mertens_fusion(
     rgb: np.ndarray,
-    ev_gammas: tuple[float, float, float] = (1.30, 1.00, 0.75),
-    contrast_w: float = 0.75,
-    sat_w: float = 0.50,
-    exp_w: float = 1.00,
-    blend: float = 0.65,
+    ev_gammas: tuple[float, float, float] = (1.35, 1.00, 0.86),
+    contrast_w: float = 0.80,
+    sat_w: float = 0.55,
+    exp_w: float = 0.90,
+    blend: float = 0.50,
 ) -> np.ndarray:
     """Fuse three virtual luminance-bracketed exposures using Mertens pyramids."""
     u8 = _to_u8(rgb)
@@ -193,6 +193,11 @@ def adaptive_isp_finish(
         out = adaptive_tone_map_y(out)
     if use_mertens:
         out = virtual_mertens_fusion(out)
+        # Keep true black night skies from turning milky gray
+        y_in_map = 0.299 * in_f[..., 0] + 0.587 * in_f[..., 1] + 0.114 * in_f[..., 2]
+        if float(np.percentile(y_in_map, 10)) < 0.03:
+            sky_w = np.clip((0.045 - y_in_map) / 0.035, 0.0, 1.0)[..., None] * 0.55
+            out = out * (1.0 - sky_w) + in_f * sky_w
     if use_denoise_detail:
         out = split_denoise_and_detail(out)
     elif use_chroma_denoise:

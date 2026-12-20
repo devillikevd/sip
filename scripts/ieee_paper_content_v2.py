@@ -31,7 +31,7 @@ SECTIONS: dict[str, list[str]] = {
         "strictly unseen pairs, beating HVI-CIDNet and Retinexformer_LOLv2Real), and <b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> "
         "on unseen <i>LOL-v2 Synthetic</i> (29.80 dB GT-mean / 0.9446 SSIM with EMA, surpassing Retinexformer and CVPR 2025 CIDNet-oP/HVI-CIDNet). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
         "outperforms Retinexformer (21.68 / 20.34 dB) and SNR-Net (21.07 / 19.60 dB). Finally, luminance-adaptive exposure gating "
-        "(<i>ExpGate</i>) and Adaptive ISP Finish beat raw and Retinexformer CLIP-IQA (<i>N</i>=128: 0.6575/0.6664 vs. 0.6484/0.5412), and "
+        "(<i>ExpGate</i>) and Adaptive ISP v2 beat raw inputs on both BRISQUE and CLIP-IQA (17.38/0.6670 vs. 17.65/0.6484; Retinexformer 0.5412), and "
         "fine-tuned ExDark YOLOv8n reaches 64.27% vs. 64.91% mAP@0.5.</b>",
         "<b><i>Index Terms</i>—Low-light image enhancement, illumination supervision, spatio-channel fusion, knowledge distillation, Retinex.</b>",
     ],
@@ -135,9 +135,9 @@ SECTIONS: dict[str, list[str]] = {
         "refined via Charbonnier + SSIM (color weight 0.0, <i>illum_sup</i>=0.1, <i>illum_aux</i>=0.05, <i>gate_reg</i>=0.005).",
         "<i>G. Exposure Gating and Zero-Training Adaptive ISP Finish</i>",
         "For unconstrained real-world images, luminance-aware <i>ExpGate</i> blends neural output <i>Î</i> with input <i>I</i> via "
-        "<i>α</i>=clip((0.35-<i>Y</i><sub>in</sub>)/0.30, 0.25, 1.0). Adaptive ISP Finish then operates on BT.601 luminance "
-        "<i>Y</i>: (1) median-gray gamma nudge toward 0.42 (<i>strength</i>=0.45, <i>γ</i>∈[0.72,1.35]) with asymptotic shoulder "
-        "roll-off above 0.80; and (2) optional virtual 3-exposure Mertens Laplacian fusion (<i>γ</i>∈{1.30,1.00,0.75}, blend=0.65). "
+        "<i>α</i>=clip((0.34-<i>Y</i><sub>in</sub>)/0.30, 0.12, 1.0). Adaptive ISP v2 then operates on BT.601 luminance "
+        "<i>Y</i>: (1) median-gray gamma nudge toward 0.36 (<i>strength</i>=0.35, <i>γ</i>∈[0.80,1.35]) with shoulder "
+        "roll-off above 0.74; (2) virtual 3-exposure Mertens fusion (<i>γ</i>∈{1.35,1.00,0.86}, blend=0.50); and (3) a black-sky anchor when <i>p</i><sub>10</sub>(<i>Y</i><sub>in</sub>)&lt;0.03. "
         "Bilateral luma/chroma denoising was tested and dropped after lowering CLIP-IQA (0.595–0.611).",
     ],
     "IV_Experiments": [
@@ -230,12 +230,12 @@ SECTIONS: dict[str, list[str]] = {
         "rises ~35× (0.0088–0.0141→0.4069–0.4755), cutting 40-epoch <i>val35</i> LPIPS from 0.1761 to 0.1589.",
         "<i>F. Unpaired Benchmarks, Complexity, and Deployment</i>",
         "Across the five canonical unpaired sets (Table X, <i>N</i>=128; Fig. 14), <i>L_RST_Ep94+ExpGate</i> beats "
-        "Retinexformer CLIP-IQA 5/5 (0.6464 vs. 0.5412). Zero-training Adaptive ISP Finish (Y-tone + Mertens; bilateral "
-        "blur dropped: 0.595–0.611) reaches <b>19.31 / 0.6575</b> (<b>0.6664</b> without Mertens), beating raw (0.6484) and "
-        "Retinexformer (0.5412) without sky solarization; Retinexformer holds lower BRISQUE (13.62). "
+        "Retinexformer CLIP-IQA 5/5 (0.6464 vs. 0.5412). Zero-training Adaptive ISP v2 (bilateral blur dropped: 0.595–0.611) "
+        "reaches <b>17.38 / 0.6670</b>, beating raw inputs on <i>both</i> BRISQUE (17.65) and CLIP-IQA (0.6484) and Retinexformer "
+        "CLIP-IQA (+0.1258) while avoiding sky solarization; Retinexformer holds lower BRISQUE (13.62). "
         "On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
         "Retinexformer (40.16%), whereas 15-epoch ExDark fine-tuning recovers <i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). "
-        "Lower Retinexformer BRISQUE (13.62 vs. 19.31) reflects smoother textures favored by BRISQUE, whereas CLIP-IQA rewards crispness and balanced sky exposure (Fig. 14). "
+        "Lower Retinexformer BRISQUE (13.62 vs. 17.38) reflects smoother textures favored by BRISQUE, whereas CLIP-IQA rewards crispness and balanced sky exposure (Fig. 14). "
         "Table XI and Fig. 16 profile 600×400 efficiency: <i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M) and GMACs 5.7× (1,861.6→326.8), while <i>L_RST</i> cuts them 11.3× and 11.9×.",
     ],
     "VI_Discussion_Limitations_Conclusion": [
@@ -249,7 +249,7 @@ SECTIONS: dict[str, list[str]] = {
         "so, a 32.55M network remains difficult to justify against lightweight Transformers such as Retinexformer (1.61M).",
         "<i>VII. Limitations</i>",
         "Four constraints shape future work: (1) under 6 GB VRAM and compact schedules, <i>eval15</i> standard PSNR "
-        "(23.42 dB Ep 25; 26.79 dB GT-mean Ep 94 EMA) trails 150k-iteration official Retinexformer (25.16 dB) and MacNet (25.87 dB), though "
+        "(23.42 dB Ep 25; 26.79 dB GT-mean Ep 94 EMA) trails 150k-iteration official Retinexformer (25.16 dB) and MacNet (25.87 dB)—and a 3-seed 20K-param global histogram calibrator (<i>HK-EC</i>) yielded only +0.010 dB (<i>p</i>=0.29) on <i>LOL-v2 Syn</i>, confirming intrinsic exposure ambiguity—though "
         "<i>L_MIR</i> beats Retinexformer and SNR-Net under matched 40-epoch budgets and <i>L_RST</i> surpasses HVI-CIDNet and Retinexformer_LOLv2Real "
         "on <i>LOL-v2 Real</i>; (2) our long-schedule runs use seed 42 only, whereas 15-epoch (B–G) and 40-epoch (<i>L_MIR</i>) runs "
         "span three seeds; (3) un-adapted LOL-v1 enhancers degrade zero-shot COCO YOLOv8n mAP on ExDark (38.9%–42.2% vs. 47.4% raw, "
