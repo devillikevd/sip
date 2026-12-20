@@ -426,10 +426,11 @@ def main():
         os.makedirs(ckpt_dir, exist_ok=True)
         os.makedirs(log_dir, exist_ok=True)
 
+    train_patch_size = None if (args.patch_size is None or args.patch_size <= 0) else args.patch_size
     train_ds = PairedRandomPatchDataset(
         args.train_low,
         args.train_high,
-        patch_size=args.patch_size,
+        patch_size=train_patch_size,
         augment=True,
         rot90=args.rot90,
         cache_ram=args.cache_ram,

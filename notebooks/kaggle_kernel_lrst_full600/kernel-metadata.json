@@ -1,0 +1,18 @@
+{
+  "id": "vdkivibes/hybridmirnet-l-rst-full600-ddp",
+  "title": "HybridMIRNet L_RST Full600 ZeroCrop DDP",
+  "code_file": "Kaggle_L_RST_Full600.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "soumikrakshit/lol-dataset",
+    "vdkivibes/lrst-full600-ckpt"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
