@@ -31,7 +31,7 @@ SECTIONS: dict[str, list[str]] = {
         "strictly unseen pairs, beating HVI-CIDNet and Retinexformer_LOLv2Real), and <b>25.84 dB / 0.9413 SSIM / 0.0485 LPIPS</b> "
         "on <i>LOL-v2 Synthetic</i> (29.41 dB GT-mean, beating Retinexformer_LOLv2Syn across all metrics). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
         "outperforms Retinexformer (21.68 / 20.34 dB) and SNR-Net (21.07 / 19.60 dB). Finally, luminance-adaptive exposure gating "
-        "(<i>ExpGate</i>) beats raw and Retinexformer CLIP-IQA on both LIME (0.7084) and DICM (0.6115), and "
+        "(<i>ExpGate</i>) beats Retinexformer CLIP-IQA across all five unpaired benchmarks (<i>N</i>=128: 0.6464 vs. 0.5412 mean), and "
         "fine-tuned ExDark YOLOv8n reaches 64.27% vs. 64.91% mAP@0.5.</b>",
         "<b><i>Index Terms</i>—Low-light image enhancement, illumination supervision, spatio-channel fusion, knowledge distillation, Retinex.</b>",
     ],
@@ -134,8 +134,8 @@ SECTIONS: dict[str, list[str]] = {
         "130-epoch Config B (MIRNet) and Config D (HybridMIRNet) models selected solely by <i>val35</i> PSNR, contrasting them with "
         "our legacy 130-epoch run trained on <i>our485</i> with <i>eval15</i> selection. For cross-dataset generalization, we evaluate "
         "100 <i>LOL-v2 Real_captured</i> and 100 <i>LOL-v2 Synthetic</i> test pairs, noting an exact MD5 check detects 3 shared GT "
-        "files between <i>LOL-v2 Real</i> test and <i>our485</i> (0 in <i>LOL-v2 Synthetic</i>). Unpaired blind testing uses 10 LIME [4] "
-        "and 21 DICM [9] frames.",
+        "files between <i>LOL-v2 Real</i> test and <i>our485</i> (0 in <i>LOL-v2 Synthetic</i>). Unpaired testing spans five canonical "
+        "sets (<i>N</i>=128): LIME [4] (10), DICM [9] (69), MEF (17), NPE (8), and VV (24).",
         "<i>Training Protocol and Controls.</i> Models train on an RTX 3050 (6 GB) using PyTorch 2.11 FP16 AMP forward passes with "
         "FP32 losses, AdamW (weight decay 10<sup>-4</sup>), grad-norm clip 1.0, cosine LR decay to 10<sup>-6</sup>, and random "
         "flips following the three-phase schedule of Table III. Phase 1 learns basic restoration at 128×128; Phase 2 enlarges patches "
@@ -213,11 +213,10 @@ SECTIONS: dict[str, list[str]] = {
         "<i>val35</i>: <i>L</i> spatial std rises 4.8× (0.0098→0.0468, p95–p5 range 0.030→0.138) and <i>W<sub>s</sub></i> spatial std "
         "rises ~35× (0.0088–0.0141→0.4069–0.4755), cutting 40-epoch <i>val35</i> LPIPS from 0.1761 to 0.1589.",
         "<i>F. Unpaired Benchmarks, Complexity, and Deployment</i>",
-        "On 10 LIME and 21 DICM unpaired images (Table X, Fig. 14), LOL-v1-trained models increase BRISQUE [27] over dark inputs "
-        "(Clean D: 26.46 vs. 18.97 on LIME; 19.92 vs. 12.82 on DICM; <i>L_MIR</i>: 22.25 / 20.16), while CLIP-IQA [12] drops below raw "
-        "inputs (0.662 vs. 0.700 on LIME; 0.551 vs. 0.581 on DICM). Applying input-luminance-adaptive exposure gating "
-        "(<i>L_RST+ExpGate</i>) cuts BRISQUE regression over raw inputs (+1.90 on LIME: 20.87; +1.25 on DICM: 14.07) while "
-        "<b>beating both raw and Retinexformer CLIP-IQA on LIME (0.7084 vs. 0.6997 / 0.6497) and DICM (0.6115 vs. 0.5811 / 0.5480)</b>. "
+        "Across the five canonical unpaired sets (Table X, <i>N</i>=128: LIME, DICM-69, MEF, NPE, VV; Fig. 14), "
+        "<i>L_RST_Full400_Ep94+ExpGate</i> <b>beats Retinexformer_LOLv1 CLIP-IQA on all 5/5 sets</b> (mean <b>0.6464</b> vs. "
+        "0.5412, +0.1052) and beats raw inputs on LIME (0.7165 vs. 0.6997), DICM (0.6996 vs. 0.6778), and MEF (0.6471 vs. 0.5979), "
+        "though Retinexformer retains lower BRISQUE (mean 13.62 vs. 20.85; raw 17.65). "
         "On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
         "LOL-v1 enhancers (38.88%–42.23% vs. 47.36% raw; Retinexformer 40.16%), whereas 15-epoch ExDark fine-tuning recovers "
         "<i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). Table XI and Fig. 16 profile 600×400 efficiency: "
@@ -324,7 +323,7 @@ TABLE_CAPTIONS: dict[str, str] = {
     "Tab07": "TABLE VII: 15-Epoch Three-Seed Ablations &amp; Mechanistic Controls (B–G)",
     "Tab08": "TABLE VIII: <i>LOL-v2</i> Cross-Dataset Transfer (100+100 Pairs)",
     "Tab09": "TABLE IX: Clean 130-Epoch (B vs. D) &amp; Legacy Stages",
-    "Tab10": "TABLE X: Unpaired No-Reference Scores (Mean ± Std.)",
+    "Tab10": "TABLE X: Canonical 5-Set Unpaired Scores (N=128; BRISQUE↓ / CLIP-IQA↑)",
     "Tab11": "TABLE XI: Inference Cost at 600×400 (RTX 3050)",
 }
 

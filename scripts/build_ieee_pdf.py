@@ -667,12 +667,13 @@ def build_pdf():
             story.append(KeepTogether([
                 Paragraph(TC["Tab10"], s_tbl_cap),
                 ieee_table([
-                    ["Metric", "Raw", "Cln D", "L_MIR", "L_RST+EG", "RF-LOL1"],
-                    ["LIME (10) BRISQUE↓", "18.97", "26.46", "22.25", "20.87", "15.76"],
-                    ["LIME (10) CLIP-IQA↑", "0.700", "0.662", "0.565", "0.708", "0.650"],
-                    ["DICM (21) BRISQUE↓", "12.82", "19.92", "20.16", "14.07", "10.59"],
-                    ["DICM (21) CLIP-IQA↑", "0.581", "0.551", "0.450", "0.612", "0.548"],
-                ], [0.95 * inch, 0.48 * inch, 0.48 * inch, 0.48 * inch, 0.54 * inch, 0.60 * inch], bold_rows=[4], font_size=5.55, vpad=1.4),
+                    ["Model", "LIME(10)", "DICM(69)", "MEF(17)", "NPE(8)", "VV(24)", "Mean-5"],
+                    ["Raw Input", "19.0/.700", "20.1/.678", "21.2/.598", "16.7/.741", "11.4/.526", "17.7/.648"],
+                    ["Retinexformer", "15.8/.650", "16.0/.606", "13.6/.645", "13.1/.449", "9.6/.357", "13.6/.541"],
+                    ["L_RST-D2+EG", "19.1/.682", "19.9/.678", "25.9/.630", "16.2/.688", "16.0/.458", "19.4/.627"],
+                    ["L_RST-384+EG", "20.8/.709", "21.0/.694", "27.2/.646", "17.8/.707", "17.6/.456", "20.9/.642"],
+                    ["L_RST-Ep94+EG", "21.1/.717", "21.0/.700", "26.7/.647", "18.0/.706", "17.5/.463", "20.9/.646"],
+                ], [0.75 * inch, 0.46 * inch, 0.48 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5], font_size=5.0, vpad=1.3),
             ]))
             story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.95 * inch))
             story.append(KeepTogether([

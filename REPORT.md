@@ -107,8 +107,13 @@ Finally, `Kaggle_L_RST_Day2` (`2.89M`, `180ep@256`, Charbonnier+SSIM, `--color_w
   - *Earlier baseline:* `Ep10_EMA` (`8× TTA`) scored `23.16 dB / 26.78 dB GT-Mean | 0.8472 SSIM | 0.1273 LPIPS | 10.90 ΔE76`.
   - *Convergence diagnostic:* `train_psnr` rose `29.76 → 30.68 dB` across 94 epochs while `eval15` std PSNR peaked at Ep 25 (`23.32 dB` single-pass) and oscillated at `22.9–23.15 dB`, showing `2.89M L_RST` has saturated `our485` (485 images).
 
-### 2.6 Day 7–8 Unpaired `ExpGate`, Fine-Tuned `ExDark`, and Qualitative Figures
-- **Unpaired (`Results/day7_unpaired.md`):** `L_RST_Day2_ExpGate` scores `19.14 BRISQUE / 0.6821 CLIP-IQA` on `LIME (10)` (vs `Raw_Input` `18.97 / 0.6997`) and `12.98 BRISQUE / 0.5821 CLIP-IQA` on `DICM (21)` (vs `Raw_Input` `12.82 / 0.5811`).
+### 2.6 Day 7–8 Unpaired `ExpGate`, Canonical 5-Dataset Benchmark, Fine-Tuned `ExDark`, and Qualitative Figures
+- **Unpaired 2-set (`Results/day7_unpaired.md`):** `L_RST_Day2_ExpGate` scores `19.14 BRISQUE / 0.6821 CLIP-IQA` on `LIME (10)` (vs `Raw_Input` `18.97 / 0.6997`) and `12.98 BRISQUE / 0.5821 CLIP-IQA` on `DICM (21)` (vs `Raw_Input` `12.82 / 0.5811`).
+- **Canonical 5-Dataset Unpaired Suite (`Results/unpaired_5bench.md`, `N=128`, `max_side=768`):** Evaluated `LIME (10)`, `DICM-69 (69)`, `MEF (17)`, `NPE (8)`, and `VV (24)`!
+  - **`L_RST_Full400_Ep94_ExpGate`:** `LIME 21.09 / 0.7165`, `DICM 20.95 / 0.6996`, `MEF 26.73 / 0.6471`, `NPE 18.04 / 0.7061`, `VV 17.46 / 0.4627`, **`5-Set Mean: 20.85 BRISQUE / 0.6464 CLIP-IQA`** — **beats `Retinexformer_LOLv1` on CLIP-IQA across all 5/5 sets** (`0.6464` vs `0.5412`, **`+0.1052`**; beats `Raw` on `LIME`, `DICM`, `MEF`), while `Retinexformer_LOLv1` achieves lower mean BRISQUE (`13.62` vs `20.85`).
+  - `L_RST_Full400_Soup_ExpGate`: `5-Set Mean 21.00 / 0.6438` (`MEF` CLIP-IQA **`0.6474`**).
+  - `L_RST_384_Polish_ExpGate`: `5-Set Mean 20.87 / 0.6424`.
+  - `Raw_Input`: `5-Set Mean 17.65 / 0.6484`.
 - **ExDark Fine-Tuned `YOLOv8n` (`Results/day7_exdark_finetuned.md`, 15ep @ `384×384`):** `Raw_ExDark_YOLO = 64.91% mAP@0.5 / 41.39% mAP@0.5:0.95` vs `L_RST_Day2_ExpGate_YOLO = 64.27% mAP@0.5 / 40.58% mAP@0.5:0.95`.
 - **Day 8 Visuals:** Updated `Results/phase3_pareto.png` (from `Results/phase3_pareto_points.json`) and generated `Results/day8_qualitative_sota.png` (`Raw`, `Clean D`, `L_MIR Day2`, `L_RST Day2`, `Retinexformer`, `GT` with zoomed crops).
 
