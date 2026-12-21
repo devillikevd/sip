@@ -1,0 +1,18 @@
+{
+  "id": "vdkivibes/hybridmirnet-l-rst-lolv2syn-384-ddp-s123",
+  "title": "HybridMIRNet L_RST LOLv2Syn 384 DDP s123",
+  "code_file": "Kaggle_L_RST_LOLv2Syn_s123.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "tanhyml/lol-v2-dataset",
+    "vdkivibes/lrst-lolv2syn-ckpt"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

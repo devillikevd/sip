@@ -1,0 +1,26 @@
+{
+  "LIME": {
+    "brisque": 18.17,
+    "clip_iqa": 0.7385
+  },
+  "DICM": {
+    "brisque": 18.29,
+    "clip_iqa": 0.7297
+  },
+  "MEF": {
+    "brisque": 21.03,
+    "clip_iqa": 0.6853
+  },
+  "NPE": {
+    "brisque": 17.06,
+    "clip_iqa": 0.6846
+  },
+  "VV": {
+    "brisque": 13.09,
+    "clip_iqa": 0.486
+  },
+  "MEAN5": {
+    "brisque": 17.53,
+    "clip_iqa": 0.6648
+  }
+}

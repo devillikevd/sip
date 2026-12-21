@@ -138,7 +138,8 @@ SECTIONS: dict[str, list[str]] = {
         "<i>α</i>=clip((0.34-<i>Y</i><sub>in</sub>)/0.30, 0.12, 1.0). Adaptive ISP v2 then operates on BT.601 luminance "
         "<i>Y</i>: (1) median-gray gamma nudge toward 0.36 (<i>strength</i>=0.35, <i>γ</i>∈[0.80,1.35]) with shoulder "
         "roll-off above 0.74; (2) virtual 3-exposure Mertens fusion (<i>γ</i>∈{1.35,1.00,0.86}, blend=0.50); and (3) a black-sky anchor when <i>p</i><sub>10</sub>(<i>Y</i><sub>in</sub>)&lt;0.03. "
-        "Bilateral luma/chroma denoising was tested and dropped after lowering CLIP-IQA (0.595–0.611).",
+        "A 3.3K-param <i>D-MEF</i> head matches base fidelity vs. fixed Mertens (26.055 vs. 25.919 dB; base 26.053). "
+        "Bilateral blur was dropped (CLIP-IQA 0.595–0.611).",
     ],
     "IV_Experiments": [
         "<i>Datasets and Split Hygiene.</i> LOL-v1 [14] provides 485 training pairs (<i>our485</i>) and 15 test pairs (<i>eval15</i>, "
