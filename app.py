@@ -1080,6 +1080,8 @@ def _default_ckpt_for_config(cfg: str) -> Optional[str]:
     cands = []
     if cfg == "L_RST":
         cands = [
+            ROOT_DIR / "experiments" / "kaggle_outputs_lrst_full600" / "outputs" / "checkpoints" / "lrst_full600_soup_ema.pth",
+            ROOT_DIR / "experiments" / "kaggle_outputs_lrst_full600" / "outputs" / "checkpoints" / "best_model.pth",
             ROOT_DIR / "experiments" / "kaggle_outputs_lrst_full400" / "outputs" / "checkpoints" / "lrst_full400_ep94_ema.pth",
             ROOT_DIR / "experiments" / "kaggle_outputs_lrst_full400" / "outputs" / "checkpoints" / "best_model.pth",
             ROOT_DIR / "experiments" / "colab_lrst_all485_400" / "best_ema_model.pth",

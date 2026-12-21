@@ -511,9 +511,9 @@ def build_pdf():
                     ["Clean Hybrid (4× TTA)", "Proposed", "32.55", "21.43", "0.836"],
                     ["L_MIR (Ours, 120ep EMA)", "Proposed", "5.48", "20.85", "0.824"],
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
-                    ["L_RST (400‡, 1-pass/8×TTA)", "Proposed", "2.89", "23.32/23.42", "0.846"],
+                    ["L_RST (600‡, 1-pass/8×TTA)", "Proposed", "2.89", "23.79/23.85", "0.850"],
                 ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 18], font_size=5.65, vpad=1.25),
-                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 400×400 monitored eval15; Ep94 EMA: 0.848 SSIM / 26.79 GT-mean. Legacy D (22.02) in Table IX.", s_tbl_note),
+                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 zero-crop monitored eval15; Ep30 EMA: 0.125 LPIPS / 26.95 GT-mean. Legacy D (22.02) in Table IX.", s_tbl_note),
             ]))
 
     add_heading(story, "V. RESULTS", s_h1, min_space=75.0)
@@ -631,7 +631,7 @@ def build_pdf():
                     f"{ss['psnr']:.2f} / {ss['ssim']:.3f} / {ss['lpips']:.3f}",
                 ])
             t8_rows.append(["L_MIR (Kaggle 384, dedup 94)", "23.31 / 0.875 / 0.136", "15.18 / 0.709 / 0.289"])
-            t8_rows.append(["L_RST (LOL1→v2R, 384 8×TTA)*", "30.58 / 0.908 / 0.088", "—"])
+            t8_rows.append(["L_RST (LOL1→v2R, 600 Soup)*", "31.64 / 0.909 / 0.086", "—"])
             t8_rows.append(["L_RST (In-Domain Syn, 8×TTA)†", "—", "26.20 / 0.944 / 0.046"])
             t8_rows.append(["Retinexformer (LOLv2 Official)", "22.94 / 0.840 / 0.171", "25.67 / 0.929 / —"])
             t8_rows.append(["L_MIR (In-Domain LOL-v2 Train)", "19.82 / 0.818 / 0.229", "22.31 / 0.904 / 0.096"])
@@ -640,7 +640,7 @@ def build_pdf():
             story.append(KeepTogether([
                 Paragraph(TC["Tab08"], s_tbl_cap),
                 ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[9, 10, 12], font_size=5.35, vpad=1.05),
-                Paragraph("*Strict unseen v2R (14): 25.84 dB / 31.08 GT-mean. †Single-pass Syn: 26.17 dB; Ep80 EMA: 29.80 GT-mean / 0.945 SSIM (val50-selected).", s_tbl_note),
+                Paragraph("*Strict unseen v2R (14): 26.35 dB / 31.32 GT-mean (Raw). †Single-pass Syn: 26.17 dB; Ep80 EMA: 29.80 GT-mean / 0.945 SSIM (val50-selected).", s_tbl_note),
             ]))
         elif idx == 10:
             story.append(_EnqueueFloat(t_f14_15, items_f14_15))

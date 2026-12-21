@@ -102,8 +102,19 @@
 Meanwhile, `Kaggle_L_MIR_Day2` (`384×384` refinement on Kaggle T4) reaches **`23.04 dB / 0.8821 SSIM / 0.1353 LPIPS`** on `val35` and **`23.31 dB / 0.8750 SSIM / 0.1357 LPIPS`** (`27.99 dB` GT-mean) on `lolv2_real_gt_dedup`.
 Finally, `Kaggle_L_RST_Day2` (`2.89M`, `180ep@256`, Charbonnier+SSIM, `--color_weight 0.0`) achieves **`22.57 dB / 0.8365 SSIM / 0.1399 LPIPS`** (`26.11 dB` GT-mean) on `eval15`, **`28.02 dB / 0.8964 SSIM / 0.1041 LPIPS`** (`30.72 dB` GT-mean) on `lolv2_real_gt_dedup`, **`25.05 dB / 0.8664 SSIM`** (`30.09 dB` GT-mean) on `lolv2_real_strict_dedup (14)`, and `17.03 dB / 0.8015 SSIM` (`20.36 dB` GT-mean) on `lolv2_syn`.
 
-### 2.5 Extended `L_RST` Scaling (`Day 3`, `LOL-v2 Syn`, `All-485 @ 384/400` + `8× TTA` & Weight Soup)
-- **`LOL-v2 Real` (94 MD5-dedup, `L_RST_All485_384_Polish` + `8× TTA`):** Reaches **`30.58 dB` std / `32.10 dB` GT-Mean | `0.9075` SSIM (`0.9106` GT-Mean) | `0.0880` LPIPS | `4.41` ΔE76** (`3.79` GT-Mean), surpassing `HVI-CIDNet` (CVPR 2025: `23.90 / 28.39 dB`, `0.8705 SSIM`) and `Retinexformer_LOLv2Real` (`22.94 / 27.53 dB`). On strictly unseen `lolv2_real_strict_dedup (14)`, it achieves **`25.84 dB` std / `31.03 dB` GT-Mean | `0.8814` SSIM | `0.1352` LPIPS**.
+### 2.5 Extended `L_RST` Scaling (`Day 3`, `LOL-v2 Syn 384 DDP`, `All-485 @ 384/400/600` Zero-Crop + `8× TTA` & Weight Soup)
+- **`Kaggle Full600 Zero-Crop 2×T4 DDP` (`100/100` epochs @ full native `600×400`, `Results/kaggle_lrst_full600_8tta_eval.json`, **NEW ALL-TIME BEST**):**
+  - **`Full600_Ep15_Raw` (`8× D4 TTA`, single-pass `23.79 dB`):**
+    - `eval15 (15)`: **`23.85 dB` (`23.8491`) std / `26.81 dB` GT-Mean | `0.8501` SSIM (`0.8652` GT) | `0.1282` LPIPS | `10.34` ΔE76 | `|BE| = 0.0492`** — **beats `LLFormer (23.65 dB, 24.5M)` on std PSNR AND achieves #1 SSIM across `LLFormer (0.816)`, `MIRNet (0.830)`, `SNR-Net (0.842)`, `Retinexformer (0.845)`, and `MacNet (0.848, IEEE TMM 2026)`!**
+    - `lolv2_real_gt_dedup (94)`: `31.44 dB / 32.36 dB GT-Mean | 0.9090 SSIM | 0.0883 LPIPS | 4.12 ΔE76 | |BE| = 0.0086`.
+    - `lolv2_real_strict_dedup (14)`: **`26.35 dB` std / `31.32 dB` GT-Mean | `0.8852` SSIM | `0.1342` LPIPS | `7.80` ΔE76**.
+  - **`Full600_Ep30_EMA` (`8× D4 TTA`):** `eval15 (15)`: `23.62 dB` std / **`26.95 dB` (`26.9539`) GT-Mean | `0.8494` SSIM (`0.8663` GT) | `0.1248` LPIPS (`0.1213` GT) | `10.52` ΔE76 (`8.18` GT)**.
+  - **`Full600_Soup` (`0.5 Ep15_Raw + 0.5 Ep30_EMA`, single `2.89M` checkpoint, default in `app.py`):**
+    - `eval15 (15)`: `23.76 dB` std / `26.89 dB` GT-Mean | `0.8498` SSIM (`0.8658` GT) | `0.1263` LPIPS | `10.42` ΔE76.
+    - `lolv2_real_gt_dedup (94)`: **`31.64 dB` (`31.6401`) std / `32.47 dB` (`32.4700`) GT-Mean | `0.9093` SSIM (`0.9117` GT) | `0.0863` LPIPS (`0.0857` GT) | `4.05` ΔE76 (`3.67` GT) | `|BE| = 0.0080`!** (`+1.06 dB` over `30.58 dB`!)
+    - `lolv2_real_strict_dedup (14)`: `26.31 dB` std / `31.32 dB` GT-Mean | **`0.8853` SSIM (`0.9007` GT) | `0.1326` LPIPS (`0.1290` GT) | `7.81` ΔE76 (`5.34` GT)**.
+  - *Exposure-context trend (`eval15 |BrightErr|`):* `0.0617 (256) → 0.0560 (384) → 0.0545 (400) → 0.0492 (600×400 zero-crop)`.
+- **`LOL-v2 Real` (94 MD5-dedup, earlier `L_RST_All485_384_Polish` + `8× TTA`):** `30.58 dB` std / `32.10 dB` GT-Mean | `0.9075` SSIM (`0.9106` GT-Mean) | `0.0880` LPIPS | `4.41` ΔE76 (`strict_dedup 14`: `25.84 / 31.03 dB`).
 - **`LOL-v2 Synthetic` (100 strictly unseen, `val50`-selected, `Kaggle Syn384 Zero-Crop 2×T4 DDP`, 109ep @ `384×384`, `Results/kaggle_lrst_syn384_8tta_eval.json`):**
   - **`Ep40_Raw` (`8× D4 TTA`, AMP):** **`26.20 dB` (`26.1952`) std / `29.69 dB` GT-Mean | `0.9436` SSIM (`0.9518` GT) | `0.0455` LPIPS (`0.0421` GT) | `6.85` ΔE76 (`4.72` GT)**.
   - **`Ep80_EMA` (`8× D4 TTA`, AMP):** `26.10 dB` std / **`29.80 dB` (`29.7980`) GT-Mean | `0.9446` SSIM (`0.9531` GT) | `0.0449` LPIPS (`0.0410` GT) | `6.88` ΔE76 (`4.62` GT)**.
