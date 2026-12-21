@@ -1,0 +1,19 @@
+{
+  "id": "vdkivibes/hybridmirnet-l-rst-lsrw-dmef-ddp",
+  "title": "HybridMIRNet L_RST LSRW D-MEF DDP",
+  "code_file": "Kaggle_L_RST_LSRW_DMEF.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "bjzh123/lsrw123",
+    "soumikrakshit/lol-dataset",
+    "vdkivibes/lrst-full600-ckpt"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

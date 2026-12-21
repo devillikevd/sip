@@ -72,6 +72,7 @@ def _p2_opt_img(path):
     src = src.replace('±{s[key][f\'{m}_std\']:.1f}', '')
     src = src.replace('±{s[key][f\'{m}_std\']:.2f}', '')
     src = src.replace('"HybridMIRNet_IEEE_Paper.pdf"', '"Paper_2.pdf"')
+    src = src.replace('shutil.copy2(OUT_PDF, OUT_PDF_10)', 'pass')
     src = src.replace('shutil.copyfile(OUT_PDF, OUT_PDF_10)', 'pass')
     src = src.replace(' and {OUT_PDF_10}', '')
 

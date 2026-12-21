@@ -394,6 +394,7 @@ def parse_args():
     parser.add_argument("--grad_accum", type=int, default=1)
     parser.add_argument("--cache_ram", action="store_true", help="Preload dataset images in RAM")
     parser.add_argument("--ddp", action="store_true", help="Enable DistributedDataParallel via torchrun")
+    parser.add_argument("--use_dmef", action="store_true", help="Attach 3.3K-param Differentiable MEF head (L_RST)")
     return parser.parse_args()
 
 
@@ -474,6 +475,8 @@ def main():
             "use_snr_prior": args.use_snr_prior,
             "color_space": args.color_space,
         }
+        if args.config == "L_RST" and args.use_dmef:
+            model_kwargs["use_dmef"] = True
     model = build_ablation_model(args.config, **model_kwargs).to(device)
     if args.channels_last:
         model = model.to(memory_format=torch.channels_last)
@@ -572,7 +575,11 @@ def main():
     elif args.init_weights and os.path.isfile(args.init_weights):
         ckpt = torch.load(args.init_weights, map_location=device, weights_only=False)
         state = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
-        model.load_state_dict(state)
+        if args.use_dmef:
+            missing, unexpected = model.load_state_dict(state, strict=False)
+            print(f"Warm-started L_RST+D-MEF (missing={len(missing)}, unexpected={len(unexpected)})")
+        else:
+            model.load_state_dict(state)
         if ema is not None:
             ema = ModelEMA(model, decay=args.ema_decay)
         print(f"Initialized model weights from {args.init_weights} for fresh fine-tuning")

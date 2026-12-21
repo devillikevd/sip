@@ -261,11 +261,17 @@ class HybridRestormer(nn.Module):
         use_illum_attn: bool = True,
         use_snr_prior: bool = True,
         color_space: str = "srgb",
+        use_dmef: bool = False,
     ):
         super().__init__()
         self.use_illum_attn = use_illum_attn
         self.use_snr_prior = use_snr_prior
         self.color_space = color_space.lower()
+        self.use_dmef = use_dmef
+        self.dmef = None
+        if use_dmef:
+            from models.dmef import DifferentiableMEFHead
+            self.dmef = DifferentiableMEFHead()
 
         self.illumination = IlluminationCurveEstimator(
             in_channels=in_channels,
@@ -315,6 +321,8 @@ class HybridRestormer(nn.Module):
             enhanced = torch.clamp(_hvi_to_rgb(base_cs + refined_residual.float()), 0.0, 1.0).to(rest_out.dtype)
         else:
             enhanced = torch.clamp(rest_out + refined_residual, 0.0, 1.0)
+        if self.dmef is not None:
+            enhanced = self.dmef(x_clamped, enhanced).to(rest_out.dtype)
 
         if not return_dict:
             return enhanced

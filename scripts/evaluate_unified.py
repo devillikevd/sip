@@ -140,13 +140,15 @@ def load_model_from_spec(
                 model_kwargs["use_snr_prior"] = bool(cargs["use_snr_prior"])
             if "color_space" in cargs:
                 model_kwargs["color_space"] = str(cargs["color_space"])
-    model = build_ablation_model(cfg, **model_kwargs).to(device).eval()
     if use_ema and isinstance(ckpt, dict) and ckpt.get("ema_state_dict") is not None:
         state = ckpt["ema_state_dict"]
     elif isinstance(ckpt, dict) and "model_state_dict" in ckpt:
         state = ckpt["model_state_dict"]
     else:
         state = ckpt
+    if cfg.upper() == "L_RST" and isinstance(state, dict) and any(k.startswith("dmef.") for k in state):
+        model_kwargs["use_dmef"] = True
+    model = build_ablation_model(cfg, **model_kwargs).to(device).eval()
     model.load_state_dict(state)
     return model
 

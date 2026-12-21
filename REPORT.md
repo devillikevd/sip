@@ -114,6 +114,18 @@ Finally, `Kaggle_L_RST_Day2` (`2.89M`, `180ep@256`, Charbonnier+SSIM, `--color_w
     - `lolv2_real_gt_dedup (94)`: **`31.64 dB` (`31.6401`) std / `32.47 dB` (`32.4700`) GT-Mean | `0.9093` SSIM (`0.9117` GT) | `0.0863` LPIPS (`0.0857` GT) | `4.05` ΔE76 (`3.67` GT) | `|BE| = 0.0080`!** (`+1.06 dB` over `30.58 dB`!)
     - `lolv2_real_strict_dedup (14)`: `26.31 dB` std / `31.32 dB` GT-Mean | **`0.8853` SSIM (`0.9007` GT) | `0.1326` LPIPS (`0.1290` GT) | `7.81` ΔE76 (`5.34` GT)**.
   - *Exposure-context trend (`eval15 |BrightErr|`):* `0.0617 (256) → 0.0560 (384) → 0.0545 (400) → 0.0492 (600×400 zero-crop)`.
+- **Cross-Domain Weight-Space Task Merging (`θ(λ) = (1-λ)·θ_Full600_Soup + λ·θ_Syn384_EMA`, ZERO extra params/compute, `Results/cross_domain_merge.json`, `Results/crossdom_v2r94_ispv2.json`, `Results/cross_domain_merge_pareto.png`):**
+  - *Why it works:* Real (`LOL-v1`) and Synthetic (`LOL-v2 Syn`) `L_RST` checkpoints share a mode-connected initialization ancestor; mixing `10–15%` synthetic weights acts as a noise-free clean-texture denoising regularizer without destroying real-camera tonal calibration.
+  - **`λ=0.10` (`experiments/lrst_crossdom_090_010_ema.pth`, `8× D4 TTA`):**
+    - `eval15 (15)`: `23.73 dB` std / **`27.54 dB` GT-Mean** | **`0.8537` SSIM (`0.8695` GT)** | **`0.1088` LPIPS (`0.1042` GT)** | `10.03` ΔE76 (`7.53` GT) — **beats official 150k-iteration `Retinexformer_LOLv1` on GT-Mean PSNR (`+0.37 dB`), SSIM (`+0.0096`), and LPIPS (`-0.0226`), and beats `MacNet` (IEEE TMM 2026) SSIM (`0.848`) by `+0.0057`!**
+    - `lolv2_real_strict_dedup (14)`: `25.81 dB` std / `30.72 dB` GT-Mean | `0.8809` SSIM | **`0.1203` LPIPS** (`-0.0123` vs `Full600_Soup`!).
+    - `lolv2_real_gt_dedup (94)`: `30.00 dB` std / `31.44 dB` GT-Mean | `0.9035` SSIM | **`0.0805` LPIPS (`0.0796` GT, ALL-TIME BEST!)** | bias **`-0.0006`**.
+    - `lolv2_syn (100)`: `18.02 dB / 0.8301 SSIM / 0.2090 LPIPS`.
+    - `N=128 5-bench unpaired + ISP v2`: **`16.85` BRISQUE (ALL-TIME BEST `L_RST`, `-0.80` below `Raw_Input 17.65`!) / `0.6606` CLIP-IQA** (`LIME 17.18 / 0.7416`, `DICM 17.94 / 0.7192`, `MEF 19.96 / 0.6777`, `NPE 16.90 / 0.6893`, `VV 12.28 / 0.4755`).
+  - **`λ=0.15` (`8× D4 TTA`):**
+    - `eval15 (15)`: `23.49 dB` std / **`27.72 dB` GT-Mean (`+0.91 dB` vs `Ep15_Raw`!)** | **`0.8536` SSIM** | **`0.1062` LPIPS (`0.1004` GT, `-0.0220`!)** | `10.01` ΔE76 (**`7.33` GT**, beats `Retinexformer 7.51`!).
+    - `lolv2_real_strict_dedup (14)`: `25.36 dB / 29.83 dB GT-Mean | 0.8731 SSIM | 0.1281 LPIPS`.
+    - `lolv2_syn (100)`: `18.42 dB / 0.8446 SSIM / 0.1975 LPIPS`.
 - **`LOL-v2 Real` (94 MD5-dedup, earlier `L_RST_All485_384_Polish` + `8× TTA`):** `30.58 dB` std / `32.10 dB` GT-Mean | `0.9075` SSIM (`0.9106` GT-Mean) | `0.0880` LPIPS | `4.41` ΔE76 (`strict_dedup 14`: `25.84 / 31.03 dB`).
 - **`LOL-v2 Synthetic` (100 strictly unseen, `val50`-selected, `Kaggle Syn384 Zero-Crop 2×T4 DDP`, 109ep @ `384×384`, `Results/kaggle_lrst_syn384_8tta_eval.json`):**
   - **`Ep40_Raw` (`8× D4 TTA`, AMP):** **`26.20 dB` (`26.1952`) std / `29.69 dB` GT-Mean | `0.9436` SSIM (`0.9518` GT) | `0.0455` LPIPS (`0.0421` GT) | `6.85` ΔE76 (`4.72` GT)**.

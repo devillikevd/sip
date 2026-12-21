@@ -1,0 +1,46 @@
+{
+  "lolv2_real_gt_dedup_8tta": {
+    "standard": {
+      "psnr": 29.996,
+      "ssim": 0.9035,
+      "lpips": 0.0805,
+      "de76": 4.9279,
+      "bright_err": -0.0006,
+      "abs_bright_err": 0.0158
+    },
+    "gt_mean": {
+      "psnr": 31.4392,
+      "ssim": 0.906,
+      "lpips": 0.0796,
+      "de76": 4.4011,
+      "bright_err": -0.0,
+      "abs_bright_err": 0.0
+    }
+  },
+  "unpaired_5bench_ispv2": {
+    "LIME": {
+      "brisque": 17.18,
+      "clip_iqa": 0.7416
+    },
+    "DICM": {
+      "brisque": 17.94,
+      "clip_iqa": 0.7192
+    },
+    "MEF": {
+      "brisque": 19.96,
+      "clip_iqa": 0.6777
+    },
+    "NPE": {
+      "brisque": 16.9,
+      "clip_iqa": 0.6893
+    },
+    "VV": {
+      "brisque": 12.28,
+      "clip_iqa": 0.4755
+    },
+    "MEAN5": {
+      "brisque": 16.85,
+      "clip_iqa": 0.6606
+    }
+  }
+}

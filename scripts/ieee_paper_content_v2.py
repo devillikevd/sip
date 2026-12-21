@@ -26,12 +26,12 @@ SECTIONS: dict[str, list[str]] = {
         "MIRNet, we distill the full model into lightweight <i>L_MIR</i> (5.48M, 5.9× fewer parameters) and Restormer-hybrid "
         "<i>L_RST</i> (2.89M, 11.3× fewer parameters, 11.9× fewer GMACs). Under strict zero-leakage selection, <i>L_MIR</i> reaches "
         "22.91 dB on <i>val35</i> (surpassing 32.55M HybridMIRNet at 22.72 dB) and 23.31 dB after 384×384 refinement, while <i>L_RST</i> "
-        "(256→600 zero-crop, 8× TTA) achieves <b>23.85 dB / 0.8501 SSIM / 0.1282 LPIPS</b> on <i>eval15</i> (Ep 30 EMA: 0.1248 LPIPS / 26.95 dB GT-mean, #1 SSIM), "
+        "(256→600 zero-crop, 8× TTA) achieves <b>23.85 dB / 0.8501 SSIM / 0.1282 LPIPS</b> on <i>eval15</i> (EMA: 0.1248 LPIPS / 26.95 GT; <i>λ</i>=0.10 merge: <b>0.8537 SSIM, 0.1088 LPIPS</b>), "
         "<b>31.64 dB / 0.9093 SSIM / 0.0863 LPIPS</b> on MD5-deduplicated <i>LOL-v2 Real</i> (soup; 32.47 dB GT-mean; 26.35 dB on "
         "strictly unseen pairs, beating HVI-CIDNet and Retinexformer_LOLv2Real), and <b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> "
         "on unseen <i>LOL-v2 Synthetic</i> (29.80 dB GT-mean / 0.9446 SSIM with EMA, surpassing Retinexformer and CVPR 2025 CIDNet-oP/HVI-CIDNet). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
         "outperforms Retinexformer (21.68 / 20.34 dB) and SNR-Net (21.07 / 19.60 dB). Finally, luminance-adaptive exposure gating "
-        "(<i>ExpGate</i>) and Adaptive ISP v2 beat raw inputs on both BRISQUE and CLIP-IQA (17.38/0.6670 vs. 17.65/0.6484; Retinexformer 0.5412), and "
+        "(<i>ExpGate</i>) and Adaptive ISP v2 beat raw inputs on both BRISQUE and CLIP-IQA (17.38/0.6670 vs. 17.65/0.6484; CrossDom+ISP: 16.85/0.6606; Retinexformer 0.5412), and "
         "fine-tuned ExDark YOLOv8n reaches 64.27% vs. 64.91% mAP@0.5.</b>",
         "<b><i>Index Terms</i>—Low-light image enhancement, illumination supervision, spatio-channel fusion, knowledge distillation, Retinex.</b>",
     ],
@@ -139,6 +139,7 @@ SECTIONS: dict[str, list[str]] = {
         "<i>Y</i>: (1) median-gray gamma nudge toward 0.36 (<i>strength</i>=0.35, <i>γ</i>∈[0.80,1.35]) with shoulder "
         "roll-off above 0.74; (2) virtual 3-exposure Mertens fusion (<i>γ</i>∈{1.35,1.00,0.86}, blend=0.50); and (3) a black-sky anchor when <i>p</i><sub>10</sub>(<i>Y</i><sub>in</sub>)&lt;0.03. "
         "A 3.3K-param <i>D-MEF</i> head matches base fidelity vs. fixed Mertens (26.055 vs. 25.919 dB; base 26.053). "
+        "Zero-cost cross-domain merging <i>θ</i>(<i>λ</i>)=(1-<i>λ</i>)<i>θ</i><sub>Real</sub>+<i>λθ</i><sub>Syn</sub> regularizes real sensors with noise-free synthetic priors. "
         "Bilateral blur was dropped (CLIP-IQA 0.595–0.611).",
     ],
     "IV_Experiments": [
@@ -212,7 +213,9 @@ SECTIONS: dict[str, list[str]] = {
         "(26.35 dB / 0.8852 SSIM / 31.32 GT-mean on 14 strictly unseen pairs), beating HVI-CIDNet (CVPR 2025: 23.90 dB / 0.8705 SSIM) and "
         "Retinexformer_LOLv2Real (22.94 dB). Trained in-domain on <i>LOL-v2 Synthetic</i>, <i>L_RST</i> reaches "
         "<b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> (single-pass: 26.17 dB; Ep 80 EMA: <b>29.80 dB GT-mean / 0.9446 SSIM / 0.0449 LPIPS</b>), beating Retinexformer_LOLv2Syn (25.67 / 29.03 dB, 0.9287 SSIM), CIDNet-oP (25.71 dB, 0.942 SSIM), and HVI-CIDNet GT-mean (29.56 dB). "
-        "Table VIII separates transfer (<i>LOL-v1</i>→<i>LOL-v2 Real</i>) and in-domain (<i>LOL-v2 Syn</i>) rows explicitly.",
+        "Table VIII separates transfer (<i>LOL-v1</i>→<i>LOL-v2 Real</i>) and in-domain (<i>LOL-v2 Syn</i>) rows explicitly. "
+        "Zero-cost Real+Syn merging (<i>λ</i>=0.10, 8×TTA) hits <b>0.8537 SSIM / 0.1088 LPIPS / 27.54 GT</b> on <i>eval15</i> "
+        "(<i>λ</i>=0.15: 0.1062 / 27.72 GT / 7.33 ΔE<sub>76</sub>), 0.1203 LPIPS on strict 14, and <b>0.0805 LPIPS</b> on <i>v2R</i> (94).",
         "<i>E. Luminance Histograms, Training Stages, and Internal Map Diagnostics</i>",
         "On scene 23 (Fig. 10), Clean Config D yields visibly lower BT.601 luminance error than A–C. Histogram peaks (Fig. 11) "
         "favor clean supervised refinement: on scene 55, Clean B (177) and Clean D (169) stay closer to reference (205) than C (145) "
@@ -232,7 +235,7 @@ SECTIONS: dict[str, list[str]] = {
         "<i>F. Unpaired Benchmarks, Complexity, and Deployment</i>",
         "Across the five canonical unpaired sets (Table X, <i>N</i>=128; Fig. 14), <i>L_RST_Ep94+ExpGate</i> beats "
         "Retinexformer CLIP-IQA 5/5 (0.6464 vs. 0.5412). Zero-training Adaptive ISP v2 (bilateral blur dropped: 0.595–0.611) "
-        "reaches <b>17.38 / 0.6670</b>, beating raw inputs on <i>both</i> BRISQUE (17.65) and CLIP-IQA (0.6484) and Retinexformer "
+        "reaches <b>17.38 / 0.6670</b> (CrossDom+ISP: <b>16.85 BRISQUE</b> / 0.6606, LIME 0.7416), beating raw inputs on <i>both</i> BRISQUE (17.65) and CLIP-IQA (0.6484) and Retinexformer "
         "CLIP-IQA (+0.1258) while avoiding sky solarization; Retinexformer holds lower BRISQUE (13.62). "
         "On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
         "Retinexformer (40.16%), whereas 15-epoch ExDark fine-tuning recovers <i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). "
@@ -260,7 +263,7 @@ SECTIONS: dict[str, list[str]] = {
         "We identified and eliminated illumination-map and fusion-gate collapse in HybridMIRNet through supervised lighting targets, "
         "illumination-conditioned attention, SNR-weighted fusion, and gate-diversity penalties, expanding <i>L</i> spatial std 4.8× and "
         "<i>W<sub>s</sub></i> spatial std ~35×. Distilling into 5.48M <i>L_MIR</i> and 2.89M <i>L_RST</i> cuts parameters 5.9×–11.3× "
-        "while reaching 23.85 dB / 0.8501 SSIM on <i>eval15</i> (#1 SSIM), 31.64 dB on MD5-deduplicated <i>LOL-v2 Real</i>, "
+        "while achieving 23.85 dB / 0.8501 SSIM on <i>eval15</i> (merged <i>λ</i>=0.10 trims LPIPS to 0.1088, 27.54 dB GT), 31.64 dB on <i>LOL-v2 Real</i>, "
         "and 26.20 dB / 0.9436 SSIM on <i>LOL-v2 Synthetic</i> (Ep 80 EMA: 29.80 dB GT-mean), surpassing Retinexformer and SNR-Net under matched 40-epoch budgets, "
         "while <i>ExpGate</i> and ExDark fine-tuning restore unpaired naturalness and downstream detection.",
         "<b>ACKNOWLEDGMENT</b><br/>Computing facilities were provided by the CSE Department, IIIT Sonepat, Haryana. Automated editing "
