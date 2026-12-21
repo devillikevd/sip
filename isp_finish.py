@@ -174,6 +174,45 @@ def chroma_only_denoise(
     return _to_f32(cv2.cvtColor(out_ycrcb, cv2.COLOR_YCrCb2RGB))
 
 
+def edge_gated_crisp(
+    rgb: np.ndarray,
+    in_rgb: np.ndarray,
+    gain: float = 0.35,
+    sigma: float = 0.85,
+    clamp_lim: float = 0.04,
+) -> np.ndarray:
+    """Zero-blur edge-gated Y-channel micro-detail boost (strictly skips flat dark noise/blocks)."""
+    y_in = (0.299 * in_rgb[..., 0] + 0.587 * in_rgb[..., 1] + 0.114 * in_rgb[..., 2]).astype(np.float32)
+    y_sm = cv2.GaussianBlur(y_in, (0, 0), sigmaX=2.0)
+    gx = cv2.Sobel(y_sm, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(y_sm, cv2.CV_32F, 0, 1, ksize=3)
+    grad = np.hypot(gx, gy)
+    edge_gate = np.clip((grad - 0.018) / 0.050, 0.0, 1.0)
+
+    ycrcb = cv2.cvtColor(_to_u8(rgb), cv2.COLOR_RGB2YCrCb).astype(np.float32) / 255.0
+    y = ycrcb[..., 0]
+    detail = np.clip(y - cv2.GaussianBlur(y, (0, 0), sigmaX=sigma), -clamp_lim, clamp_lim)
+    ycrcb[..., 0] = np.clip(y + gain * detail * edge_gate, 0.0, 1.0)
+    return _to_f32(cv2.cvtColor(_to_u8(ycrcb), cv2.COLOR_YCrCb2RGB))
+
+
+def suppress_dark_blocks(
+    rgb: np.ndarray,
+    in_rgb: np.ndarray,
+    blk_thr: float = 0.068,
+    blk_weight: float = 0.65,
+) -> np.ndarray:
+    """Optional anchor keeping textureless crushed JPEG shadow blocks deep & clean."""
+    y_in = (0.299 * in_rgb[..., 0] + 0.587 * in_rgb[..., 1] + 0.114 * in_rgb[..., 2]).astype(np.float32)
+    y_sm = cv2.GaussianBlur(y_in, (0, 0), sigmaX=2.0)
+    gx = cv2.Sobel(y_sm, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(y_sm, cv2.CV_32F, 0, 1, ksize=3)
+    grad = np.hypot(gx, gy)
+    dead = np.clip((blk_thr - y_sm) / 0.036, 0.0, 1.0) * np.clip((0.035 - grad) / 0.025, 0.0, 1.0)
+    w = cv2.GaussianBlur((dead * blk_weight).astype(np.float32), (0, 0), sigmaX=2.0)[..., None]
+    return np.clip(rgb * (1.0 - w) + np.clip(in_rgb * 1.15, 0.0, 1.0) * w, 0.0, 1.0).astype(np.float32)
+
+
 def adaptive_isp_finish(
     pred_rgb: np.ndarray,
     in_rgb: np.ndarray,
@@ -183,6 +222,8 @@ def adaptive_isp_finish(
     use_denoise_detail: bool = False,
     use_chroma_denoise: bool = False,
     use_wb: bool = False,
+    use_edge_crisp: bool = False,
+    use_anti_block: bool = False,
 ) -> np.ndarray:
     """Run the modular zero-training Adaptive ISP Finish pipeline."""
     out = np.clip(pred_rgb, 0.0, 1.0).astype(np.float32)
@@ -198,6 +239,10 @@ def adaptive_isp_finish(
         if float(np.percentile(y_in_map, 10)) < 0.03:
             sky_w = np.clip((0.045 - y_in_map) / 0.035, 0.0, 1.0)[..., None] * 0.55
             out = out * (1.0 - sky_w) + in_f * sky_w
+    if use_anti_block:
+        out = suppress_dark_blocks(out, in_f)
+    if use_edge_crisp:
+        out = edge_gated_crisp(out, in_f)
     if use_denoise_detail:
         out = split_denoise_and_detail(out)
     elif use_chroma_denoise:

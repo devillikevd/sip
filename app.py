@@ -1761,6 +1761,7 @@ def _infer_kwargs(tune: dict) -> dict:
         "super_sample": tune["super_sample"],
         "use_tta": tune.get("use_tta", False),
         "use_isp_finish": tune.get("use_isp_finish", True),
+        "use_anti_block": tune.get("use_anti_block", False),
     }
 
 
@@ -1786,6 +1787,7 @@ def run_inference_cached(
     super_sample: str = "HD Super-Sample (2× IBP + De-Blur)",
     use_tta: bool = False,
     use_isp_finish: bool = True,
+    use_anti_block: bool = False,
 ) -> dict:
     """Cached EXIF-safe inference preserving original high-res camera detail cleanly."""
     pil = _open_rgb_oriented(io.BytesIO(image_bytes))
@@ -1883,6 +1885,8 @@ def run_inference_cached(
                 use_mertens=True,
                 use_denoise_detail=False,
                 use_chroma_denoise=False,
+                use_edge_crisp=True,
+                use_anti_block=use_anti_block,
             )
         except Exception:
             pass
@@ -2099,9 +2103,14 @@ def render_sidebar():
             help="Averages 4 flip symmetries during Deep inference to reduce noise and boost texture sharpness (~4× slower).",
         )
         use_isp_finish = st.checkbox(
-            "Balanced ISP Finish (ExpGate + Tone + Mertens)",
+            "Balanced ISP Finish (ExpGate + Tone + Mertens + Edge Crisp)",
             value=True,
-            help="Adds zero-training adaptive Y-tone mapping, highlight roll-off, and virtual Mertens fusion (beats Retinexformer CLIP-IQA by +0.116 across 5 benchmarks).",
+            help="Adds zero-training adaptive Y-tone mapping, highlight roll-off, virtual Mertens fusion, and edge-gated crispness (16.72 BRISQUE / 0.6703 CLIP-IQA across 5 benchmarks).",
+        )
+        use_anti_block = st.checkbox(
+            "Dark JPEG Block Suppress (for crushed night walls)",
+            value=False,
+            help="Keeps textureless near-black 8×8 JPEG shadow blocks deep and clean instead of lifting them into blotchy gray patches.",
         )
 
         st.divider()
@@ -2195,6 +2204,7 @@ def render_sidebar():
         "super_sample": super_sample,
         "use_tta": use_tta,
         "use_isp_finish": use_isp_finish,
+        "use_anti_block": use_anti_block,
     }
     return config, ckpt_path, device_str, max_side, save_to_disk, tune
 

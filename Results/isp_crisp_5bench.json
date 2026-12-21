@@ -1,0 +1,32 @@
+{
+  "full600_soup_isp_crisp_mean5": {
+    "brisque": 16.72,
+    "clip_iqa": 0.6703
+  },
+  "crossdom_090_010_isp_crisp": {
+    "LIME": {
+      "brisque": 17.61,
+      "clip_iqa": 0.7362
+    },
+    "DICM": {
+      "brisque": 17.11,
+      "clip_iqa": 0.7086
+    },
+    "MEF": {
+      "brisque": 18.96,
+      "clip_iqa": 0.7093
+    },
+    "NPE": {
+      "brisque": 15.5,
+      "clip_iqa": 0.6833
+    },
+    "VV": {
+      "brisque": 10.89,
+      "clip_iqa": 0.4971
+    },
+    "MEAN5": {
+      "brisque": 16.01,
+      "clip_iqa": 0.6669
+    }
+  }
+}
