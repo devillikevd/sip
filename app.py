@@ -1887,6 +1887,7 @@ def run_inference_cached(
                 use_chroma_denoise=False,
                 use_edge_crisp=True,
                 use_anti_block=use_anti_block,
+                use_auto_deblock=True,
             )
         except Exception:
             pass
@@ -2108,9 +2109,9 @@ def render_sidebar():
             help="Adds zero-training adaptive Y-tone mapping, highlight roll-off, virtual Mertens fusion, and edge-gated crispness (16.72 BRISQUE / 0.6703 CLIP-IQA across 5 benchmarks).",
         )
         use_anti_block = st.checkbox(
-            "Dark JPEG Block Suppress (for crushed night walls)",
+            "Force Dark Shadow Anchor (auto-on for blocky JPEGs)",
             value=False,
-            help="Keeps textureless near-black 8×8 JPEG shadow blocks deep and clean instead of lifting them into blotchy gray patches.",
+            help="Compressed blocky night JPEGs are automatically cleaned on upload. Toggle ON only to force stronger black anchoring on PNG/RAW files.",
         )
 
         st.divider()

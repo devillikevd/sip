@@ -213,6 +213,54 @@ def suppress_dark_blocks(
     return np.clip(rgb * (1.0 - w) + np.clip(in_rgb * 1.15, 0.0, 1.0) * w, 0.0, 1.0).astype(np.float32)
 
 
+def auto_jpeg_dark_clean(
+    rgb: np.ndarray,
+    in_rgb: np.ndarray,
+) -> np.ndarray:
+    """Detect crushed 8x8 JPEG shadow blocks automatically and clean only flat dark zones.
+
+    Returns the input image unchanged on clean uncompressed/textured photos so
+    paired and unpaired benchmark sharpness is fully preserved.
+    """
+    y_in = (0.299 * in_rgb[..., 0] + 0.587 * in_rgb[..., 1] + 0.114 * in_rgb[..., 2]).astype(np.float32)
+    if float((y_in < 0.09).mean()) < 0.25:
+        return rgb
+    dx = np.abs(np.diff(y_in, axis=1))
+    dy = np.abs(np.diff(y_in, axis=0))
+    bx = (np.arange(dx.shape[1]) % 8 == 7)
+    by = (np.arange(dy.shape[0]) % 8 == 7)
+    dark_x = (y_in[:, :-1] < 0.09) & (y_in[:, 1:] < 0.09)
+    dark_y = (y_in[:-1, :] < 0.09) & (y_in[1:, :] < 0.09)
+    zx_b = (dx[:, bx] * dark_x[:, bx]).sum() / max(1, dark_x[:, bx].sum())
+    zx_i = (dx[:, ~bx] * dark_x[:, ~bx]).sum() / max(1, dark_x[:, ~bx].sum())
+    zy_b = (dy[by, :] * dark_y[by, :]).sum() / max(1, dark_y[by, :].sum())
+    zy_i = (dy[~by, :] * dark_y[~by, :]).sum() / max(1, dark_y[~by, :].sum())
+    b8_ratio = 0.5 * (zx_b / max(1e-6, zx_i) + zy_b / max(1e-6, zy_i))
+    flat_dark = float(((dx < 0.004) & dark_x).sum() / max(1, dark_x.sum()))
+    s_b8 = np.clip((b8_ratio - 1.22) / 0.55, 0.0, 1.0)
+    s_fl = np.clip((flat_dark - 0.80) / 0.14, 0.0, 1.0)
+    sev = float(np.clip(0.65 * s_b8 + 0.35 * s_fl, 0.0, 1.0))
+    if sev < 0.08:
+        return rgb
+
+    y_sm = cv2.GaussianBlur(y_in, (0, 0), sigmaX=2.2)
+    gx = cv2.Sobel(y_sm, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(y_sm, cv2.CV_32F, 0, 1, ksize=3)
+    grad = np.hypot(gx, gy)
+
+    # 1. Soft bilateral deblock exclusively on dim flat JPEG transition zones
+    dim_w = np.clip((0.135 - y_sm) / 0.060, 0.0, 1.0) * np.clip((0.048 - grad) / 0.032, 0.0, 1.0)
+    dim_w = cv2.GaussianBlur((dim_w * sev * 0.85).astype(np.float32), (0, 0), sigmaX=2.0)[..., None]
+    out_db = _to_f32(cv2.bilateralFilter(_to_u8(rgb), d=9, sigmaColor=24, sigmaSpace=14))
+    out = rgb * (1.0 - dim_w) + out_db * dim_w
+
+    # 2. Smoothly anchor dead crushed shadow macroblocks to clean deep charcoal
+    dead_w = np.clip((0.082 - y_sm) / 0.040, 0.0, 1.0) * np.clip((0.040 - grad) / 0.028, 0.0, 1.0)
+    dead_w = cv2.GaussianBlur((dead_w * sev * 0.82).astype(np.float32), (0, 0), sigmaX=2.4)[..., None]
+    in_char = cv2.GaussianBlur(np.clip(in_rgb * 1.08, 0.0, 1.0).astype(np.float32), (0, 0), sigmaX=1.6)
+    return np.clip(out * (1.0 - dead_w) + in_char * dead_w, 0.0, 1.0).astype(np.float32)
+
+
 def adaptive_isp_finish(
     pred_rgb: np.ndarray,
     in_rgb: np.ndarray,
@@ -224,6 +272,7 @@ def adaptive_isp_finish(
     use_wb: bool = False,
     use_edge_crisp: bool = False,
     use_anti_block: bool = False,
+    use_auto_deblock: bool = False,
 ) -> np.ndarray:
     """Run the modular zero-training Adaptive ISP Finish pipeline."""
     out = np.clip(pred_rgb, 0.0, 1.0).astype(np.float32)
@@ -241,6 +290,8 @@ def adaptive_isp_finish(
             out = out * (1.0 - sky_w) + in_f * sky_w
     if use_anti_block:
         out = suppress_dark_blocks(out, in_f)
+    elif use_auto_deblock:
+        out = auto_jpeg_dark_clean(out, in_f)
     if use_edge_crisp:
         out = edge_gated_crisp(out, in_f)
     if use_denoise_detail:
