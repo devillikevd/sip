@@ -1,0 +1,46 @@
+{
+  "dcdm_raw_body_010_8tta_eval15": {
+    "standard": {
+      "psnr": 23.9909,
+      "ssim": 0.8533,
+      "lpips": 0.1138,
+      "de76": 9.924,
+      "bright_err": -0.0029,
+      "abs_bright_err": 0.051
+    },
+    "gt_mean": {
+      "psnr": 27.2654,
+      "ssim": 0.8678,
+      "lpips": 0.1101,
+      "de76": 7.7292,
+      "bright_err": -0.0009,
+      "abs_bright_err": 0.0009
+    }
+  },
+  "dcdm_bfr_008_isp_autodeblock_crisp_5bench": {
+    "LIME": {
+      "brisque": 18.88,
+      "clip_iqa": 0.7332
+    },
+    "DICM": {
+      "brisque": 17.37,
+      "clip_iqa": 0.7121
+    },
+    "MEF": {
+      "brisque": 19.71,
+      "clip_iqa": 0.7041
+    },
+    "NPE": {
+      "brisque": 14.59,
+      "clip_iqa": 0.6819
+    },
+    "VV": {
+      "brisque": 11.33,
+      "clip_iqa": 0.4961
+    },
+    "MEAN5": {
+      "brisque": 16.38,
+      "clip_iqa": 0.6655
+    }
+  }
+}

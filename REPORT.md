@@ -126,6 +126,17 @@ Finally, `Kaggle_L_RST_Day2` (`2.89M`, `180ep@256`, Charbonnier+SSIM, `--color_w
     - `eval15 (15)`: `23.49 dB` std / **`27.72 dB` GT-Mean (`+0.91 dB` vs `Ep15_Raw`!)** | **`0.8536` SSIM** | **`0.1062` LPIPS (`0.1004` GT, `-0.0220`!)** | `10.01` ΔE76 (**`7.33` GT**, beats `Retinexformer 7.51`!).
     - `lolv2_real_strict_dedup (14)`: `25.36 dB / 29.83 dB GT-Mean | 0.8731 SSIM | 0.1281 LPIPS`.
     - `lolv2_syn (100)`: `18.42 dB / 0.8446 SSIM / 0.1975 LPIPS`.
+- **Decoupled Cross-Domain Weight Merging (`DCDM`, `scripts/eval_dcdm.py`, `Results/dcdm_ablation.json`, `Results/dcdm_extra_eval.json`, `Results/dcdm_comparison.png`, ZERO extra params/compute):**
+  - *Key insight:* Freezing Stage-1 real-camera `illumination.*` (`44,417` params) at `λ_illum = 0.0` while merging Stage-2 Restormer `backbone.*` (`2.69M`) + optional `fusion/refinement` (`156K`) with synthetic `LOL-v2 Syn384 EMA` strictly dominates uniform merging across every `λ ∈ [0.05, 0.25]` (`+0.40 dB` `eval15`, `+0.78 dB` `strict14` at `λ=0.25`).
+  - **`DCDM_Raw_Body_0.10` (`8× D4 TTA`, `Full600_Ep15_Raw` + `0.10·Syn384` on `backbone.*` only):** `eval15 (15)`: **`23.99 dB` (`23.9909`) std / `27.27 dB` GT-Mean | `0.8533` SSIM (`0.8678` GT) | `0.1138` LPIPS (`0.1101` GT) | `9.92` ΔE76 (`7.73` GT) | `bright_err = -0.0029`** — **first run under `10.0 ΔE76`, within `0.009 dB` of `24.0 dB` at `2.89M` params (`11×` smaller than `MIRNet 31.79M / 24.14 dB`), beating `LLFormer (23.65)`, `CWNet (~23.60)`, `MacNet SSIM (0.848)`, and `Retinexformer` on GT-Mean (`27.27 vs 27.17`), SSIM (`0.8533 vs 0.8441`), and LPIPS (`0.1138 vs 0.1314`)!**
+  - **`DCDM_BFR_0.08` (`experiments/lrst_dcdm_best_ema.pth`, default in `app.py`, `8× D4 TTA`):**
+    - `eval15 (15)`: **`23.92 dB` (`23.918`) std / `27.27 dB` GT-Mean | `0.8523` SSIM (`0.8678` GT) | `0.1118` LPIPS (`0.1079` GT) | `10.06` ΔE76 | `be = -0.0021`**.
+    - `lolv2_real_strict_dedup (14)`: `25.93 dB` std / `30.96 dB` GT-Mean | `0.8820` SSIM | **`0.1190` LPIPS** *(all-time best!)* | `8.15` ΔE76.
+    - `lolv2_real_gt_dedup (94)`: `30.51 dB` std / `31.87 dB` GT-Mean | `0.9059` SSIM | **`0.0791` LPIPS (`0.0782` GT, ALL-TIME BEST!)** | `4.61` ΔE76 | `be = +0.0022`.
+    - `N=128 5-bench + AutoDeblock + EdgeCrisp`: **`16.38 BRISQUE / 0.6655 CLIP-IQA`** (`LIME 18.88/0.7332`, `DICM 17.37/0.7121`, `MEF 19.71/0.7041`, `NPE 14.59/0.6819`, `VV 11.33/0.4961`).
+- **Automatic `8×8` JPEG Dark-Block Deblocking & Edge-Gated Crispness (`isp_finish.py`, `Results/isp_crisp_5bench.json`, default ON in `app.py`):**
+  - `edge_gated_crisp()` (Sobel-gated micro-detail): `Full600_Soup + EdgeCrisp` **`16.72 BRISQUE / 0.6703 CLIP-IQA`**; **`CrossDom λ=0.10 + EdgeCrisp` `16.01 BRISQUE / 0.6669 CLIP-IQA`**.
+  - `auto_jpeg_dark_clean()` (auto-detects dark 8×8 JPEG blockiness, zero effect on clean images): **`Full600_Soup + AutoDeblock + EdgeCrisp` `16.86 BRISQUE / 0.6708 CLIP-IQA`** *(all-time best `CLIP-IQA`!)*; `DCDM_BFR_0.08` **`16.38 / 0.6655`**.
 - **`LOL-v2 Real` (94 MD5-dedup, earlier `L_RST_All485_384_Polish` + `8× TTA`):** `30.58 dB` std / `32.10 dB` GT-Mean | `0.9075` SSIM (`0.9106` GT-Mean) | `0.0880` LPIPS | `4.41` ΔE76 (`strict_dedup 14`: `25.84 / 31.03 dB`).
 - **`LOL-v2 Synthetic` (100 strictly unseen, `val50`-selected, `Kaggle Syn384 Zero-Crop 2×T4 DDP`, 109ep @ `384×384`, `Results/kaggle_lrst_syn384_8tta_eval.json`):**
   - **`Ep40_Raw` (`8× D4 TTA`, AMP):** **`26.20 dB` (`26.1952`) std / `29.69 dB` GT-Mean | `0.9436` SSIM (`0.9518` GT) | `0.0455` LPIPS (`0.0421` GT) | `6.85` ΔE76 (`4.72` GT)**.

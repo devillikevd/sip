@@ -512,9 +512,9 @@ def build_pdf():
                     ["L_MIR (Ours, 120ep EMA)", "Proposed", "5.48", "20.85", "0.824"],
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
                     ["L_RST (600‡, 1-pass/8×TTA)", "Proposed", "2.89", "23.79/23.85", "0.850"],
-                    ["L_RST CrossDom (λ=0.10)§", "Proposed", "2.89", "23.73/27.54G", "0.854"],
+                    ["L_RST DCDM (Body 0.10)§", "Proposed", "2.89", "23.99/27.27G", "0.853"],
                 ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 18, 19], font_size=5.50, vpad=1.12),
-                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 monitored eval15. G: GT-mean. §0.9 Real+0.1 Syn: 0.109 LPIPS (λ=0.15: 0.106/27.72G).", s_tbl_note),
+                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 monitored eval15. G: GT-mean. §Illum frozen real: 0.114 LPIPS, 9.92 ΔE76 (BFR 0.08: 0.112 / 0.079 v2R).", s_tbl_note),
             ]))
 
     add_heading(story, "V. RESULTS", s_h1, min_space=75.0)
@@ -678,9 +678,9 @@ def build_pdf():
                     ["L_RST-384+EG", "20.8/.709", "21.0/.694", "27.2/.646", "17.8/.707", "17.6/.456", "20.9/.642"],
                     ["L_RST-Ep94+EG", "21.1/.717", "21.0/.700", "26.7/.647", "18.0/.706", "17.5/.463", "20.9/.646"],
                     ["L_RST+ISP(v1)", "19.3/.753", "20.0/.715", "24.1/.696", "17.0/.657", "16.3/.466", "19.3/.658"],
-                    ["L_RST+ISP(v2)", "18.0/.736", "18.2/.732", "20.6/.689", "17.2/.690", "12.9/.488", "17.4/.667"],
-                    ["CrossDom+ISP(v2)", "17.2/.742", "17.9/.719", "20.0/.678", "16.9/.689", "12.3/.476", "16.9/.661"],
-                ], [0.76 * inch, 0.46 * inch, 0.47 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5, 6, 7], font_size=5.2, vpad=1.08),
+                    ["CrossDom+Crisp", "17.6/.736", "17.1/.709", "19.0/.709", "15.5/.683", "10.9/.497", "16.0/.667"],
+                    ["F600+AutoDeblk+Crisp", "19.4/.742", "17.8/.718", "20.4/.712", "14.9/.678", "11.9/.504", "16.9/.671"],
+                ], [0.76 * inch, 0.46 * inch, 0.47 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5, 6, 7], font_size=5.05, vpad=1.02),
             ]))
             story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.72 * inch))
             story.append(KeepTogether([

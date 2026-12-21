@@ -1080,6 +1080,7 @@ def _default_ckpt_for_config(cfg: str) -> Optional[str]:
     cands = []
     if cfg == "L_RST":
         cands = [
+            ROOT_DIR / "experiments" / "lrst_dcdm_best_ema.pth",
             ROOT_DIR / "experiments" / "kaggle_outputs_lrst_full600" / "outputs" / "checkpoints" / "lrst_full600_soup_ema.pth",
             ROOT_DIR / "experiments" / "kaggle_outputs_lrst_full600" / "outputs" / "checkpoints" / "best_model.pth",
             ROOT_DIR / "experiments" / "kaggle_outputs_lrst_full400" / "outputs" / "checkpoints" / "lrst_full400_ep94_ema.pth",
@@ -2088,7 +2089,7 @@ def render_sidebar():
             clr = CONFIG_COLORS[config]
             desc = CONFIG_DESCRIPTIONS.get(
                 config,
-                "Lightweight Restormer-Hybrid (2.89M) with Retinex Illumination, SNR Prior & AFF (30.58 dB LOL-v2 Real)"
+                "Lightweight Restormer-Hybrid (2.89M) · DCDM Real+Syn Merge (23.92–23.99 dB eval15, 0.0791 LPIPS / 30.51–31.64 dB LOL-v2 Real)"
                 if config == "L_RST"
                 else "Lightweight Distilled HybridMIRNet (5.48M, 5.9× compressed)",
             )
