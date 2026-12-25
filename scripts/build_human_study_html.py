@@ -150,41 +150,72 @@ def main():
       <div class="panel"><span>Candidate B</span><img id="imgR"></div>
     </div>
     <div class="btns">
+      <button class="b-tie" id="btnBack" onclick="goBack()">← Back</button>
       <button class="b-opt" onclick="vote('left')">Prefer A</button>
       <button class="b-tie" onclick="vote('tie')">Tie / Equal</button>
       <button class="b-opt" onclick="vote('right')">Prefer B</button>
     </div>
+    <p class="sub" style="margin:12px 0 0;text-align:center;font-size:12px;">Progress auto-saves in your browser. <a href="#" style="color:#94a3b8" onclick="resetStudy();return false;">Reset</a></p>
   </div>
   <div class="card" id="summary">
     <h2>Done! Thank you for rating all 16 scenes.</h2>
     <p id="resText"></p>
-    <button class="b-dl" onclick="downloadRes()">Download Vote JSON</button>
+    <div class="btns">
+      <button class="b-dl" onclick="downloadRes()">Download Vote JSON</button>
+      <button class="b-tie" onclick="resetStudy()">Start Over</button>
+    </div>
   </div>
 </div>
 <script>
 const ITEMS = {data_js};
 const KEY = {key_js};
+const STORE_KEY = 'llie_blind_study_v2_' + ITEMS.length;
 let idx = 0;
-const votes = [];
+let votes = [];
+try {{
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (saved && Array.isArray(saved.votes) && Number.isInteger(saved.idx)) {{
+    votes = saved.votes.slice(0, ITEMS.length);
+    idx = Math.min(Math.max(0, saved.idx), ITEMS.length);
+  }}
+}} catch (_) {{}}
+function persist() {{
+  try {{ localStorage.setItem(STORE_KEY, JSON.stringify({{idx, votes}})); }} catch (_) {{}}
+}}
 function show() {{
   if (idx >= ITEMS.length) {{ finish(); return; }}
+  document.getElementById('quiz').style.display = 'block';
+  document.getElementById('summary').style.display = 'none';
   const it = ITEMS[idx];
-  document.getElementById('prog').textContent = `Scene ${{idx+1}} / ${{ITEMS.length}}`;
+  document.getElementById('prog').textContent = `Scene ${{idx+1}} / ${{ITEMS.length}} · Auto-saved (${{votes.length}}/${{ITEMS.length}})`;
   document.getElementById('imgIn').src = it.inp;
   document.getElementById('imgL').src = it.left;
   document.getElementById('imgR').src = it.right;
+  document.getElementById('btnBack').disabled = (idx === 0);
 }}
 function vote(choice) {{
+  if (idx >= ITEMS.length) return;
   const k = KEY[idx];
   const winner = choice === 'tie' ? 'Tie' : k[choice];
-  votes.push({{id: idx, dataset: k.dataset, file: k.file, choice, winner}});
-  idx++; show();
+  votes[idx] = {{id: idx, dataset: k.dataset, file: k.file, choice, winner}};
+  idx++;
+  persist();
+  show();
+}}
+function goBack() {{
+  if (idx > 0) {{ idx--; persist(); show(); }}
+}}
+function resetStudy() {{
+  if (!confirm('Clear all saved votes and restart from Scene 1?')) return;
+  idx = 0; votes = [];
+  try {{ localStorage.removeItem(STORE_KEY); }} catch (_) {{}}
+  show();
 }}
 function finish() {{
   document.getElementById('quiz').style.display = 'none';
   document.getElementById('summary').style.display = 'block';
   const c = {{L_RST_ISP: 0, Retinexformer: 0, Tie: 0}};
-  votes.forEach(v => c[v.winner]++);
+  votes.forEach(v => {{ if (v && v.winner in c) c[v.winner]++; }});
   document.getElementById('resText').textContent = `L_RST + ISP: ${{c.L_RST_ISP}}/16 | Retinexformer: ${{c.Retinexformer}}/16 | Tie: ${{c.Tie}}/16`;
 }}
 function downloadRes() {{
