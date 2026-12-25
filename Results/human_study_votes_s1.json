@@ -1,0 +1,22 @@
+{
+  "ts": "2026-12-25T02:41:39.803Z",
+  "note": "Real blind A/B response on Results/blind_human_study.html (L_RST_Full400_Ep94 + ISP v1 vs Retinexformer_LOLv1, 16 scenes)",
+  "votes": [
+    {"id": 0, "dataset": "LIME", "file": "10.bmp", "choice": "right", "winner": "Retinexformer"},
+    {"id": 1, "dataset": "LIME", "file": "5.bmp", "choice": "right", "winner": "Retinexformer"},
+    {"id": 2, "dataset": "LIME", "file": "9.bmp", "choice": "right", "winner": "L_RST_ISP"},
+    {"id": 3, "dataset": "LIME", "file": "7.bmp", "choice": "right", "winner": "Retinexformer"},
+    {"id": 4, "dataset": "DICM", "file": "63.jpg", "choice": "left", "winner": "L_RST_ISP"},
+    {"id": 5, "dataset": "DICM", "file": "57.jpg", "choice": "right", "winner": "L_RST_ISP"},
+    {"id": 6, "dataset": "DICM", "file": "31.jpg", "choice": "right", "winner": "Retinexformer"},
+    {"id": 7, "dataset": "DICM", "file": "01.JPG", "choice": "right", "winner": "L_RST_ISP"},
+    {"id": 8, "dataset": "MEF", "file": "Tower.png", "choice": "right", "winner": "L_RST_ISP"},
+    {"id": 9, "dataset": "MEF", "file": "Landscape.png", "choice": "right", "winner": "Retinexformer"},
+    {"id": 10, "dataset": "MEF", "file": "Candle.png", "choice": "left", "winner": "L_RST_ISP"},
+    {"id": 11, "dataset": "MEF", "file": "Farmhouse.png", "choice": "right", "winner": "Retinexformer"},
+    {"id": 12, "dataset": "VV", "file": "test3453.jpg", "choice": "left", "winner": "L_RST_ISP"},
+    {"id": 13, "dataset": "VV", "file": "P1020741.jpg", "choice": "left", "winner": "Retinexformer"},
+    {"id": 14, "dataset": "VV", "file": "P1090828.jpg", "choice": "right", "winner": "Retinexformer"},
+    {"id": 15, "dataset": "VV", "file": "P1000511.jpg", "choice": "right", "winner": "L_RST_ISP"}
+  ]
+}

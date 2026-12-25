@@ -239,8 +239,8 @@ SECTIONS: dict[str, list[str]] = {
         "CLIP-IQA (+0.1258) while avoiding sky solarization; Retinexformer holds lower BRISQUE (13.62). "
         "On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all "
         "Retinexformer (40.16%), whereas 15-epoch ExDark fine-tuning recovers <i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). "
-        "Lower Retinexformer BRISQUE (13.62 vs. 17.38) reflects smoother textures favored by BRISQUE, whereas CLIP-IQA rewards crispness and balanced sky exposure (Fig. 14). "
-        "Pooled <i>N</i>=128 paired Wilcoxon tests confirm <i>DCDM+ISP</i> beats Retinexformer on CLIP-IQA (108/128, <i>p</i>=5.1×10<sup>-16</sup>) and >99% highlight clipping (0.08% vs. 15.21%, 127/128, <i>p</i>=1.4×10<sup>-22</sup>), and beats Raw on all three metrics (<i>p</i>≤4.1×10<sup>-3</sup>). "
+        "Lower Retinexformer BRISQUE (13.62 vs. 17.38) reflects smoother textures and blown-out regions (19/128 negative scores, min -43.06; 37/128 &gt;20% clipped vs. 0/128 for <i>DCDM+ISP</i>, max 3.5%). "
+        "Pooled <i>N</i>=128 paired Wilcoxon tests confirm <i>DCDM+ISP</i> beats Retinexformer on CLIP-IQA (108/128, <i>p</i>=5.1×10<sup>-16</sup>) and &gt;99% clipping (0.08% vs. 15.21%, 127/128, <i>p</i>=1.4×10<sup>-22</sup>), beats it on both BRISQUE (17.81 vs. 18.08) and CLIP-IQA (0.6710 vs. 0.5947) across the 60 non-solarized scenes, and beats Raw on all three metrics (<i>p</i>≤4.1×10<sup>-3</sup>). "
         "Table XI and Fig. 16 profile 600×400 efficiency: <i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M) and GMACs 5.7× (1,861.6→326.8), while <i>L_RST</i> cuts them 11.3× and 11.9×.",
     ],
     "VI_Discussion_Limitations_Conclusion": [
