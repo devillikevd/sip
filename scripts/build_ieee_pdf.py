@@ -116,8 +116,8 @@ s_alg_line = ParagraphStyle(
     alignment=TA_LEFT, textColor=DARK_INK, leftIndent=4, firstLineIndent=-4,
 )
 s_ref = ParagraphStyle(
-    "Ref", fontName="Times-Roman", fontSize=7.45, leading=8.9,
-    alignment=TA_JUSTIFY, textColor=DARK_INK, leftIndent=12, firstLineIndent=-12, spaceAfter=1.25,
+    "Ref", fontName="Times-Roman", fontSize=7.35, leading=8.55,
+    alignment=TA_JUSTIFY, textColor=DARK_INK, leftIndent=12, firstLineIndent=-12, spaceAfter=0.85,
 )
 
 
@@ -682,7 +682,7 @@ def build_pdf():
                     ["F600+AutoDeblk+Crisp", "19.4/.742", "17.8/.718", "20.4/.712", "14.9/.678", "11.9/.504", "16.9/.671"],
                 ], [0.76 * inch, 0.46 * inch, 0.47 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5, 6, 7], font_size=5.05, vpad=1.02),
             ]))
-            story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.72 * inch))
+            story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.56 * inch))
             story.append(KeepTogether([
                 Paragraph(TC["Tab11"], s_tbl_cap),
                 ieee_table([
