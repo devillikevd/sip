@@ -1,7 +1,7 @@
 [
   {"name": "Config A (0.07M)", "params_m": 0.074, "gmacs": 12.15, "psnr": 19.04},
-  {"name": "L_RST Day2 (2.89M)", "params_m": 2.892, "gmacs": 156.56, "psnr": 22.57},
-  {"name": "L_MIR Day2 (5.48M)", "params_m": 5.480, "gmacs": 326.78, "psnr": 21.05},
+  {"name": "L_RST 256 (2.89M)", "params_m": 2.892, "gmacs": 156.56, "psnr": 22.57},
+  {"name": "L_MIR 256 (5.48M)", "params_m": 5.480, "gmacs": 326.78, "psnr": 21.05},
   {"name": "Clean B (32.21M)", "params_m": 32.213, "gmacs": 1780.28, "psnr": 21.18},
   {"name": "Clean D (32.56M)", "params_m": 32.549, "gmacs": 1859.02, "psnr": 21.41}
 ]

@@ -64,8 +64,8 @@ def main():
     specs = [
         ("Raw Input", "RAW", "none", False),
         ("Clean D (32.55M)", "D", "experiments/clean_D_130ep/checkpoints/best_model.pth", False),
-        ("L_MIR Day2 (5.48M)", "L_MIR", "experiments/kaggle_outputs_day2/sip1/experiments/kaggle_lmir_day2_384/checkpoints/best_ema_model.pth", True),
-        ("L_RST Day2 (2.89M)", "L_RST", "experiments/kaggle_outputs_lrst_day2/sip1/experiments/kaggle_lrst_day2_256/checkpoints/best_model.pth", True),
+        ("L_MIR 384 (5.48M)", "L_MIR", "experiments/kaggle_outputs_day2/sip1/experiments/kaggle_lmir_day2_384/checkpoints/best_ema_model.pth", True),
+        ("L_RST 256 (2.89M)", "L_RST", "experiments/kaggle_outputs_lrst_day2/sip1/experiments/kaggle_lrst_day2_256/checkpoints/best_model.pth", True),
         ("Retinexformer (LOLv1)", "RF", "LOL_v1.pth", False),
         ("Ground Truth", "GT", "none", False),
     ]

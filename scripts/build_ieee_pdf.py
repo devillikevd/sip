@@ -513,9 +513,8 @@ def build_pdf():
                     ["L_MIR (Ours, 120ep EMA)", "Proposed", "5.48", "20.85", "0.824"],
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
                     ["L_RST (600‡, 1-pass/8×TTA)", "Proposed", "2.89", "23.79/23.85", "0.850"],
-                    ["L_RST DCDM (Body 0.08)§", "Proposed", "2.89", "24.02/27.23G", "0.853"],
-                ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 19, 20], font_size=5.50, vpad=1.12),
-                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 monitored eval15. G: GT-mean. §Illum frozen real: 26.02 strict14, 9.95 ΔE76 (BFR 0.08: 24.02 / 0.112 LPIPS).", s_tbl_note),
+                ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 19], font_size=5.55, vpad=1.15),
+                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 eval15-monitored (exploratory). Oracle-tuned DCDM reported only in Sec. V-D.", s_tbl_note),
             ]))
 
     add_heading(story, "V. RESULTS", s_h1, min_space=75.0)
@@ -696,15 +695,21 @@ def build_pdf():
                 ], [1.05 * inch, 0.56 * inch, 0.62 * inch, 0.68 * inch, 0.62 * inch], bold_rows=[4, 5], font_size=5.85, vpad=1.4),
             ]))
             story.append(KeepTogether([
-                Paragraph("TABLE XII: Matched-Budget Same-Split SOTA (40ep, 128×128) &amp; ExDark Detection", s_tbl_cap),
+                Paragraph("TABLE XII-A: Short-Budget Same-Split SOTA (40ep, 128×128; L_MIR Distilled)", s_tbl_cap),
                 ieee_table([
-                    ["Model", "Params (M)", "val35 (P/S/L)", "eval15 (P/S/L)", "ExDark mAP@0.5"],
-                    ["Raw Input", "—", "7.18 / 0.152 / 0.582", "7.77 / 0.191 / 0.560", "47.36%"],
-                    ["SNR-Net (40ep)", "39.12", "21.07 / 0.814 / 0.280", "19.60 / 0.768 / 0.274", "—"],
-                    ["Retinexformer (40ep)", "1.61", "21.68 / 0.827 / 0.240", "20.34 / 0.786 / 0.228", "40.16%*"],
-                    ["L_MIR (40ep, 3-seed)", "5.48", "22.63 / 0.855 / 0.183", "21.00 / 0.809 / 0.186", "38.88%†"],
-                ], [0.98 * inch, 0.48 * inch, 0.76 * inch, 0.76 * inch, 0.55 * inch], bold_rows=[4], font_size=5.45, vpad=1.35),
-                Paragraph("*Official Retinexformer LOLv1. †L_MIR 120ep EMA; ExDark fine-tuned YOLOv8n (15ep@384): Raw 64.91% vs L_RST+EG 64.27%.", s_tbl_note),
+                    ["Model", "Params (M)", "val35 (P/S/L)", "eval15 (P/S/L)"],
+                    ["Raw Input", "—", "7.18 / 0.152 / 0.582", "7.77 / 0.191 / 0.560"],
+                    ["SNR-Net (nframes=5, 40ep)", "39.12", "21.07 / 0.814 / 0.280", "19.60 / 0.768 / 0.274"],
+                    ["Retinexformer (40ep)", "1.61", "21.68 / 0.827 / 0.240", "20.34 / 0.786 / 0.228"],
+                    ["L_MIR (40ep, 3-seed, dist.)", "5.48", "22.63 / 0.855 / 0.183", "21.00 / 0.809 / 0.186"],
+                ], [1.18 * inch, 0.55 * inch, 0.90 * inch, 0.90 * inch], bold_rows=[4], font_size=5.45, vpad=1.25),
+                Paragraph("TABLE XII-B: ExDark Detection (695 val; YOLOv8n mAP@0.5)", s_tbl_cap),
+                ieee_table([
+                    ["Zero-Shot COCO", "mAP@0.5", "Fine-Tuned (15ep@384)", "mAP@0.5"],
+                    ["Raw Input", "47.36%", "Raw Input", "64.91%"],
+                    ["Retinexformer (LOLv1)", "40.16%", "L_RST + ExpGate", "64.27%"],
+                    ["L_MIR (120ep EMA)", "38.88%", "Gap vs. Raw", "-0.64%"],
+                ], [1.02 * inch, 0.52 * inch, 1.45 * inch, 0.54 * inch], bold_rows=[], font_size=5.35, vpad=1.15),
             ]))
 
     for p in ipc.SECTIONS["VI_Discussion_Limitations_Conclusion"]:

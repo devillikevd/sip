@@ -1,0 +1,164 @@
+{
+  "gate_saturation_val35": {
+    "Clean_D_130ep_prefix": {
+      "L_mean": 0.5247,
+      "L_std": 0.0011,
+      "L_p05_p95": [
+        0.5236,
+        0.5271
+      ]
+    },
+    "CF_Full_40ep_sRGB": {
+      "L_mean": 0.1058,
+      "L_std": 0.0644,
+      "L_p05_p95": [
+        0.0396,
+        0.2161
+      ]
+    },
+    "L_MIR_120ep_EMA": {
+      "L_mean": 0.1087,
+      "L_std": 0.0649,
+      "L_p05_p95": [
+        0.032,
+        0.2135
+      ]
+    },
+    "L_RST_Full600_Soup": {
+      "L_mean": 0.1111,
+      "L_std": 0.0633,
+      "L_p05_p95": [
+        0.0299,
+        0.22
+      ]
+    }
+  },
+  "strict14_1pass": {
+    "Clean_B_130ep": {
+      "standard": {
+        "psnr": 23.9748,
+        "ssim": 0.8661,
+        "lpips": 0.1727,
+        "de76": 9.5819,
+        "bright_err": 0.0248,
+        "abs_bright_err": 0.0526
+      },
+      "gt_mean": {
+        "psnr": 28.4442,
+        "ssim": 0.883,
+        "lpips": 0.1681,
+        "de76": 7.0302,
+        "bright_err": -0.0001,
+        "abs_bright_err": 0.0001
+      }
+    },
+    "Clean_D_130ep": {
+      "standard": {
+        "psnr": 20.4231,
+        "ssim": 0.8437,
+        "lpips": 0.1828,
+        "de76": 13.121,
+        "bright_err": 0.0569,
+        "abs_bright_err": 0.0915
+      },
+      "gt_mean": {
+        "psnr": 28.261,
+        "ssim": 0.8869,
+        "lpips": 0.1682,
+        "de76": 7.3843,
+        "bright_err": -0.0,
+        "abs_bright_err": 0.0
+      }
+    },
+    "Config_E_15ep_s42": {
+      "standard": {
+        "psnr": 20.1624,
+        "ssim": 0.8287,
+        "lpips": 0.2229,
+        "de76": 12.7645,
+        "bright_err": 0.0511,
+        "abs_bright_err": 0.0811
+      },
+      "gt_mean": {
+        "psnr": 26.4186,
+        "ssim": 0.8627,
+        "lpips": 0.2144,
+        "de76": 8.5922,
+        "bright_err": -0.0001,
+        "abs_bright_err": 0.0001
+      }
+    },
+    "L_MIR_120ep_EMA": {
+      "standard": {
+        "psnr": 20.7468,
+        "ssim": 0.8258,
+        "lpips": 0.1879,
+        "de76": 12.8013,
+        "bright_err": 0.0662,
+        "abs_bright_err": 0.0893
+      },
+      "gt_mean": {
+        "psnr": 27.592,
+        "ssim": 0.8707,
+        "lpips": 0.1768,
+        "de76": 7.5695,
+        "bright_err": -0.0,
+        "abs_bright_err": 0.0
+      }
+    },
+    "L_MIR_Kaggle384_EMA": {
+      "standard": {
+        "psnr": 21.3375,
+        "ssim": 0.8349,
+        "lpips": 0.1927,
+        "de76": 12.1778,
+        "bright_err": 0.074,
+        "abs_bright_err": 0.0815
+      },
+      "gt_mean": {
+        "psnr": 27.728,
+        "ssim": 0.8769,
+        "lpips": 0.1811,
+        "de76": 7.5771,
+        "bright_err": -0.0,
+        "abs_bright_err": 0.0
+      }
+    },
+    "L_RST_Full600_Ep15_Raw": {
+      "standard": {
+        "psnr": 26.1902,
+        "ssim": 0.878,
+        "lpips": 0.1339,
+        "de76": 8.0247,
+        "bright_err": 0.0196,
+        "abs_bright_err": 0.0415
+      },
+      "gt_mean": {
+        "psnr": 31.0825,
+        "ssim": 0.8948,
+        "lpips": 0.1301,
+        "de76": 5.5274,
+        "bright_err": -0.0,
+        "abs_bright_err": 0.0
+      }
+    },
+    "L_RST_Full600_Soup": {
+      "standard": {
+        "psnr": 26.1774,
+        "ssim": 0.8782,
+        "lpips": 0.1324,
+        "de76": 8.0235,
+        "bright_err": 0.0194,
+        "abs_bright_err": 0.0416
+      },
+      "gt_mean": {
+        "psnr": 31.0912,
+        "ssim": 0.895,
+        "lpips": 0.1285,
+        "de76": 5.5072,
+        "bright_err": -0.0,
+        "abs_bright_err": 0.0
+      }
+    }
+  }
+}
