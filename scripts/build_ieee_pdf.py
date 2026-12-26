@@ -513,7 +513,7 @@ def build_pdf():
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
                     ["L_RST (600‡, 1-pass/8×TTA)", "Proposed", "2.89", "23.79/23.85", "0.850"],
                     ["L_RST DCDM (Body 0.10)§", "Proposed", "2.89", "23.99/27.27G", "0.853"],
-                ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 18, 19], font_size=5.50, vpad=1.12),
+                ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 19, 20], font_size=5.50, vpad=1.12),
                 Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 monitored eval15. G: GT-mean. §Illum frozen real: 0.114 LPIPS, 9.92 ΔE76 (BFR 0.08: 0.112 / 0.079 v2R).", s_tbl_note),
             ]))
 
@@ -640,7 +640,7 @@ def build_pdf():
             t8_rows.append(["SNR-Net (SameSplit 40ep)", "19.94 / 0.803 / 0.267", "16.82 / 0.755 / 0.282"])
             story.append(KeepTogether([
                 Paragraph(TC["Tab08"], s_tbl_cap),
-                ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[9, 10, 12], font_size=5.35, vpad=1.05),
+                ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[12, 13], font_size=5.35, vpad=1.05),
                 Paragraph("*Strict unseen v2R (14): 26.35 dB / 31.32 GT-mean (Raw). †Single-pass Syn: 26.17 dB; Ep80 EMA: 29.80 GT-mean / 0.945 SSIM (val50-selected).", s_tbl_note),
             ]))
         elif idx == 10:
