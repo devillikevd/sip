@@ -57,7 +57,7 @@
 ### 2.2 Same-Split Fair Comparison (`LOL_split/train`, 450 pairs, 40 epochs @ `128×128`)
 | Model | Params (M) | `val35` PSNR / SSIM / LPIPS | `eval15` PSNR / SSIM / LPIPS | `eval15` GT-Mean PSNR |
 |---|---:|---|---|---:|
-| `SNR-Net` (Official arch, FP32) | 39.12 | 21.07 / 0.8137 / 0.2797 | 19.60 / 0.7675 / 0.2735 | 23.48 |
+| `SNR-Net` (`nframes=5` repo default; paper cites `4.01M` 1-frame) | 39.12 | 21.07 / 0.8137 / 0.2797 | 19.60 / 0.7675 / 0.2735 | 23.48 |
 | `Retinexformer` (Official arch, FP32) | 1.61 | 21.68 / 0.8265 / 0.2403 | 20.34 / 0.7856 / 0.2284 | 24.82 |
 | **`L_MIR_40ep` (Ours, 3-seed mean ± std)** | **5.48** | **22.63 ± 0.13 / 0.8545 / 0.1830** | **21.00 ± 0.17 / 0.8088 / 0.1861** | **24.60 ± 0.19** |
 

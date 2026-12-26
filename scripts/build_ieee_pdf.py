@@ -84,8 +84,8 @@ s_h2 = ParagraphStyle(
     alignment=TA_LEFT, textColor=DARK_INK, spaceBefore=4.5, spaceAfter=2.2,
 )
 s_body = ParagraphStyle(
-    "Body", fontName="Times-Roman", fontSize=9.12, leading=10.65,
-    alignment=TA_JUSTIFY, textColor=DARK_INK, spaceAfter=2.45,
+    "Body", fontName="Times-Roman", fontSize=8.88, leading=10.35,
+    alignment=TA_JUSTIFY, textColor=DARK_INK, spaceAfter=2.15,
 )
 s_cap = ParagraphStyle(
     "Cap", fontName="Times-Roman", fontSize=7.8, leading=9.3,
@@ -366,7 +366,7 @@ def build_pdf():
         ("paper_figures/ieee_v2/fig05_training_130ep_all.png", FC["Fig07"], 2.35 * inch),
     ], gap_between=5.0)
     t_f08, items_f08 = make_top_template(doc, "Top_F08", [
-        ("paper_figures/ieee_v2/fig07_lol_zoom_fixed.png", FC["Fig08"], 4.95 * inch),
+        ("paper_figures/ieee_v2/fig07_lol_zoom_fixed.png", FC["Fig08"], 4.45 * inch),
     ])
     t_f09, items_f09 = make_top_template(doc, "Top_F09", [
         ("Results/day8_qualitative_sota.png", FC["Fig09"], 3.55 * inch),
@@ -426,13 +426,14 @@ def build_pdf():
             story.append(KeepTogether([
                 Paragraph(TC["Tab01"], s_tbl_cap),
                 ieee_table([
-                    ["Module", "Params", "GMACs", "Share"],
+                    ["Module", "Params", "GMACs*", "Share"],
                     ["1: Curve estimator", "74,317", "17.06", "0.93%"],
                     ["2: MIRNet backbone", "32,212,944", "1,755.75", "95.72%"],
                     ["3: Raw enc. + AFF", "185,795", "43.38", "2.37%"],
                     ["4: Residual head", "75,715", "18.11", "0.99%"],
                     ["Total HybridMIRNet", "32,548,771", "1,834.30", "100%"],
                 ], [1.22 * inch, 0.85 * inch, 0.78 * inch, 0.68 * inch], bold_last_row=True),
+                Paragraph("*Analytical pre-Phase-2 MACs (32.55M); Table XI reports thop.profile across Phase-2 variants (32.56M D: 1,861.6; A: 12.15).", s_tbl_note),
             ]))
         elif idx == 3:
             story.append(eq_box(1))
@@ -632,8 +633,8 @@ def build_pdf():
                     f"{ss['psnr']:.2f} / {ss['ssim']:.3f} / {ss['lpips']:.3f}",
                 ])
             t8_rows.append(["L_MIR (Kaggle 384, dedup 94)", "23.31 / 0.875 / 0.136", "15.18 / 0.709 / 0.289"])
-            t8_rows.append(["L_RST (LOL1→v2R, 600 Soup)*", "31.64 / 0.909 / 0.086", "—"])
-            t8_rows.append(["L_RST (In-Domain Syn, 8×TTA)†", "—", "26.20 / 0.944 / 0.046"])
+            t8_rows.append(["L_RST (LOL1→v2R, strict 14)*", "26.35 / 0.885 / 0.134", "—"])
+            t8_rows.append(["L_RST (In-Domain Syn, val50)†", "—", "26.20 / 0.944 / 0.046"])
             t8_rows.append(["Retinexformer (LOLv2 Official)", "22.94 / 0.840 / 0.171", "25.67 / 0.929 / —"])
             t8_rows.append(["L_MIR (In-Domain LOL-v2 Train)", "19.82 / 0.818 / 0.229", "22.31 / 0.904 / 0.096"])
             t8_rows.append(["Retinexformer (SameSplit 40ep)", "20.93 / 0.824 / 0.215", "16.48 / 0.772 / 0.251"])
@@ -641,7 +642,7 @@ def build_pdf():
             story.append(KeepTogether([
                 Paragraph(TC["Tab08"], s_tbl_cap),
                 ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[12, 13], font_size=5.35, vpad=1.05),
-                Paragraph("*Strict unseen v2R (14): 26.35 dB / 31.32 GT-mean (Raw). †Single-pass Syn: 26.17 dB; Ep80 EMA: 29.80 GT-mean / 0.945 SSIM (val50-selected).", s_tbl_note),
+                Paragraph("*Zero input+GT overlap (legacy GT-dedup 94 soup: 31.64 / 0.909 / 0.086, likely overlap-inflated). †8×TTA; 1-pass: 26.17; EMA: 29.80 GT.", s_tbl_note),
             ]))
         elif idx == 10:
             story.append(_EnqueueFloat(t_f14_15, items_f14_15))
