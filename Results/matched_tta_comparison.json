@@ -1,0 +1,398 @@
+{
+  "lolv2_syn": {
+    "L_RST_Syn384_Ep40_Raw": {
+      "1x": {
+        "standard": {
+          "psnr": 26.1322,
+          "ssim": 0.9418,
+          "lpips": 0.0467,
+          "de76": 6.9098,
+          "bright_err": 0.0049,
+          "abs_bright_err": 0.0454
+        },
+        "gt_mean": {
+          "psnr": 29.659,
+          "ssim": 0.9499,
+          "lpips": 0.0431,
+          "de76": 4.7907,
+          "bright_err": -0.0016,
+          "abs_bright_err": 0.0016
+        }
+      },
+      "4x": {
+        "standard": {
+          "psnr": 26.1744,
+          "ssim": 0.9432,
+          "lpips": 0.0459,
+          "de76": 6.8756,
+          "bright_err": 0.0046,
+          "abs_bright_err": 0.0454
+        },
+        "gt_mean": {
+          "psnr": 29.656,
+          "ssim": 0.9513,
+          "lpips": 0.0424,
+          "de76": 4.7429,
+          "bright_err": -0.0016,
+          "abs_bright_err": 0.0016
+        }
+      },
+      "8x": {
+        "standard": {
+          "psnr": 26.1952,
+          "ssim": 0.9436,
+          "lpips": 0.0455,
+          "de76": 6.8461,
+          "bright_err": 0.0043,
+          "abs_bright_err": 0.0451
+        },
+        "gt_mean": {
+          "psnr": 29.6887,
+          "ssim": 0.9518,
+          "lpips": 0.0421,
+          "de76": 4.7156,
+          "bright_err": -0.0016,
+          "abs_bright_err": 0.0016
+        }
+      }
+    },
+    "L_RST_Syn384_Ep80_EMA": {
+      "1x": {
+        "standard": {
+          "psnr": 26.053,
+          "ssim": 0.9431,
+          "lpips": 0.0459,
+          "de76": 6.9206,
+          "bright_err": 0.0075,
+          "abs_bright_err": 0.0461
+        },
+        "gt_mean": {
+          "psnr": 29.7589,
+          "ssim": 0.9514,
+          "lpips": 0.042,
+          "de76": 4.6894,
+          "bright_err": -0.0014,
+          "abs_bright_err": 0.0014
+        }
+      },
+      "4x": {
+        "standard": {
+          "psnr": 26.0941,
+          "ssim": 0.9442,
+          "lpips": 0.0452,
+          "de76": 6.8964,
+          "bright_err": 0.0074,
+          "abs_bright_err": 0.0462
+        },
+        "gt_mean": {
+          "psnr": 29.7763,
+          "ssim": 0.9526,
+          "lpips": 0.0413,
+          "de76": 4.6459,
+          "bright_err": -0.0014,
+          "abs_bright_err": 0.0014
+        }
+      },
+      "8x": {
+        "standard": {
+          "psnr": 26.1017,
+          "ssim": 0.9446,
+          "lpips": 0.0449,
+          "de76": 6.8793,
+          "bright_err": 0.0074,
+          "abs_bright_err": 0.0461
+        },
+        "gt_mean": {
+          "psnr": 29.798,
+          "ssim": 0.9531,
+          "lpips": 0.041,
+          "de76": 4.6206,
+          "bright_err": -0.0014,
+          "abs_bright_err": 0.0014
+        }
+      }
+    },
+    "L_RST_Syn384_Soup": {
+      "1x": {
+        "standard": {
+          "psnr": 26.1144,
+          "ssim": 0.9426,
+          "lpips": 0.0461,
+          "de76": 6.8995,
+          "bright_err": 0.0065,
+          "abs_bright_err": 0.0458
+        },
+        "gt_mean": {
+          "psnr": 29.7447,
+          "ssim": 0.9508,
+          "lpips": 0.0423,
+          "de76": 4.7249,
+          "bright_err": -0.0014,
+          "abs_bright_err": 0.0014
+        }
+      },
+      "4x": {
+        "standard": {
+          "psnr": 26.1515,
+          "ssim": 0.9438,
+          "lpips": 0.0454,
+          "de76": 6.8722,
+          "bright_err": 0.0063,
+          "abs_bright_err": 0.0458
+        },
+        "gt_mean": {
+          "psnr": 29.7462,
+          "ssim": 0.9521,
+          "lpips": 0.0417,
+          "de76": 4.6807,
+          "bright_err": -0.0015,
+          "abs_bright_err": 0.0015
+        }
+      },
+      "8x": {
+        "standard": {
+          "psnr": 26.1675,
+          "ssim": 0.9442,
+          "lpips": 0.045,
+          "de76": 6.8482,
+          "bright_err": 0.0061,
+          "abs_bright_err": 0.0456
+        },
+        "gt_mean": {
+          "psnr": 29.7766,
+          "ssim": 0.9525,
+          "lpips": 0.0414,
+          "de76": 4.6536,
+          "bright_err": -0.0015,
+          "abs_bright_err": 0.0015
+        }
+      }
+    },
+    "Retinexformer_LOLv2Syn_Off": {
+      "1x": {
+        "standard": {
+          "psnr": 25.6716,
+          "ssim": 0.9287,
+          "lpips": 0.0592,
+          "de76": 7.2301,
+          "bright_err": 0.0007,
+          "abs_bright_err": 0.048
+        },
+        "gt_mean": {
+          "psnr": 29.028,
+          "ssim": 0.9377,
+          "lpips": 0.0553,
+          "de76": 5.07,
+          "bright_err": -0.0017,
+          "abs_bright_err": 0.0017
+        }
+      },
+      "4x": {
+        "standard": {
+          "psnr": 25.7559,
+          "ssim": 0.9326,
+          "lpips": 0.0567,
+          "de76": 7.1677,
+          "bright_err": 0.0004,
+          "abs_bright_err": 0.0479
+        },
+        "gt_mean": {
+          "psnr": 29.1783,
+          "ssim": 0.9415,
+          "lpips": 0.0529,
+          "de76": 4.9861,
+          "bright_err": -0.0018,
+          "abs_bright_err": 0.0018
+        }
+      },
+      "8x": {
+        "standard": {
+          "psnr": 25.8291,
+          "ssim": 0.9336,
+          "lpips": 0.0559,
+          "de76": 7.1181,
+          "bright_err": 0.0011,
+          "abs_bright_err": 0.0475
+        },
+        "gt_mean": {
+          "psnr": 29.2358,
+          "ssim": 0.9423,
+          "lpips": 0.0521,
+          "de76": 4.9525,
+          "bright_err": -0.0017,
+          "abs_bright_err": 0.0017
+        }
+      }
+    }
+  },
+  "strict14": {
+    "L_RST_Full600_Ep15_Raw": {
+      "1x": {
+        "standard": {
+          "psnr": 26.1902,
+          "ssim": 0.878,
+          "lpips": 0.1339,
+          "de76": 8.0247,
+          "bright_err": 0.0196,
+          "abs_bright_err": 0.0415
+        },
+        "gt_mean": {
+          "psnr": 31.0825,
+          "ssim": 0.8948,
+          "lpips": 0.1301,
+          "de76": 5.5274,
+          "bright_err": -0.0,
+          "abs_bright_err": 0.0
+        }
+      },
+      "4x": {
+        "standard": {
+          "psnr": 26.3613,
+          "ssim": 0.8839,
+          "lpips": 0.134,
+          "de76": 7.817,
+          "bright_err": 0.0196,
+          "abs_bright_err": 0.0404
+        },
+        "gt_mean": {
+          "psnr": 31.2236,
+          "ssim": 0.8997,
+          "lpips": 0.1304,
+          "de76": 5.3859,
+          "bright_err": -0.0,
+          "abs_bright_err": 0.0
+        }
+      },
+      "8x": {
+        "standard": {
+          "psnr": 26.3503,
+          "ssim": 0.8852,
+          "lpips": 0.1342,
+          "de76": 7.8006,
+          "bright_err": 0.0183,
+          "abs_bright_err": 0.0404
+        },
+        "gt_mean": {
+          "psnr": 31.3214,
+          "ssim": 0.9006,
+          "lpips": 0.1307,
+          "de76": 5.3516,
+          "bright_err": -0.0,
+          "abs_bright_err": 0.0
+        }
+      }
+    },
+    "Retinexformer_LOLv1_Off": {
+      "1x": {
+        "standard": {
+          "psnr": 24.5868,
+          "ssim": 0.846,
+          "lpips": 0.1668,
+          "de76": 9.7623,
+          "bright_err": -0.0079,
+          "abs_bright_err": 0.0603
+        },
+        "gt_mean": {
+          "psnr": 29.7119,
+          "ssim": 0.8644,
+          "lpips": 0.1653,
+          "de76": 6.8478,
+          "bright_err": -0.0007,
+          "abs_bright_err": 0.0007
+        }
+      },
+      "4x": {
+        "standard": {
+          "psnr": 24.5737,
+          "ssim": 0.8541,
+          "lpips": 0.1631,
+          "de76": 9.7448,
+          "bright_err": -0.0093,
+          "abs_bright_err": 0.061
+        },
+        "gt_mean": {
+          "psnr": 29.8821,
+          "ssim": 0.8745,
+          "lpips": 0.1616,
+          "de76": 6.7482,
+          "bright_err": -0.0008,
+          "abs_bright_err": 0.0008
+        }
+      },
+      "8x": {
+        "standard": {
+          "psnr": 24.6818,
+          "ssim": 0.8559,
+          "lpips": 0.1616,
+          "de76": 9.6875,
+          "bright_err": -0.0081,
+          "abs_bright_err": 0.0604
+        },
+        "gt_mean": {
+          "psnr": 29.9304,
+          "ssim": 0.8765,
+          "lpips": 0.1599,
+          "de76": 6.7183,
+          "bright_err": -0.0008,
+          "abs_bright_err": 0.0008
+        }
+      }
+    },
+    "Retinexformer_LOLv2Real_Off": {
+      "1x": {
+        "standard": {
+          "psnr": 22.0645,
+          "ssim": 0.8209,
+          "lpips": 0.2045,
+          "de76": 11.668,
+          "bright_err": 0.0241,
+          "abs_bright_err": 0.0736
+        },
+        "gt_mean": {
+          "psnr": 28.2257,
+          "ssim": 0.8519,
+          "lpips": 0.1982,
+          "de76": 7.3034,
+          "bright_err": -0.0001,
+          "abs_bright_err": 0.0001
+        }
+      },
+      "4x": {
+        "standard": {
+          "psnr": 22.1918,
+          "ssim": 0.8325,
+          "lpips": 0.2041,
+          "de76": 11.5236,
+          "bright_err": 0.0241,
+          "abs_bright_err": 0.0727
+        },
+        "gt_mean": {
+          "psnr": 28.369,
+          "ssim": 0.8626,
+          "lpips": 0.1974,
+          "de76": 7.2,
+          "bright_err": -0.0001,
+          "abs_bright_err": 0.0001
+        }
+      },
+      "8x": {
+        "standard": {
+          "psnr": 22.1851,
+          "ssim": 0.8341,
+          "lpips": 0.2042,
+          "de76": 11.5103,
+          "bright_err": 0.0248,
+          "abs_bright_err": 0.0728
+        },
+        "gt_mean": {
+          "psnr": 28.3998,
+          "ssim": 0.8642,
+          "lpips": 0.1972,
+          "de76": 7.1801,
+          "bright_err": -0.0001,
+          "abs_bright_err": 0.0001
+        }
+      }
+    }
+  }
+}

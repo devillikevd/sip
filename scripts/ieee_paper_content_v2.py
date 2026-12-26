@@ -5,8 +5,8 @@ Every number matches verified experimental artifacts in experiments/eval_results
 """
 
 TITLE = (
-    "HybridMIRNet &amp; L_RST: Collapse-Free Illumination-Guided Restoration "
-    "and Zero-Training Adaptive ISP Finish"
+    "HybridMIRNet &amp; L_RST: Illumination Supervision, Gate-Regularization "
+    "Diagnostics, and Zero-Training Adaptive ISP Finish"
 )
 
 AUTHORS = "Vyom Dubey, Vijendra, and Gautam"
@@ -20,9 +20,9 @@ SECTIONS: dict[str, list[str]] = {
     "Abstract": [
         "<b><i>Abstract</i>—Low-light image enhancement must lift dark exposure while suppressing sensor noise under tight compute. "
         "We analyze illumination-map and fusion-gate collapse in multi-stream Retinex wrappers and introduce a Collapse-Fix (CF) objective combining Retinex illumination supervision, illumination-guided attention, a spatial SNR prior, and mutual-information gate diversity. "
-        "CF expands illumination spatial variation sharply (<i>L</i> std 0.0011→0.0644 pooled across <i>val35</i>; per-image 40-epoch spatial std 0.0098→0.0468, LPIPS 0.1761→0.1589), though we also show that the entropy-diversity term drives spatial gates toward near-binary routing (<i>max</i>&gt;0.95 on 95.5%–97.6% of pixels). "
+        "CF expands illumination spatial variation sharply (per-image 40-epoch <i>L</i> std 0.0098→0.0468, 4.8× vs. baseline <i>p1_a</i>; <i>val35</i> LPIPS 0.1761→0.1589). However, we show that entropy-diversity gating fails to achieve balanced routing: <i>L_MIR</i> remains essentially uniform (<i>H</i>=1.085 vs. ln 3=1.099), whereas <i>CF_Full</i> and <i>L_RST</i> saturate to near-binary one-hot gates (<i>H</i>=0.014–0.025, <i>max</i>&gt;0.95 on 95.5%–97.6% of pixels). "
         "To lower the 32.56M cost of HybridMIRNet, we distill the pre-fix <i>Clean D</i> teacher into compact <i>L_MIR</i> (5.48M, 5.9× fewer params) and build Restormer-hybrid <i>L_RST</i> (2.89M, 11.3× fewer params, 11.9× fewer GMACs). "
-        "Under strict zero-leakage <i>val50</i> selection on <i>LOL-v2 Synthetic</i>, <i>L_RST</i> achieves 26.17 dB with 4× flip TTA (26.20 dB / 0.9436 SSIM / 0.0455 LPIPS with 8× D4 TTA; 29.80 dB GT-mean EMA), surpassing official Retinexformer (25.67 dB) and CIDNet-oP (25.71 dB).</b>",
+        "Under strict zero-leakage <i>val50</i> selection on <i>LOL-v2 Synthetic</i>, <i>L_RST</i> beats official Retinexformer under every matched inference setting: <b>26.13 vs. 25.67 dB single-pass</b> (0.9418 vs. 0.9287 SSIM, 0.0467 vs. 0.0592 LPIPS), 26.17 vs. 25.76 dB (4× TTA), and 26.20 vs. 25.83 dB (8× TTA; EMA 29.80 vs. 29.24 GT-mean).</b>",
         "<b><i>Index Terms</i>—Low-light image enhancement, illumination supervision, spatio-channel fusion, knowledge distillation, Retinex.</b>",
     ],
     "I_Introduction": [
@@ -37,9 +37,9 @@ SECTIONS: dict[str, list[str]] = {
         "both gaps under a strict 6 GB GPU budget (Fig. 1): Stage 1 preconditions exposure via dilated quadratic curves and BT.601 "
         "chromaticity anchoring; Stage 2 restores multi-scale features via MIRNet [5]; Stage 3 merges raw-input, backbone, and "
         "illumination streams through SNR- and illumination-guided spatio-channel gating; and Stage 4 adds RGB residual refinement.",
-        "Unlike prior studies, our contributions span four core elements: (1) <b>collapse diagnosis &amp; CF objective</b> via Retinex "
-        "<i>L</i> supervision, illumination-guided attention, spatial SNR priors, and mutual-information gate diversity (plus an explicit gate-saturation audit showing <i>L_gdiv</i> induces near-binary routing); "
-        "(2) <b>5.9×–11.3× compression</b> via <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M), reaching 26.17 dB (4× flip TTA; 26.20 dB / 0.9436 SSIM 8× TTA) on zero-leakage <i>LOL-v2 Synthetic</i>; "
+        "Unlike prior studies, our contributions span four core elements: (1) <b>illumination-map fix &amp; gate-regularization failure analysis</b> combining Retinex "
+        "<i>L</i> supervision, illumination-guided attention, spatial SNR priors, and mutual-information gate diversity (showing <i>L</i> flatness is fixed, while <i>L_gdiv</i> swings gates from near-uniform to near-binary routing); "
+        "(2) <b>5.9×–11.3× compression</b> via <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M), reaching <b>26.13 vs. 25.67 dB single-pass</b> (26.17 vs. 25.76 dB 4× TTA; 26.20 vs. 25.83 dB 8× TTA) against Retinexformer on zero-leakage <i>LOL-v2 Synthetic</i>; "
         "(3) <b>short-budget baseline comparisons</b> showing distilled 3-seed <i>L_MIR</i> outperforms short-schedule Retinexformer [7] and SNR-Net [8] on a 40-epoch 450-pair split; and "
         "(4) <b>leakage &amp; MD5-overlap auditing</b> separating zero-leakage splits from <i>eval15</i>-monitored refinement and reporting strict-14 transfer alongside unpaired CLIP-IQA [9] and BRISQUE [10] solarization/clipping diagnostics.",
     ],
@@ -62,8 +62,8 @@ SECTIONS: dict[str, list[str]] = {
         "LLFormer [24] targeting ultra-high-definition inputs, Retinexformer [7] combining one-stage Retinex estimation with "
         "illumination-guided attention, and MacNet [25] pairing multi-scale compensation with illumination smoothness.",
         "<i>D. Positioning of This Work</i>",
-        "Rather than inventing a new heavy backbone, we diagnose and eliminate illumination-map and fusion-gate collapse in "
-        "multi-stream wrappers, distill the pre-fix 32.55M <i>Clean D</i> teacher into compact <i>L_MIR</i> (5.48M) and Restormer-hybrid "
+        "Rather than inventing a new heavy backbone or claiming collapse-free gating, we fix illumination-map flatness via Retinex supervision, "
+        "analyze how mutual-information gate regularization fails by swinging between near-uniform and near-binary regimes, distill the pre-fix 32.55M <i>Clean D</i> teacher into compact <i>L_MIR</i> (5.48M) and Restormer-hybrid "
         "<i>L_RST</i> (2.89M), and pair neural restoration with a zero-training Adaptive ISP Finish for balanced real-world exposure.",
     ],
     "III_Method": [
@@ -185,9 +185,9 @@ SECTIONS: dict[str, list[str]] = {
         "(21.23±0.14 dB / 0.8369 on <i>val35</i>; 19.30±0.23 dB / 0.7876 on <i>eval15</i>), showing raw-skip refinement drives structural "
         "stability, though Config D achieves significantly lower <i>val35</i> LPIPS (0.2248 vs. 0.2337, <i>p</i>=3.17×10<sup>-4</sup>).",
         "<i>D. Cross-Dataset Generalization on LOL-v2</i>",
-        "Table VIII and Fig. 13(c) evaluate models trained solely on LOL-v1 across <i>LOL-v2 Real_captured</i> and <i>LOL-v2 Synthetic</i>. Because 94-pair GT-only MD5 deduplication still leaves overlapping inputs, Table VIII pairs legacy 100-pair/94-pair values with a unified <i>strict-14</i> zero-overlap check (note: <i>n</i>=14 is very small and high-variance). On <i>strict-14</i> (single-pass), <i>Clean B</i> scores 23.97 dB (0.866 SSIM), <i>Clean D</i> 20.42 dB (0.844), <i>L_MIR</i> (384) 21.34 dB (0.835), and <i>L_RST</i> Full600 <b>26.19 dB / 0.878 SSIM / 0.134 LPIPS</b> (8× TTA: 26.35 / 0.885), vs. official Retinexformer_LOLv1 (24.59 / 0.846 / 0.167) and Retinexformer_LOLv2Real (22.06 / 0.821 / 0.205); HVI-CIDNet weights were not evaluated on strict-14. "
+        "Table VIII and Fig. 13(c) evaluate models trained solely on LOL-v1 across <i>LOL-v2 Real_captured</i> and <i>LOL-v2 Synthetic</i>. Because 94-pair GT-only MD5 deduplication still leaves overlapping inputs, Table VIII separates legacy 100-pair/94-pair values from a unified <i>strict-14</i> zero-overlap check (note: <i>n</i>=14 is very small and high-variance). On <i>strict-14</i> (single-pass), <i>Clean D</i> (20.42 dB / 0.844 SSIM) trails <i>Clean B</i> (23.97 dB / 0.866) by 3.55 dB and Retinexformer_LOLv1 (24.59 / 0.846 / 0.167) by 4.17 dB; accordingly, we make no D-vs.-B or Config-E transfer claim from the overlapping <i>LOL-v2 Real</i> split. Meanwhile, <i>L_MIR</i> (384) scores 21.34 dB (0.835, below official Retinexformer_LOLv2Real 22.06 / 0.821 / 0.205), and <i>L_RST</i> Full600 reaches <b>26.19 dB / 0.878 SSIM / 0.134 LPIPS</b> single-pass (4× TTA: 26.36 vs. 24.57; 8× TTA: 26.35 vs. 24.68 for Retinexformer_LOLv1); HVI-CIDNet weights were not evaluated on strict-14. "
         "On <i>LOL-v2 Synthetic</i>, all HybridMIRNet/MIRNet variants (B–G, Clean B/D) trail Config A (16.30 dB)—whereas same-split SNR-Net (16.82) and Retinexformer (16.48) exceed it—consistent with real-sensor tone overfitting. "
-        "In-domain on zero-leakage <i>LOL-v2 Synthetic</i> (<i>val50</i>-selected), <i>L_RST</i> reaches <b>26.17 dB (4× flip TTA)</b> / <b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> (8× TTA; EMA: <b>29.80 GT / 0.9446 SSIM</b>), surpassing Retinexformer_LOLv2Syn (25.67 / 29.03, 0.9287, 0.059 LPIPS), CIDNet-oP (25.71, 0.942), and HVI-CIDNet GT (29.56). "
+        "In-domain on zero-leakage <i>LOL-v2 Synthetic</i> (<i>val50</i>-selected), <i>L_RST</i> surpasses official Retinexformer_LOLv2Syn under matched protocols: <b>26.13 vs. 25.67 dB</b> single-pass (0.9418 vs. 0.9287 SSIM, 0.0467 vs. 0.0592 LPIPS; GT-mean 29.66 vs. 29.03), <b>26.17 vs. 25.76 dB</b> (4× TTA), and <b>26.20 vs. 25.83 dB</b> (8× TTA; EMA GT-mean <b>29.80 vs. 29.24</b>, 0.9446 SSIM), also beating single-pass CIDNet-oP (25.71, 0.942) and HVI-CIDNet GT (29.56). "
         "Exploratory oracle-tuned <i>DCDM</i> (<i>λ</i><sub>illum</sub>=0; excluded from Abstract/Conclusion) yields: <i>DCDM_SynRaw_Body_0.08</i> 24.02 dB / 0.8529 / 0.1153 / 9.95 ΔE<sub>76</sub> (<i>strict-14</i>: 26.02 dB); <i>DCDM_SynRaw_BFR_0.08</i> 24.02 dB / 0.8528 / 0.1124 / 9.96 ΔE<sub>76</sub>; <i>DCDM_SynEMA_BFR_0.08</i> 23.92 dB / 0.8523 / 0.1118 (<i>v2R-94</i>: 0.0791 LPIPS, overlap-affected).",
         "<i>E. Luminance Histograms, Training Stages, and Internal Map Diagnostics</i>",
         "On scene 23 (Fig. 10), Clean Config D yields visibly lower BT.601 luminance error than A–C. Histogram peaks (Fig. 11) "
@@ -202,9 +202,10 @@ SECTIONS: dict[str, list[str]] = {
         "<i>I<sub>il</sub></i> brightening (4.65→5.57 dB on scene 23), confirming MIRNet performs the main tonal lift. Clean D AFF "
         "weights emphasize feature branches (spatial 0.271/0.347/0.382; channel 0.334/0.339/0.327), whereas legacy D sat closer to "
         "1/3 uniform averaging (0.3125/0.3540/0.3335). Enabling our Collapse-Fix (CF) objective resolves flat <i>L</i> on "
-        "<i>val35</i> (pooled pixel <i>L</i> std vs. pre-fix <i>Clean D</i>: 0.0011→0.0644, ~58×; per-image 40-epoch spatial std vs. <i>p1_a</i> in Fig. 12: 0.0098→0.0468, 4.8×; 40-epoch <i>val35</i> LPIPS 0.1761→0.1589). However, an explicit gate-saturation audit reveals a critical nuance: "
-        "while pre-fix <i>Clean D</i> stays near-uniform (<i>H</i>=1.078/1.099, 0% &gt;0.95) and <i>L_MIR</i> 120ep EMA stays soft (<i>H</i>=1.085, 0% &gt;0.95, <i>L</i> std 0.0649), "
-        "both <i>CF_Full</i> 40ep (<i>H</i>=0.025, <i>max</i>&gt;0.95 on 95.5% of pixels, <i>&lt;</i>0.02 on 64.7%) and <i>L_RST</i> Full600 (<i>H</i>=0.014, 97.6% &gt;0.95) saturate to near-binary one-hot routing (Bernoulli std ≈0.47).",
+        "<i>val35</i> (per-image 40-epoch spatial std vs. baseline <i>p1_a</i>—40-epoch HybridMIRNet without CF terms, seed 42—in Fig. 12: 0.0098→0.0468, 4.8×; 40-epoch <i>val35</i> LPIPS 0.1761→0.1589; pooled pixel <i>L</i> std vs. pre-fix <i>Clean D</i>: 0.0011→0.0644). However, our gate-saturation audit reveals that fusion gating itself is <i>not</i> collapse-free: "
+        "pre-fix <i>Clean D</i> stays near-uniform (<i>H</i>=1.078/1.099, 0% &gt;0.95) and distilled <i>L_MIR</i> 120ep EMA remains essentially uniform (<i>H</i>=1.085/1.099, 0% &gt;0.95, more uniform than Clean D despite active <i>L</i> std 0.0649), whereas "
+        "both <i>CF_Full</i> 40ep (<i>H</i>=0.025, <i>max</i>&gt;0.95 on 95.5% of pixels, <i>&lt;</i>0.02 on 64.7%) and <i>L_RST</i> Full600 (<i>H</i>=0.014, 97.6% &gt;0.95) swing to the opposite extreme of near-binary one-hot routing. "
+        "Table IX-B isolates each CF term on <i>L_RST</i> (20 epochs @ 128×128, <i>val35</i>, seed 42): <i>L_isup</i>+<i>L_iaux</i> alone cures flat <i>L</i> (std 0.0004→0.0681) and delivers the strongest PSNR (22.06, +0.26 dB), LPIPS (0.2344, -0.0128), and ΔE<sub>76</sub> (10.85) with uniform gates (<i>H</i>=1.097); SNR+IllumAttn leaves <i>L</i> flat (0.0006, <i>H</i>=1.061); and <i>L_gdiv</i> alone lowers gate entropy (<i>H</i>=0.998→0.850, 0% &gt;0.95 at 20 ep; SSIM 0.8425), indicating that near-binary saturation in <i>CF_Full</i> (40 ep) and <i>L_RST</i> Full600 reflects delayed optimization under unbounded-below <i>L_gdiv</i> rather than immediate collapse.",
         "<i>F. Unpaired Benchmarks, Complexity, and Deployment</i>",
         "Across the five canonical unpaired sets (Table X, <i>N</i>=128; Fig. 14), <i>L_RST_Ep94+ExpGate</i> beats "
         "Retinexformer CLIP-IQA [9] 5/5 (0.6464 vs. 0.5412). Zero-training Adaptive ISP v2 (bilateral blur dropped: 0.595–0.611) "
@@ -222,13 +223,11 @@ SECTIONS: dict[str, list[str]] = {
         "MIRNet without raw low-light descriptors (variant C) destabilizes initialization across random seeds (std 1.17 dB, range 2.19 dB). "
         "Second, equal-weight mixing (variant F) and direct stacking (variant G) surrender nearly one decibel vs. Config D, showing "
         "why spatially adaptive gates matter when blending unexposed inputs alongside restored features. Third, dropping Stage-1 "
-        "curves altogether (variant E) maintains baseline fidelity and performs best among 15-epoch runs on <i>LOL-v2 Real</i>, "
-        "showing raw-skip gating carries most structural regularization while quadratic curves add a subtle perceptual boost. Even "
-        "so, a 32.55M network remains difficult to justify against lightweight Transformers such as Retinexformer (1.61M).",
+        "curves altogether (variant E) maintains baseline <i>val35</i>/<i>eval15</i> fidelity, showing raw-skip gating carries most structural regularization while quadratic curves add a subtle perceptual boost. On unbiased <i>strict-14</i> transfer, however, <i>Clean D</i> (20.42 dB) lags both <i>Clean B</i> (23.97 dB) and Retinexformer_LOLv1 (24.59 dB), so we make no real-world transfer claim for 32.55M HybridMIRNet over plain MIRNet or lightweight Transformers such as Retinexformer (1.61M).",
         "<i>VII. Limitations</i>",
-        "Six explicit limitations bound our claims: (1) <i>eval15</i>-monitored cloud <i>L_RST</i> (23.85 dB; oracle <i>DCDM</i> 24.02 dB) is exploratory rather than clean zero-leakage testing, and trails MacNet (25.87 dB) by 2.02/1.85 dB and 150k-iter Retinexformer (25.16 dB) by 1.31/1.14 dB (a 3-seed 20K histogram exposure calibrator, <i>HK-EC</i>, gave only +0.010 dB, <i>p</i>=0.29 on <i>LOL-v2 Syn</i>); (2) GT-deduped <i>LOL-v2 Real</i> (94) retains overlapping inputs—use strict-14 (26.35 dB) for unbiased transfer; (3) the 130-epoch <i>Clean D</i> run predates CF fixes, and individual single-term CF ablations remain future work; (4) 40-epoch baselines used short schedules vs. distilled <i>L_MIR</i>; (5) <i>eval15</i> Wilcoxon tests (e.g., <i>p</i>=0.042, 0.0365) are unadjusted one-sided exploratory checks; and (6) long-schedule runs use seed 42, while ExDark detection remains -0.64% below raw.",
+        "Six explicit limitations bound our claims: (1) <i>eval15</i>-monitored cloud <i>L_RST</i> (23.85 dB; oracle <i>DCDM</i> 24.02 dB) is exploratory rather than clean zero-leakage testing, and trails MacNet (25.87 dB) by 2.02/1.85 dB and 150k-iter Retinexformer (25.16 dB) by 1.31/1.14 dB (a 3-seed 20K histogram exposure calibrator, <i>HK-EC</i>, gave only +0.010 dB, <i>p</i>=0.29 on <i>LOL-v2 Syn</i>); (2) GT-deduped <i>LOL-v2 Real</i> (94) retains overlapping inputs—use strict-14 (26.19 dB single-pass; 26.35 dB 8×TTA) for unbiased transfer; (3) the 130-epoch <i>Clean D</i> run predates CF fixes (single-term CF ablations in Table IX-B were run on 20-epoch <i>L_RST</i> rather than 40-epoch 32.55M HybridMIRNet due to local compute); (4) 40-epoch baselines used short schedules vs. distilled <i>L_MIR</i>; (5) <i>eval15</i> Wilcoxon tests (e.g., <i>p</i>=0.042, 0.0365) are unadjusted one-sided exploratory checks; and (6) long-schedule runs use seed 42, while ExDark detection remains -0.64% below raw.",
         "<i>VIII. Conclusion</i>",
-        "We diagnosed illumination-map and fusion-gate collapse in HybridMIRNet, introduced a Collapse-Fix objective expanding pooled <i>L</i> std 0.0011→0.0644 (4.8× per-image spatial std; while transparently reporting that <i>L_gdiv</i> induces near-binary gate saturation in <i>CF_Full</i>/<i>L_RST</i> vs. soft gates in <i>L_MIR</i>), distilled the pre-fix <i>Clean D</i> teacher 5.9×–11.3× smaller into <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M), and achieved strong zero-leakage <i>LOL-v2 Synthetic</i> fidelity (26.17 dB 4× flip TTA; 26.20 dB / 0.9436 SSIM 8× TTA; 29.80 dB GT-mean EMA) alongside unpaired perceptual/clipping gains over Retinexformer (<i>p</i>≤5.1×10<sup>-16</sup>).",
+        "We diagnosed illumination-map collapse and gate-regularization failure modes in HybridMIRNet: Retinex illumination supervision restores spatial variance in <i>L</i> (40-epoch per-image std 0.0098→0.0468, 4.8×), whereas mutual-information gate diversity <i>L_gdiv</i> fails to yield balanced non-saturated fusion—leaving <i>L_MIR</i> near-uniform (<i>H</i>=1.085/1.099) while saturating <i>CF_Full</i> and <i>L_RST</i> to near-binary routing (<i>H</i>=0.014–0.025). Distilling the pre-fix <i>Clean D</i> teacher yields compact <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M, 11.3× fewer params, 11.9× fewer GMACs), reaching strong zero-leakage <i>LOL-v2 Synthetic</i> fidelity under matched protocols (26.13 vs. 25.67 dB single-pass; 26.17 vs. 25.76 dB 4× TTA; 26.20 vs. 25.83 dB 8× TTA; EMA 29.80 vs. 29.24 GT-mean) and unpaired perceptual/clipping gains over Retinexformer (<i>p</i>≤5.1×10<sup>-16</sup>).",
         "<b>ACKNOWLEDGMENT</b><br/>Computing facilities were provided by the CSE Department, IIIT Sonepat, Haryana. Automated editing "
         "and formatting tools assisted manuscript drafting and PDF typesetting; all PyTorch code, training runs, control experiments, "
         "and benchmark evaluations were authored and verified by the authors.",
@@ -269,7 +268,7 @@ FIG_CAPTIONS: dict[str, str] = {
         "HybridMIRNet, and reference."
     ),
     "Fig09": (
-        "Fig. 9. Qualitative SOTA comparison with zoomed regions comparing Raw input, Clean D, <i>L_MIR</i> (384), <i>L_RST</i> (180ep@256), Retinexformer, and GT."
+        "Fig. 9. Qualitative SOTA comparison with zoomed regions comparing Raw input, Clean D, <i>L_MIR</i> (384), <i>L_RST</i> (256), Retinexformer, and GT across <i>eval15</i> (#146, #780) and strictly unseen <i>LOL-v2 strict-14</i> (00705.png)."
     ),
     "Fig10": (
         "Fig. 10. BT.601 luminance (top), absolute luminance error (middle), and histograms (bottom) for scene 23 across Configs A–D."
@@ -279,8 +278,8 @@ FIG_CAPTIONS: dict[str, str] = {
         "Clean B (106) sits closer than Clean D (122) to GT (98) on 748."
     ),
     "Fig12": (
-        "Fig. 12. Collapse-Fix (CF) illumination <i>L</i>(<i>x</i>) and fusion gate <i>W<sub>s</sub></i> diagnostics (40-epoch <i>p1_a</i> vs. CF <i>sRGB</i>): per-image spatial <i>L</i> std rises 0.0098→0.0468 (4.8×; pooled vs. <i>Clean D</i> 130ep: 0.0011→0.0644). "
-        "Note <i>L_gdiv</i> drives <i>W<sub>s</sub></i> toward near-binary routing (95.5%–97.6% <i>max</i>&gt;0.95, <i>H</i>=0.014–0.025; error bars span below zero due to Bernoulli std)."
+        "Fig. 12. Illumination <i>L</i>(<i>x</i>) and fusion gate <i>W<sub>s</sub></i> diagnostics (40-epoch baseline <i>p1_a</i> without CF terms vs. CF <i>sRGB</i>): per-image spatial <i>L</i> std rises 0.0098→0.0468 (4.8×). "
+        "Note <i>L_gdiv</i> swings <i>W<sub>s</sub></i> toward near-binary routing (95.5%–97.6% <i>max</i>&gt;0.95, <i>H</i>=0.014–0.025; error bars span below zero due to bimodal weights)."
     ),
     "Fig13": (
         "Fig. 13. Controlled ablations &amp; <i>LOL-v2</i> generalization: (a) PSNR and (b) LPIPS across 15-epoch 3-seed B–G (mean ± std); "

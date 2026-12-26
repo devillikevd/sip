@@ -84,8 +84,8 @@ s_h2 = ParagraphStyle(
     alignment=TA_LEFT, textColor=DARK_INK, spaceBefore=4.5, spaceAfter=2.2,
 )
 s_body = ParagraphStyle(
-    "Body", fontName="Times-Roman", fontSize=8.88, leading=10.35,
-    alignment=TA_JUSTIFY, textColor=DARK_INK, spaceAfter=2.15,
+    "Body", fontName="Times-Roman", fontSize=8.72, leading=10.05,
+    alignment=TA_JUSTIFY, textColor=DARK_INK, spaceAfter=1.9,
 )
 s_cap = ParagraphStyle(
     "Cap", fontName="Times-Roman", fontSize=7.8, leading=9.3,
@@ -116,8 +116,8 @@ s_alg_line = ParagraphStyle(
     alignment=TA_LEFT, textColor=DARK_INK, leftIndent=4, firstLineIndent=-4,
 )
 s_ref = ParagraphStyle(
-    "Ref", fontName="Times-Roman", fontSize=7.35, leading=8.55,
-    alignment=TA_JUSTIFY, textColor=DARK_INK, leftIndent=12, firstLineIndent=-12, spaceAfter=0.85,
+    "Ref", fontName="Times-Roman", fontSize=7.22, leading=8.35,
+    alignment=TA_JUSTIFY, textColor=DARK_INK, leftIndent=12, firstLineIndent=-12, spaceAfter=0.68,
 )
 
 
@@ -239,7 +239,7 @@ def draw_chrome(canvas, doc):
         y_hdr = PAGE_H - MARGIN_Y + 7
         canvas.setFont("Times-Roman", 7.4)
         canvas.setFillColor(MUTED_INK)
-        canvas.drawString(MARGIN_X, y_hdr, "HYBRIDMIRNET & L_RST: COLLAPSE-FREE ILLUMINATION-GUIDED RESTORATION AND ADAPTIVE ISP FINISH")
+        canvas.drawString(MARGIN_X, y_hdr, "HYBRIDMIRNET & L_RST: ILLUMINATION SUPERVISION, GATE DIAGNOSTICS, AND ADAPTIVE ISP FINISH")
         canvas.drawRightString(PAGE_W - MARGIN_X, y_hdr, f"Page {doc.page}")
         canvas.setStrokeColor(BORDER_GRAY)
         canvas.setLineWidth(0.5)
@@ -380,8 +380,8 @@ def build_pdf():
         ("paper_figures/ieee_v2/fig11_ablation_dual_split.png", FC["Fig13"], 2.45 * inch),
     ], gap_between=5.0)
     t_f14_15, items_f14_15 = make_top_template(doc, "Top_F14_15", [
-        ("Results/isp_finish_showcase.png", FC["Fig14"], 3.15 * inch),
-        ("paper_figures/ieee_v2/fig14_deployment_pipeline.png", FC["Fig15"], 2.25 * inch),
+        ("Results/isp_finish_showcase.png", FC["Fig14"], 2.98 * inch),
+        ("paper_figures/ieee_v2/fig14_deployment_pipeline.png", FC["Fig15"], 2.12 * inch),
     ], gap_between=4.0)
 
     eval15_rows, comp, clean = load_stats()
@@ -632,8 +632,8 @@ def build_pdf():
                     f"{ss['psnr']:.2f} / {ss['ssim']:.3f} / {ss['lpips']:.3f}",
                 ])
             t8_rows.append(["L_MIR (Kaggle 384, strict 14)*", "21.34 / 0.835 / 0.193", "15.18 / 0.709 / 0.289"])
-            t8_rows.append(["L_RST (LOL1→v2R, strict 14)*", "26.35 / 0.885 / 0.134", "—"])
-            t8_rows.append(["L_RST (In-Domain Syn, val50)†", "—", "26.20 / 0.944 / 0.046"])
+            t8_rows.append(["L_RST (LOL1→v2R, strict 14)*", "26.19 / 0.878 / 0.134", "—"])
+            t8_rows.append(["L_RST (In-Domain Syn, val50)†", "—", "26.13 / 0.942 / 0.047"])
             t8_rows.append(["Retinexformer (LOLv2 Off.)‡", "22.94 / 0.840 / 0.171", "25.67 / 0.929 / 0.059"])
             t8_rows.append(["L_MIR (In-Domain LOL-v2 Train)", "19.82 / 0.818 / 0.229", "22.31 / 0.904 / 0.096"])
             t8_rows.append(["Retinexformer (SameSplit 40ep)", "20.93 / 0.824 / 0.215", "16.48 / 0.772 / 0.251"])
@@ -641,7 +641,7 @@ def build_pdf():
             story.append(KeepTogether([
                 Paragraph(TC["Tab08"], s_tbl_cap),
                 ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[12, 13], font_size=5.35, vpad=1.02),
-                Paragraph("§Legacy overlapping LOL-v2 Real (100 pairs); strict-14 1-pass: B130 23.97/0.866, D130 20.42/0.844, E40 20.16/0.829, L_MIR120 20.75/0.826, RF_LOL1 24.59/0.846. *Zero overlap (GT-dedup 94: L_MIR 23.31, L_RST 31.64). †8×TTA; 4×TTA: 26.17; EMA: 29.80 GT. ‡Real col. GT-dedup 94 (strict-14: 22.06/0.821/0.205).", s_tbl_note),
+                Paragraph("§Legacy overlapping LOL-v2 Real (100 pairs); strict-14 1-pass: B130 23.97/0.866, D130 20.42/0.844, E40 20.16/0.829, L_MIR120 20.75/0.826, RF_LOL1 24.59/0.846. *Single-pass zero overlap (8×TTA L_RST 26.35 vs. RF 24.68; GT-dedup 94 overlap-inflated). †Single-pass (4×TTA 26.17 vs. RF 25.76; 8×TTA 26.20 vs. 25.83; EMA 29.80 vs. 29.24 GT). ‡Real col. GT-dedup 94 (strict-14 1-pass: 22.06/0.821/0.205).", s_tbl_note),
             ]))
         elif idx == 10:
             story.append(_EnqueueFloat(t_f14_15, items_f14_15))
@@ -662,7 +662,17 @@ def build_pdf():
                     ["Clean D Ph.3 (130ep)", _f3(st_d["D_stg3"]["val35"]), _f3(st_d["D_stg3"]["eval15"])],
                     ["Clean B / D (+4× TTA)", "— / —", f"{b_tta['psnr']:.2f} vs {d_tta['psnr']:.2f} ({d_tta['ssim']:.3f})"],
                     ["Legacy D (eval15-sel.)", _f3(comp["D_130ep_legacy"]["splits"]["val35"]["summary"]), _f3(comp["D_130ep_legacy"]["splits"]["eval15"]["summary"])],
-                ], [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[6], font_size=5.85, vpad=1.35),
+                ], [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[6], font_size=5.8, vpad=1.18),
+                Paragraph("TABLE IX-B: Single-Term CF Ablation (L_RST, 20ep@128, val35, s42)", s_tbl_cap),
+                ieee_table([
+                    ["Arm", "PSNR/SSIM/LPIPS", "L_std", "H (/1.10)", "max>0.95"],
+                    ["CF_0 Base", "21.80 / .839 / .247", "0.0004", "0.998", "0.0%"],
+                    ["CF_1 Isup+Iaux", "22.06 / .838 / .234", "0.0681", "1.097", "0.0%"],
+                    ["CF_2 SNR+Attn", "21.79 / .840 / .243", "0.0006", "1.061", "0.0%"],
+                    ["CF_3 GDivOnly", "22.02 / .843 / .247", "0.0005", "0.850", "0.0%"],
+                    ["CF_4 Full", "21.95 / .835 / .236", "0.0643", "1.095", "0.0%"],
+                ], [0.88 * inch, 1.13 * inch, 0.50 * inch, 0.52 * inch, 0.50 * inch], bold_rows=[2], font_size=5.45, vpad=0.98),
+                Paragraph("Note: 40ep CF_Full (D) saturates to H=0.025 (95.5% max>0.95); Full600 L_RST to H=0.014 (97.6%).", s_tbl_note),
             ]))
         elif idx == 13:
             story.append(KeepTogether([
