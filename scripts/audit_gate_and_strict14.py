@@ -22,8 +22,9 @@ def check_gate_sat(cfg, ckpt, pairs, dev, use_ema=False):
             inp = load_rgb_np(lp_p)
             x = torch.from_numpy(inp.transpose(2,0,1)).unsqueeze(0).to(dev)
             out = m(x, return_dict=True)
-            if "spatial_weights" in out and out["spatial_weights"] is not None:
-                w = out["spatial_weights"].float().clamp(1e-6, 1.0)
+            fw = out.get("fusion_weights")
+            if isinstance(fw, dict) and fw.get("spatial_weights") is not None:
+                w = fw["spatial_weights"].float().clamp(1e-6, 1.0)
                 ws_list.append(w.cpu().numpy())
                 h = -(w * torch.log(w)).sum(dim=1).mean().item()
                 ent_list.append(h)
@@ -91,7 +92,7 @@ def main():
     specs = [
         ("Clean_B_130ep", "B", "experiments/clean_B_130ep/checkpoints/best_model.pth", False),
         ("Clean_D_130ep", "D", "experiments/clean_D_130ep/checkpoints/best_model.pth", False),
-        ("Config_E_15ep_s42", "E", "experiments/p2_configE_40ep/checkpoints/best_model.pth", False),
+        ("Config_E_40ep_s42", "E", "experiments/p2_configE_40ep/checkpoints/best_model.pth", False),
         ("L_MIR_120ep_EMA", "L_MIR", "experiments/p3_lmir_s2_256/checkpoints/best_ema_model.pth", True),
         ("L_MIR_Kaggle384_EMA", "L_MIR", "experiments/kaggle_outputs_day2/sip1/experiments/kaggle_lmir_day2_384/checkpoints/best_ema_model.pth", True),
         ("L_RST_Full600_Ep15_Raw", "L_RST", "experiments/kaggle_outputs_lrst_full600/outputs/checkpoints/best_model.pth", False),

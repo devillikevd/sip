@@ -49,15 +49,16 @@ def main():
          "data/LOLv2/Real_captured/Test/GT/Normal00700.png", (160, 150, 140, 140)),
     ]
 
-    # Verify LOL-v2 Real filenames exist cleanly
+    # Use strictly unseen strict-14 scene (00705.png, zero input+GT overlap with our485)
     v2_in_dir = os.path.join(ROOT, "data/LOLv2/Real_captured/Test/Input")
     v2_gt_dir = os.path.join(ROOT, "data/LOLv2/Real_captured/Test/GT")
     v2_in_files = sorted(os.listdir(v2_in_dir))
     v2_gt_files = sorted(os.listdir(v2_gt_dir))
+    idx_s14 = next((i for i, fn in enumerate(v2_in_files) if "00705" in fn), 0)
     scenes[2] = (
-        f"LOL-v2 Real ({v2_in_files[10]})",
-        os.path.join("data/LOLv2/Real_captured/Test/Input", v2_in_files[10]),
-        os.path.join("data/LOLv2/Real_captured/Test/GT", v2_gt_files[10]),
+        f"LOL-v2 Strict-14 ({v2_in_files[idx_s14]})",
+        os.path.join("data/LOLv2/Real_captured/Test/Input", v2_in_files[idx_s14]),
+        os.path.join("data/LOLv2/Real_captured/Test/GT", v2_gt_files[idx_s14]),
         (150, 140, 140, 140),
     )
 

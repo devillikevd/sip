@@ -45,27 +45,50 @@ def main():
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
 
-    for ax, x_key, x_label in [
-        (axes[0], "params_m", "Parameters (Millions, log scale)"),
-        (axes[1], "gmacs", "GMACs @ 600x400 (log scale)"),
+    pub_offsets = {
+        "Zero-DCE (CVPR'20)": (5, -2),
+        "RetinexNet (BMVC'18)": (5, -2),
+        "EnlightenGAN (TIP'21)": (-6, 5),
+        "MIRNet (ECCV'20, paper)": (6, 4),
+        "SNR-Net (CVPR'22, paper)": (-4, -12),
+        "Retinexformer (ICCV'23, paper)": (5, 3),
+    }
+    ours_offsets = {
+        "Config A (0.07M)": (5, 4),
+        "L_RST 256 (2.89M)": (7, 2),
+        "L_MIR 256 (5.48M)": (0, -14),
+        "Clean B (32.21M)": (8, -8),
+        "Clean D (32.55M)": (8, 5),
+    }
+
+    for ax, x_key, x_label, xlim in [
+        (axes[0], "params_m", "Parameters (Millions, log scale)", (0.04, 260.0)),
+        (axes[1], "gmacs", "GMACs @ 600x400 (log scale)", (7.0, 14000.0)),
     ]:
         for b in PUBLISHED_BASELINES:
             ax.scatter(b[x_key], b["psnr"], marker="s", s=70, color="#64748b", alpha=0.85)
-            ax.annotate(b["name"], (b[x_key], b["psnr"]), xytext=(5, 4), textcoords="offset points", fontsize=8)
+            ox, oy = pub_offsets.get(b["name"], (5, 4))
+            ha = "right" if (b["name"] in ("EnlightenGAN (TIP'21)", "SNR-Net (CVPR'22, paper)") and x_key == "params_m") else "left"
+            ax.annotate(b["name"], (b[x_key], b["psnr"]), xytext=(ox, oy), textcoords="offset points", fontsize=7.8, ha=ha)
 
         for o in ours:
             ax.scatter(o[x_key], o["psnr"], marker="*", s=160, color="#dc2626", zorder=5)
+            ox, oy = ours_offsets.get(o["name"], (6, -4))
+            ha_o = "center" if "L_MIR" in o["name"] else "left"
             ax.annotate(
                 o["name"],
                 (o[x_key], o["psnr"]),
-                xytext=(6, -4),
+                xytext=(ox, oy),
                 textcoords="offset points",
-                fontsize=8.5,
+                fontsize=8.1,
                 fontweight="bold",
                 color="#991b1b",
+                ha=ha_o,
             )
 
         ax.set_xscale("log")
+        ax.set_xlim(*xlim)
+        ax.set_ylim(13.6, 26.8)
         ax.set_xlabel(x_label)
         ax.set_ylabel("LOL eval15 PSNR (dB) ↑")
         ax.grid(True, which="both", alpha=0.3)

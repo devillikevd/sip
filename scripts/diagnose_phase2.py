@@ -115,7 +115,7 @@ def main():
         yerr=res_before["W_s_branch_spatial_std"],
         width=width,
         capsize=4,
-        label="Before Phase 2",
+        label="Before CF",
         alpha=0.8,
     )
     axes[1].bar(
@@ -124,7 +124,7 @@ def main():
         yerr=res_after["W_s_branch_spatial_std"],
         width=width,
         capsize=4,
-        label="After Phase 2",
+        label="After CF",
         alpha=0.8,
     )
     axes[1].axhline(1.0 / 3.0, color="gray", linestyle="--", linewidth=1, label="Uniform (0.333)")

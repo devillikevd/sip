@@ -20,47 +20,47 @@ SECTIONS: dict[str, list[str]] = {
     "Abstract": [
         "<b><i>Abstract</i>—Low-light image enhancement must lift dark exposure while suppressing sensor noise under tight compute. "
         "We analyze illumination-map and fusion-gate collapse in multi-stream Retinex wrappers and introduce a Collapse-Fix (CF) objective combining Retinex illumination supervision, illumination-guided attention, a spatial SNR prior, and mutual-information gate diversity. "
-        "CF expands illumination spatial variation sharply (<i>L</i> std 0.0011→0.0644 on <i>val35</i>; 40-epoch LPIPS 0.1761→0.1589), though we also show that the entropy-diversity term drives spatial gates toward near-binary routing (<i>max</i>&gt;0.95 on 95.5%–97.6% of pixels). "
+        "CF expands illumination spatial variation sharply (<i>L</i> std 0.0011→0.0644 pooled across <i>val35</i>; per-image 40-epoch spatial std 0.0098→0.0468, LPIPS 0.1761→0.1589), though we also show that the entropy-diversity term drives spatial gates toward near-binary routing (<i>max</i>&gt;0.95 on 95.5%–97.6% of pixels). "
         "To lower the 32.56M cost of HybridMIRNet, we distill the pre-fix <i>Clean D</i> teacher into compact <i>L_MIR</i> (5.48M, 5.9× fewer params) and build Restormer-hybrid <i>L_RST</i> (2.89M, 11.3× fewer params, 11.9× fewer GMACs). "
-        "Under strict zero-leakage <i>val50</i> selection on <i>LOL-v2 Synthetic</i>, <i>L_RST</i> achieves 26.17 dB single-pass (26.20 dB / 0.9436 SSIM / 0.0455 LPIPS with 8× TTA; 29.80 dB GT-mean EMA), surpassing official Retinexformer (25.67 dB) and CIDNet-oP (25.71 dB).</b>",
+        "Under strict zero-leakage <i>val50</i> selection on <i>LOL-v2 Synthetic</i>, <i>L_RST</i> achieves 26.17 dB with 4× flip TTA (26.20 dB / 0.9436 SSIM / 0.0455 LPIPS with 8× D4 TTA; 29.80 dB GT-mean EMA), surpassing official Retinexformer (25.67 dB) and CIDNet-oP (25.71 dB).</b>",
         "<b><i>Index Terms</i>—Low-light image enhancement, illumination supervision, spatio-channel fusion, knowledge distillation, Retinex.</b>",
     ],
     "I_Introduction": [
         "Photographs captured under minimal ambient light exhibit photon scarcity, amplified analog read noise, and compressed dynamic "
         "range. Classical histogram stretching and monotonic gamma mapping elevate dark pixels indiscriminately, blowing out "
-        "bright highlights while magnifying chroma speckle. Physical Retinex solvers [3], [4] separate reflectance from illumination, "
+        "bright highlights while magnifying chroma speckle. Physical Retinex solvers [1], [2] separate reflectance from illumination, "
         "yet analytical priors often fail on heavily quantized eight-bit noisy captures. Among neural approaches, compact pixel-wise "
-        "curve predictors [5], [6] run swiftly but lack multi-scale spatial denoising, whereas heavy multi-resolution networks and "
-        "Transformers [7], [8] restore structure at substantially higher cost while handling tonal expansion and denoising jointly.",
-        "Prior multi-stream Retinex pipelines (e.g., curve-conditioned wrappers built around backbones like [7]) often leave auxiliary illumination maps nearly flat and fusion gates uniform, while "
+        "curve predictors [3], [4] run swiftly but lack multi-scale spatial denoising, whereas heavy multi-resolution networks and "
+        "Transformers [5], [6] restore structure at substantially higher cost while handling tonal expansion and denoising jointly.",
+        "Prior multi-stream Retinex pipelines (e.g., curve-conditioned wrappers built around backbones like [5]) often leave auxiliary illumination maps nearly flat and fusion gates uniform, while "
         "published benchmarks compare models trained under mismatched multi-GPU 150k-iteration schedules. HybridMIRNet addresses "
         "both gaps under a strict 6 GB GPU budget (Fig. 1): Stage 1 preconditions exposure via dilated quadratic curves and BT.601 "
-        "chromaticity anchoring; Stage 2 restores multi-scale features via MIRNet [7]; Stage 3 merges raw-input, backbone, and "
+        "chromaticity anchoring; Stage 2 restores multi-scale features via MIRNet [5]; Stage 3 merges raw-input, backbone, and "
         "illumination streams through SNR- and illumination-guided spatio-channel gating; and Stage 4 adds RGB residual refinement.",
         "Unlike prior studies, our contributions span four core elements: (1) <b>collapse diagnosis &amp; CF objective</b> via Retinex "
         "<i>L</i> supervision, illumination-guided attention, spatial SNR priors, and mutual-information gate diversity (plus an explicit gate-saturation audit showing <i>L_gdiv</i> induces near-binary routing); "
-        "(2) <b>5.9×–11.3× compression</b> via <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M), reaching 26.17 dB single-pass (26.20 dB / 0.9436 SSIM 8× TTA) on zero-leakage <i>LOL-v2 Synthetic</i>; "
-        "(3) <b>short-budget baseline comparisons</b> showing distilled 3-seed <i>L_MIR</i> outperforms short-schedule Retinexformer [23] and SNR-Net [21] on a 40-epoch 450-pair split; and "
-        "(4) <b>leakage &amp; MD5-overlap auditing</b> separating zero-leakage splits from <i>eval15</i>-monitored refinement and reporting strict-14 transfer alongside unpaired solarization/clipping diagnostics [12], [27].",
+        "(2) <b>5.9×–11.3× compression</b> via <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M), reaching 26.17 dB (4× flip TTA; 26.20 dB / 0.9436 SSIM 8× TTA) on zero-leakage <i>LOL-v2 Synthetic</i>; "
+        "(3) <b>short-budget baseline comparisons</b> showing distilled 3-seed <i>L_MIR</i> outperforms short-schedule Retinexformer [7] and SNR-Net [8] on a 40-epoch 450-pair split; and "
+        "(4) <b>leakage &amp; MD5-overlap auditing</b> separating zero-leakage splits from <i>eval15</i>-monitored refinement and reporting strict-14 transfer alongside unpaired CLIP-IQA [9] and BRISQUE [10] solarization/clipping diagnostics.",
     ],
     "II_Related_Work": [
         "<i>A. Model-Based Enhancement</i>",
-        "Classical histogram equalization and Retinex theory [3] decompose scenes into lighting and reflectance: "
-        "LIME [4] optimizes an initial maximum-channel lighting map with structure priors, yet handcrafted smoothness "
+        "Classical histogram equalization and Retinex theory [1] decompose scenes into lighting and reflectance: "
+        "LIME [2] optimizes an initial maximum-channel lighting map with structure priors, yet handcrafted smoothness "
         "degrades under severe ISO noise.",
         "<i>B. Learned, Unsupervised, and Diffusion-Based Enhancement</i>",
-        "RetinexNet [14] introduced the paired LOL benchmark and learned decomposition, while KinD [15] separated reflectance "
-        "denoising from lighting mapping, and URetinex-Net [16] unrolled Retinex optimization into trainable unfolding blocks. "
-        "Zero-DCE [5] and Zero-DCE++ [6] regress pixel-wise quadratic curves without paired references; EnlightenGAN [17] and "
-        "SCI [18] learn without paired supervision; PairLIE [2] learns from paired low-light instances; and recent prompt-guided "
-        "or physical-prior methods—CLIP-LIT [1], NeRCo [13], QuadPrior [9], and diffusion-based GSAD [10]—advance zero-reference and generative "
-        "restoration, while HVI-CIDNet [11] decouples color and intensity in a dedicated HVI space.",
+        "RetinexNet [11] introduced the paired LOL benchmark and learned decomposition, while KinD [12] separated reflectance "
+        "denoising from lighting mapping, and URetinex-Net [13] unrolled Retinex optimization into trainable unfolding blocks. "
+        "Zero-DCE [3] and Zero-DCE++ [4] regress pixel-wise quadratic curves without paired references; EnlightenGAN [14] and "
+        "SCI [15] learn without paired supervision; PairLIE [16] learns from paired low-light instances; and recent prompt-guided "
+        "or physical-prior methods—CLIP-LIT [17], NeRCo [18], QuadPrior [19], and diffusion-based GSAD [20]—advance zero-reference and generative "
+        "restoration, while HVI-CIDNet [21] decouples color and intensity in a dedicated HVI space.",
         "<i>C. Restoration Backbones and Transformers</i>",
-        "MIRNet [7] maintains parallel multi-resolution streams exchanging context through selective kernel fusion and dual attention, "
-        "later refined in MIRNet-v2 [19]. Windowed and transposed Transformers—Uformer [20] and Restormer [8]—capture non-local "
-        "dependencies across high-resolution scenes. Low-light specialists include SNR-Net [21] with signal-to-noise attention priors, "
-        "LLFormer [22] targeting ultra-high-definition inputs, Retinexformer [23] combining one-stage Retinex estimation with "
-        "illumination-guided attention, and MacNet [24] pairing multi-scale compensation with illumination smoothness.",
+        "MIRNet [5] maintains parallel multi-resolution streams exchanging context through selective kernel fusion and dual attention, "
+        "later refined in MIRNet-v2 [22]. Windowed and transposed Transformers—Uformer [23] and Restormer [6]—capture non-local "
+        "dependencies across high-resolution scenes. Low-light specialists include SNR-Net [8] with signal-to-noise attention priors, "
+        "LLFormer [24] targeting ultra-high-definition inputs, Retinexformer [7] combining one-stage Retinex estimation with "
+        "illumination-guided attention, and MacNet [25] pairing multi-scale compensation with illumination smoothness.",
         "<i>D. Positioning of This Work</i>",
         "Rather than inventing a new heavy backbone, we diagnose and eliminate illumination-map and fusion-gate collapse in "
         "multi-stream wrappers, distill the pre-fix 32.55M <i>Clean D</i> teacher into compact <i>L_MIR</i> (5.48M) and Restormer-hybrid "
@@ -79,7 +79,7 @@ SECTIONS: dict[str, list[str]] = {
         "rates {1, 2, 4, 1}, PReLU, and Squeeze-and-Excitation gating at reduction ratio 4 (Fig. 4(a)). Concatenating all "
         "four block outputs and projecting via 1×1 convolution yields shared representation <i>F<sub>s</sub></i>:",
         "Two heads predict positive scalar illumination map <i>L</i> and eight three-channel curve tensors <i>A<sub>k</sub></i>:",
-        "Starting from <i>X</i><sub>0</sub> = <i>I</i>, curves apply recursively as in [5]:",
+        "Starting from <i>X</i><sub>0</sub> = <i>I</i>, curves apply recursively as in [3]:",
         "Because <i>A<sub>k</sub></i> ∈ [-1, 1] and <i>X<sub>k-1</sub></i> ∈ [0, 1], step sensitivity ∂<i>X<sub>k</sub></i>/∂<i>X<sub>k-1</sub></i> "
         "remains within [0, 2], preserving unit bounds and endpoints per step (Fig. 6(a)-(b)). "
         "Parameter sensitivity ∂<i>X<sub>k</sub></i>/∂<i>A<sub>k</sub></i> = <i>X<sub>k-1</sub></i>(1 - <i>X<sub>k-1</sub></i>) ≤ 1/4 peaks "
@@ -94,10 +94,10 @@ SECTIONS: dict[str, list[str]] = {
         "Finally, <i>feature_proj</i> maps [<i>F<sub>s</sub></i>, <i>I<sub>il</sub></i>, <i>L</i>] to 64-channel features <i>F<sub>il</sub></i>.",
         "<i>C. Stage 2: Structurally Faithful MIRNet Backbone</i>",
         "<i>I<sub>il</sub></i> is reflect-padded to a multiple of four and passed through three recursive residual groups (RRGs), each "
-        "containing two multi-scale residual blocks (MSRBs) operating at 64, 128, and 256 channels [7] (Fig. 5). Dual attention units "
+        "containing two multi-scale residual blocks (MSRBs) operating at 64, 128, and 256 channels [5] (Fig. 5). Dual attention units "
         "(DAUs) combine 5×5 spatial attention with channel attention (reduction 8), sharing one DAU instance across both width passes "
         "per scale. Selective kernel modules (SKFF) fuse scales, while downsampling applies a [1, 2, 1] Pascal binomial filter. "
-        "Our implementation totals 32.21M parameters (vs. 31.79M cited in [7]) due to these binomial downsamplers and bias terms.",
+        "Our implementation totals 32.21M parameters (vs. 31.79M cited in [5]) due to these binomial downsamplers and bias terms.",
         "<i>D. Stage 3: Spatio-Channel Fusion</i>",
         "An encoder extracts 64 raw-input features <i>F<sub>o</sub></i> directly from <i>I</i>. Spatial softmax weights <i>W<sub>s</sub></i> "
         "over branches <i>b</i> ∈ {<i>o</i>, <i>m</i>, <i>il</i>} form summary <i>U</i>, which passes through global average pooling, "
@@ -108,7 +108,7 @@ SECTIONS: dict[str, list[str]] = {
         "<i>E. Stage 4, Composite Loss, and Inference Algorithm</i>",
         "Two 3×3 residual PReLU blocks and a final 3×3 convolution (Table II) predict Δ<i>I</i> from <i>F<sub>f</sub></i>, giving "
         "<i>Î</i> = clamp(<i>I<sub>m</sub></i> + Δ<i>I</i>, 0, 1). Optimization minimizes a five-term loss (Fig. 4(b)):",
-        "Here SSIM [25] uses an 11×11 Gaussian window (<i>σ</i>=1.5), <i>L<sub>color</sub></i> combines Gray-World channel balance with "
+        "Here SSIM [26] uses an 11×11 Gaussian window (<i>σ</i>=1.5), <i>L<sub>color</sub></i> combines Gray-World channel balance with "
         "cosine chromaticity alignment, and <i>L<sub>smooth</sub></i> applies edge-aware TV on <i>L</i> plus squared gradients on "
         "<i>A<sub>k</sub></i>:",
         "During Phase 2, frozen VGG16 features at layers {3, 8, 15} (<i>relu1_2</i>, <i>relu2_2</i>, <i>relu3_3</i>) supply "
@@ -119,7 +119,7 @@ SECTIONS: dict[str, list[str]] = {
         "(ii) <i>SNR prior</i> <i>M</i>=<i>s</i>/(<i>s</i>+1), <i>s</i>=<i>B</i><sub>5</sub>(<i>Y</i>)/(|<i>Y</i>−<i>B</i><sub>5</sub>(<i>Y</i>)|+10<sup>-3</sup>), appended to gate inputs; and "
         "(iii) <i>mutual-information gate diversity</i> <i>L</i><sub>gdiv</sub>=<i>H</i>(<i>W<sub>s</sub></i>|<i>p</i>)−<i>H</i>(<i>μ<sub>W</sub></i>) encouraging sharp per-pixel choices while keeping branches globally active. "
         "<i>L_MIR</i> (5.48M) shrinks MIRNet widths and trains with <i>Clean D</i> output/feature distillation "
-        "(0.5·<i>L</i><sub>1</sub>(<i>Î</i><sub>s</sub>,<i>Î</i><sub>t</sub>)+0.1·<i>L</i><sub>1</sub>(stat(<i>F</i><sub>s</sub>),stat(<i>F</i><sub>t</sub>))) and EMA (0.995). "
+        "(0.5·<i>L</i><sub>1</sub>(<i>Î</i><sub>s</sub>,<i>Î</i><sub>t</sub>)+0.1·<i>L</i><sub>1</sub>(<i>s</i>(<i>F</i><sub>s</sub>),<i>s</i>(<i>F</i><sub>t</sub>)), <i>s</i>(<i>F</i>)=[mean<sub>c</sub><i>F</i>,std<sub>c</sub><i>F</i>]) and EMA (0.995). "
         "<i>L_RST</i> (2,892,427 params) uses a 3-scale Restormer U-Net (<i>dim</i>=48, blocks=(2,3,4), heads=(2,4,8)) with Charbonnier+SSIM (<i>w</i><sub>isup</sub>=0.1, <i>w</i><sub>iaux</sub>=0.05, <i>w</i><sub>gdiv</sub>=0.005). "
         "A <i>weight soup</i> averages two checkpoints 0.5/0.5 in parameter space.",
         "<i>G. Exposure Gating, Adaptive ISP, and Task Merging</i>",
@@ -130,14 +130,14 @@ SECTIONS: dict[str, list[str]] = {
         "<i>CrossDom</i> merges real/synthetic checkpoints uniformly; <i>DCDM</i> freezes real <i>illumination</i> (<i>λ</i><sub>illum</sub>=0) while merging <i>backbone</i> (<i>Body</i>) or <i>backbone+fusion+refinement</i> (<i>BFR</i>).",
     ],
     "IV_Experiments": [
-        "<i>Datasets and Split Hygiene.</i> LOL-v1 [14] provides 485 training pairs (<i>our485</i>) and 15 test pairs (<i>eval15</i>, "
+        "<i>Datasets and Split Hygiene.</i> LOL-v1 [11] provides 485 training pairs (<i>our485</i>) and 15 test pairs (<i>eval15</i>, "
         "600×400). For leakage-free ablations, <i>our485</i> is split with seed 42 into 450 training and 35 validation images "
         "(<i>val35</i>), leaving <i>eval15</i> unseen during training. Using this identical zero-leakage split, we also train clean "
         "130-epoch Config B (MIRNet) and Config D (HybridMIRNet) models selected solely by <i>val35</i> PSNR, contrasting them with "
         "our legacy 130-epoch run trained on <i>our485</i> with <i>eval15</i> selection. For cross-dataset generalization, we evaluate "
         "100 <i>LOL-v2 Real_captured</i> and 100 <i>LOL-v2 Synthetic</i> test pairs, noting an exact MD5 check detects 3 shared GT "
         "files between <i>LOL-v2 Real</i> test and <i>our485</i> (0 in <i>LOL-v2 Synthetic</i>). Unpaired testing spans five canonical "
-        "sets (<i>N</i>=128): LIME [4] (10), DICM [28] (69), NPE [29] (8), MEF [30] (17), and VV [31] (24). "
+        "sets (<i>N</i>=128): LIME [2] (10), DICM [27] (69), NPE [28] (8), MEF [29] (17), and VV [30] (24). "
         "<i>Protocol note:</i> ablations, <i>L_MIR</i>, and <i>LOL-v2 Syn</i> (850/50 split) use zero-leakage validation; "
         "<i>L_RST All-485</i> 400/600×400 refinement monitored <i>eval15</i> every 5 epochs and is flagged separately in Table IV.",
         "<i>Training Protocol and Controls.</i> Core ablations, <i>L_MIR</i>, and 40-epoch SOTA comparisons train locally on an RTX 3050 (6 GB) using PyTorch 2.11 FP16 AMP forward passes (cloud 2× T4 GPUs, 15 GB VRAM, were used for 400/600×400 zero-crop <i>L_RST</i> refinement only), with "
@@ -156,12 +156,12 @@ SECTIONS: dict[str, list[str]] = {
         "<i>eval15</i> (single-pass vs. 23.79 single-pass / 23.85 8×TTA for <i>eval15</i>-monitored <i>L_RST</i> Full600 Ep 15; MacNet reaches 25.87 dB / 0.848 SSIM), under a short 40-epoch 128×128 450-pair budget (note: <i>L_MIR</i> includes Clean-D distillation; Transformer baselines normally use 150k-iter schedules), 3-seed <i>L_MIR</i> achieves "
         "<b>22.63±0.13 dB</b> on <i>val35</i> and <b>21.00±0.17 dB</b> on <i>eval15</i> (0.8088 SSIM, 0.1861 LPIPS), beating "
         "same-split Retinexformer (21.68 / 20.34 dB, 0.2284 LPIPS) and SNR-Net (21.07 / 19.60 dB, 0.2735 LPIPS; repo default <i>nframes</i>=5 yields 39.12M vs. 4.01M single-frame cited in Table IV). At 600×400 (<i>thop</i>, Table XI), <i>L_MIR</i> cuts parameters 5.9× (32.56→5.48M), GMACs 5.7× "
-        "(1,861.6→326.8; Table I lists pre-Phase-2 analytical MACs), latency 3.0× (2,657→873 ms), and peak VRAM 1.9× (1,201.5→617.7 MB), while <i>L_RST</i> (2.89M) "
+        "(1,861.6→326.8; Table I lists pre-CF analytical MACs), latency 3.0× (2,657→873 ms), and peak VRAM 1.9× (1,201.5→617.7 MB), while <i>L_RST</i> (2.89M) "
         "reaches 156.6 GMACs and 20.92 dB / 0.8097 SSIM / 0.1764 LPIPS on <i>eval15</i> in 40 epochs. Over 120 epochs with EMA "
         "<i>L_MIR</i> reaches <b>22.91 dB</b> on <i>val35</i> (<b>23.04 dB / 0.8821 SSIM</b> after 384×384 cloud refinement, "
         "exceeding 32.55M Clean D at 22.72 dB and 32.21M Clean B at 22.85 dB; note: legacy 94-pair GT-deduped <i>LOL-v2 Real</i> 23.31 dB contains overlapping inputs—on strict-14, <i>L_MIR</i> 384 scores 21.34 dB vs. official Retinexformer_LOLv2Real 22.06 dB). Enabling "
-        "4× TTA on Clean D adds +0.022 dB / +0.0015 SSIM; extended perceptual scores on <i>eval15</i> reach MS-SSIM 0.939, "
-        "FSIM 0.955, VIF 0.541, GMSD 0.053, LPIPS [26] 0.147, and ΔE<sub>76</sub> 12.34.",
+        "4× TTA on Clean D adds +0.022 dB / +0.0015 SSIM; extended perceptual scores on <i>eval15</i> (Table V) reach MS-SSIM 0.939, "
+        "FSIM 0.955, VIF 0.541, GMSD 0.053, LPIPS [31] 0.147, and ΔE<sub>76</sub> 12.34.",
         "<i>B. Per-Scene Analysis on LOL eval15</i>",
         "Table VI and Fig. 8 detail all fifteen <i>eval15</i> scenes for zero-leakage 130-epoch runs. Against repaired Config A "
         "(20 epochs, peak-PSNR epoch 1: 19.04 dB / 0.568 SSIM; ep. 20 "
@@ -180,14 +180,14 @@ SECTIONS: dict[str, list[str]] = {
         "Three-seed mechanistic controls E, F, and G dissect how each component acts. Replacing softmax gates with uniform 1/3 averaging "
         "(Config F: 20.16±0.56 dB / 0.2301 LPIPS on <i>val35</i>; 18.60±0.38 dB on <i>eval15</i>) or 1×1 concatenation (Config G: "
         "19.95±0.64 dB / 0.2373 LPIPS on <i>val35</i>; 18.70±0.44 dB on <i>eval15</i>) significantly degrades all metrics relative to "
-        "Config D on <i>val35</i> (Wilcoxon <i>p</i>≤2.61×10<sup>-5</sup>) and SSIM/LPIPS on <i>eval15</i> (<i>p</i>≤0.015), consistent with "
+        "Config D on <i>val35</i> (Wilcoxon <i>p</i>≤2.61×10<sup>-5</sup>) and SSIM/LPIPS on <i>eval15</i> (<i>p</i>≤0.015), suggesting "
         "that learned spatial gating is needed to suppress dark raw-stream leaks. Curve-free Config E recovers strong PSNR/SSIM "
         "(21.23±0.14 dB / 0.8369 on <i>val35</i>; 19.30±0.23 dB / 0.7876 on <i>eval15</i>), showing raw-skip refinement drives structural "
         "stability, though Config D achieves significantly lower <i>val35</i> LPIPS (0.2248 vs. 0.2337, <i>p</i>=3.17×10<sup>-4</sup>).",
         "<i>D. Cross-Dataset Generalization on LOL-v2</i>",
         "Table VIII and Fig. 13(c) evaluate models trained solely on LOL-v1 across <i>LOL-v2 Real_captured</i> and <i>LOL-v2 Synthetic</i>. Because 94-pair GT-only MD5 deduplication still leaves overlapping inputs, Table VIII pairs legacy 100-pair/94-pair values with a unified <i>strict-14</i> zero-overlap check (note: <i>n</i>=14 is very small and high-variance). On <i>strict-14</i> (single-pass), <i>Clean B</i> scores 23.97 dB (0.866 SSIM), <i>Clean D</i> 20.42 dB (0.844), <i>L_MIR</i> (384) 21.34 dB (0.835), and <i>L_RST</i> Full600 <b>26.19 dB / 0.878 SSIM / 0.134 LPIPS</b> (8× TTA: 26.35 / 0.885), vs. official Retinexformer_LOLv1 (24.59 / 0.846 / 0.167) and Retinexformer_LOLv2Real (22.06 / 0.821 / 0.205); HVI-CIDNet weights were not evaluated on strict-14. "
         "On <i>LOL-v2 Synthetic</i>, all HybridMIRNet/MIRNet variants (B–G, Clean B/D) trail Config A (16.30 dB)—whereas same-split SNR-Net (16.82) and Retinexformer (16.48) exceed it—consistent with real-sensor tone overfitting. "
-        "In-domain on zero-leakage <i>LOL-v2 Synthetic</i> (<i>val50</i>-selected), <i>L_RST</i> reaches <b>26.17 dB single-pass</b> (<b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> 8× TTA; EMA: <b>29.80 GT / 0.9446 SSIM</b>), surpassing Retinexformer_LOLv2Syn (25.67 / 29.03, 0.9287), CIDNet-oP (25.71, 0.942), and HVI-CIDNet GT (29.56). "
+        "In-domain on zero-leakage <i>LOL-v2 Synthetic</i> (<i>val50</i>-selected), <i>L_RST</i> reaches <b>26.17 dB (4× flip TTA)</b> / <b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> (8× TTA; EMA: <b>29.80 GT / 0.9446 SSIM</b>), surpassing Retinexformer_LOLv2Syn (25.67 / 29.03, 0.9287, 0.059 LPIPS), CIDNet-oP (25.71, 0.942), and HVI-CIDNet GT (29.56). "
         "Exploratory oracle-tuned <i>DCDM</i> (<i>λ</i><sub>illum</sub>=0; excluded from Abstract/Conclusion) yields: <i>DCDM_SynRaw_Body_0.08</i> 24.02 dB / 0.8529 / 0.1153 / 9.95 ΔE<sub>76</sub> (<i>strict-14</i>: 26.02 dB); <i>DCDM_SynRaw_BFR_0.08</i> 24.02 dB / 0.8528 / 0.1124 / 9.96 ΔE<sub>76</sub>; <i>DCDM_SynEMA_BFR_0.08</i> 23.92 dB / 0.8523 / 0.1118 (<i>v2R-94</i>: 0.0791 LPIPS, overlap-affected).",
         "<i>E. Luminance Histograms, Training Stages, and Internal Map Diagnostics</i>",
         "On scene 23 (Fig. 10), Clean Config D yields visibly lower BT.601 luminance error than A–C. Histogram peaks (Fig. 11) "
@@ -202,17 +202,17 @@ SECTIONS: dict[str, list[str]] = {
         "<i>I<sub>il</sub></i> brightening (4.65→5.57 dB on scene 23), confirming MIRNet performs the main tonal lift. Clean D AFF "
         "weights emphasize feature branches (spatial 0.271/0.347/0.382; channel 0.334/0.339/0.327), whereas legacy D sat closer to "
         "1/3 uniform averaging (0.3125/0.3540/0.3335). Enabling our Collapse-Fix (CF) objective resolves flat <i>L</i> on "
-        "<i>val35</i> (<i>L</i> std 0.0011→0.0644, ~58× across pixels; 40-epoch <i>val35</i> LPIPS 0.1761→0.1589). However, an explicit gate-saturation audit reveals a critical nuance: "
+        "<i>val35</i> (pooled pixel <i>L</i> std vs. pre-fix <i>Clean D</i>: 0.0011→0.0644, ~58×; per-image 40-epoch spatial std vs. <i>p1_a</i> in Fig. 12: 0.0098→0.0468, 4.8×; 40-epoch <i>val35</i> LPIPS 0.1761→0.1589). However, an explicit gate-saturation audit reveals a critical nuance: "
         "while pre-fix <i>Clean D</i> stays near-uniform (<i>H</i>=1.078/1.099, 0% &gt;0.95) and <i>L_MIR</i> 120ep EMA stays soft (<i>H</i>=1.085, 0% &gt;0.95, <i>L</i> std 0.0649), "
         "both <i>CF_Full</i> 40ep (<i>H</i>=0.025, <i>max</i>&gt;0.95 on 95.5% of pixels, <i>&lt;</i>0.02 on 64.7%) and <i>L_RST</i> Full600 (<i>H</i>=0.014, 97.6% &gt;0.95) saturate to near-binary one-hot routing (Bernoulli std ≈0.47).",
         "<i>F. Unpaired Benchmarks, Complexity, and Deployment</i>",
         "Across the five canonical unpaired sets (Table X, <i>N</i>=128; Fig. 14), <i>L_RST_Ep94+ExpGate</i> beats "
-        "Retinexformer CLIP-IQA [12] 5/5 (0.6464 vs. 0.5412). Zero-training Adaptive ISP v2 (bilateral blur dropped: 0.595–0.611) "
-        "reaches <b>16.86 / 0.6708</b> with AutoDeblock+EdgeCrisp (CrossDom+Crisp: <b>16.01 BRISQUE [27]</b> / 0.6669; DCDM: 16.38 / 0.6655), beating raw inputs on <i>both</i> BRISQUE (17.65) and CLIP-IQA (0.6484) and Retinexformer "
-        "CLIP-IQA (+0.1258) while avoiding sky solarization; Retinexformer holds lower overall BRISQUE (13.62 macro; 14.29 pooled). "
-        "On ExDark Val (695 images, Table XII), zero-shot COCO YOLOv8n mAP@0.5 drops for all LOL-trained models incl. "
+        "Retinexformer CLIP-IQA [9] 5/5 (0.6464 vs. 0.5412). Zero-training Adaptive ISP v2 (bilateral blur dropped: 0.595–0.611) "
+        "reaches macro 5-set <b>16.86 / 0.6708</b> with AutoDeblock+EdgeCrisp (CrossDom+Crisp: <b>16.01 BRISQUE [10]</b> / 0.6669; DCDM: 16.38 / 0.6655 macro, 16.49 / 0.6703 pooled <i>N</i>=128), beating raw inputs on <i>both</i> macro BRISQUE (17.65) and CLIP-IQA (0.6484; pooled 18.28 / 0.6443) and Retinexformer "
+        "CLIP-IQA (+0.1258 macro) while avoiding sky solarization; Retinexformer holds lower overall BRISQUE (13.62 macro; 14.29 pooled). "
+        "On ExDark Val (695 images, Table XII-B), zero-shot COCO YOLOv8n mAP@0.5 drops for all LOL-trained models incl. "
         "Retinexformer (40.16%); 15-epoch ExDark fine-tuning narrows <i>L_RST+ExpGate</i> to <b>64.27%</b> vs. 64.91% raw (-0.64%). "
-        "Lower Retinexformer BRISQUE reflects smoother textures and blown-out regions (19/128 negative scores, min -43.06; 37/128 &gt;20% clipped vs. 0/128 for <i>DCDM+ISP</i>, max 3.5%). "
+        "Lower Retinexformer BRISQUE reflects smoother textures and blown-out regions (19/128 negative scores, min -43.06; 37/128 &gt;20% clipped vs. 0/128 for <i>DCDM+ISP</i>, max 3.5%, 7/128 negative, min -6.04). "
         "Pooled <i>N</i>=128 paired Wilcoxon tests confirm <i>DCDM+ISP</i> beats Retinexformer on CLIP-IQA (108/128, <i>p</i>=5.1×10<sup>-16</sup>) and &gt;99% clipping (0.08% vs. 15.21%, 127/128, <i>p</i>=1.4×10<sup>-22</sup>); as a sensitivity check across the 60 non-solarized scenes, it beats both BRISQUE (17.81 vs. 18.08) and CLIP-IQA (0.6710 vs. 0.5947), and beats Raw on all three metrics (<i>p</i>≤4.1×10<sup>-3</sup>). "
         "Table XI and Fig. 16 profile 600×400 efficiency (<i>thop</i>); Fig. 15 illustrates the companion Streamlit deployment pipeline (RL/IBP 4× upscaling + ISP dispatch, scoped separately from restoration metrics).",
     ],
@@ -226,9 +226,9 @@ SECTIONS: dict[str, list[str]] = {
         "showing raw-skip gating carries most structural regularization while quadratic curves add a subtle perceptual boost. Even "
         "so, a 32.55M network remains difficult to justify against lightweight Transformers such as Retinexformer (1.61M).",
         "<i>VII. Limitations</i>",
-        "Six explicit limitations bound our claims: (1) <i>eval15</i>-monitored cloud <i>L_RST</i> (23.85 dB; <i>DCDM</i> 24.02 dB) is exploratory rather than clean zero-leakage testing, and trails MacNet (25.87 dB) by 1.85 dB and 150k-iter Retinexformer (25.16 dB) by 1.14 dB (a 3-seed 20K histogram exposure calibrator, <i>HK-EC</i>, gave only +0.010 dB, <i>p</i>=0.29 on <i>LOL-v2 Syn</i>); (2) GT-deduped <i>LOL-v2 Real</i> (94) retains overlapping inputs—use strict-14 (26.35 dB) for unbiased transfer; (3) the 130-epoch <i>Clean D</i> run predates Phase-2 fixes, and individual single-term Phase-2 ablations remain future work; (4) 40-epoch baselines used short schedules vs. distilled <i>L_MIR</i>; (5) <i>eval15</i> Wilcoxon tests (e.g., <i>p</i>=0.042, 0.0365) are unadjusted one-sided exploratory checks; and (6) long-schedule runs use seed 42, while ExDark detection remains -0.64% below raw.",
+        "Six explicit limitations bound our claims: (1) <i>eval15</i>-monitored cloud <i>L_RST</i> (23.85 dB; oracle <i>DCDM</i> 24.02 dB) is exploratory rather than clean zero-leakage testing, and trails MacNet (25.87 dB) by 2.02/1.85 dB and 150k-iter Retinexformer (25.16 dB) by 1.31/1.14 dB (a 3-seed 20K histogram exposure calibrator, <i>HK-EC</i>, gave only +0.010 dB, <i>p</i>=0.29 on <i>LOL-v2 Syn</i>); (2) GT-deduped <i>LOL-v2 Real</i> (94) retains overlapping inputs—use strict-14 (26.35 dB) for unbiased transfer; (3) the 130-epoch <i>Clean D</i> run predates CF fixes, and individual single-term CF ablations remain future work; (4) 40-epoch baselines used short schedules vs. distilled <i>L_MIR</i>; (5) <i>eval15</i> Wilcoxon tests (e.g., <i>p</i>=0.042, 0.0365) are unadjusted one-sided exploratory checks; and (6) long-schedule runs use seed 42, while ExDark detection remains -0.64% below raw.",
         "<i>VIII. Conclusion</i>",
-        "We diagnosed illumination-map and fusion-gate collapse in HybridMIRNet, introduced a Collapse-Fix objective expanding <i>L</i> std 0.0011→0.0644 (while transparently reporting that <i>L_gdiv</i> induces near-binary gate saturation in <i>CF_Full</i>/<i>L_RST</i> vs. soft gates in <i>L_MIR</i>), distilled the pre-fix <i>Clean D</i> teacher 5.9×–11.3× smaller into <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M), and achieved strong zero-leakage <i>LOL-v2 Synthetic</i> fidelity (26.17 dB single-pass; 26.20 dB / 0.9436 SSIM 8× TTA; 29.80 dB GT-mean EMA) alongside unpaired perceptual/clipping gains over Retinexformer (<i>p</i>≤5.1×10<sup>-16</sup>).",
+        "We diagnosed illumination-map and fusion-gate collapse in HybridMIRNet, introduced a Collapse-Fix objective expanding pooled <i>L</i> std 0.0011→0.0644 (4.8× per-image spatial std; while transparently reporting that <i>L_gdiv</i> induces near-binary gate saturation in <i>CF_Full</i>/<i>L_RST</i> vs. soft gates in <i>L_MIR</i>), distilled the pre-fix <i>Clean D</i> teacher 5.9×–11.3× smaller into <i>L_MIR</i> (5.48M) and <i>L_RST</i> (2.89M), and achieved strong zero-leakage <i>LOL-v2 Synthetic</i> fidelity (26.17 dB 4× flip TTA; 26.20 dB / 0.9436 SSIM 8× TTA; 29.80 dB GT-mean EMA) alongside unpaired perceptual/clipping gains over Retinexformer (<i>p</i>≤5.1×10<sup>-16</sup>).",
         "<b>ACKNOWLEDGMENT</b><br/>Computing facilities were provided by the CSE Department, IIIT Sonepat, Haryana. Automated editing "
         "and formatting tools assisted manuscript drafting and PDF typesetting; all PyTorch code, training runs, control experiments, "
         "and benchmark evaluations were authored and verified by the authors.",
@@ -279,9 +279,8 @@ FIG_CAPTIONS: dict[str, str] = {
         "Clean B (106) sits closer than Clean D (122) to GT (98) on 748."
     ),
     "Fig12": (
-        "Fig. 12. Collapse-Fix (CF) illumination <i>L</i>(<i>x</i>) and fusion gate <i>W<sub>s</sub></i> diagnostics before vs. after Retinex "
-        "supervision, SNR prior, and gate-diversity regularization: <i>L</i> std rises 0.0011→0.0644; "
-        "note <i>L_gdiv</i> drives <i>W<sub>s</sub></i> toward near-binary routing (95.5%–97.6% <i>max</i>&gt;0.95, <i>H</i>=0.014–0.025)."
+        "Fig. 12. Collapse-Fix (CF) illumination <i>L</i>(<i>x</i>) and fusion gate <i>W<sub>s</sub></i> diagnostics (40-epoch <i>p1_a</i> vs. CF <i>sRGB</i>): per-image spatial <i>L</i> std rises 0.0098→0.0468 (4.8×; pooled vs. <i>Clean D</i> 130ep: 0.0011→0.0644). "
+        "Note <i>L_gdiv</i> drives <i>W<sub>s</sub></i> toward near-binary routing (95.5%–97.6% <i>max</i>&gt;0.95, <i>H</i>=0.014–0.025; error bars span below zero due to Bernoulli std)."
     ),
     "Fig13": (
         "Fig. 13. Controlled ablations &amp; <i>LOL-v2</i> generalization: (a) PSNR and (b) LPIPS across 15-epoch 3-seed B–G (mean ± std); "
@@ -289,7 +288,7 @@ FIG_CAPTIONS: dict[str, str] = {
     ),
     "Fig14": (
         "Fig. 14. Canonical unpaired showcase (<i>LIME, DICM, MEF, VV</i>): Input, Retinexformer, <i>L_RST</i> Raw, and "
-        "<i>L_RST</i> + Adaptive ISP Finish (Y-tone + Mertens). ISP Finish recovers clean clouds where Retinexformer solarizes <i>MEF/VV</i> skies."
+        "<i>L_RST</i> + ISP v2 (Y-tone + Mertens). ISP v2 recovers clean clouds where Retinexformer solarizes <i>MEF/VV</i> skies."
     ),
     "Fig15": (
         "Fig. 15. Streamlit deployment pipeline: input, single-pass Config D, 4× RL/IBP crisp upscaling, and optical post-processing graph."

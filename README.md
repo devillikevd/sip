@@ -4,12 +4,12 @@
 **Team Members:** Vijendra, Vyom, Gautam  
 **Academic Year:** 2026  
 
-> **Latest Verified Results (`21 Dec 2026` — see [REPORT.md](REPORT.md) & [Paper_2.pdf](Paper_2.pdf)):**
-> - **Collapse Fix (Phase 2):** Retinex `L` supervision, illumination-guided attention, spatial SNR priors, and gate-diversity regularization (`L` spatial std **4.8×**, `W_s` spatial std **~35×**, `val35` LPIPS `0.1761 → 0.1589`).
-> - **Compression & Scaling (`L_MIR` 5.48M & `L_RST` 2.89M):** `11.3×` fewer params and `11.9×` fewer GMACs than 32.56M HybridMIRNet. Under identical 40ep 450-pair budgets, 3-seed `L_MIR` (`22.63 val35 / 21.00 eval15`) beats `Retinexformer` (`21.68 / 20.34`) and `SNR-Net` (`21.07 / 19.60`).
-> - **Zero-Cost Decoupled Cross-Domain Merging (`DCDM`, `scripts/eval_dcdm.py`):** Freezing Stage-1 real-camera `illumination.*` while merging Stage-2 Restormer `backbone.*` / `fusion` / `refinement` with synthetic `LOL-v2 Syn384` yields **`24.02 dB / 0.8529 SSIM / 0.1124–0.1153 LPIPS / 9.90 ΔE76`** (`26.02` strict14, `27.29` GT-mean) on `eval15` (`DCDM_SynRaw`), and **`0.0791 LPIPS / 30.51 dB`** (`strict14`: `0.1190 LPIPS`) on MD5-deduplicated `LOL-v2 Real` (`DCDM_BFR_0.08`, default in `app.py`).
-> - **`LOL-v2` Benchmarks:** `Full600 Soup` reaches **`31.64 dB / 32.47 GT / 0.9093 SSIM`** on `LOL-v2 Real` (94 dedup; `26.35` on strictly unseen 14); `Syn384` (zero-leakage `val50`) reaches **`26.20 dB / 0.9436 SSIM / 0.0455 LPIPS`** (**`29.80 GT / 0.9446 SSIM`** with EMA), beating `Retinexformer`, `CWNet`, and `CIDNet-oP`.
-> - **Unpaired 5-Bench (`N=128`) & Live App (`isp_finish.py` + `app.py`):** Zero-training `ISP v2 + Auto 8×8 JPEG Deblock + Edge-Gated Crispness` reaches **`16.86 BRISQUE / 0.6708 CLIP-IQA`** (`Full600`), **`16.38 / 0.6655`** (`DCDM_BFR_0.08`), and **`16.01 / 0.6669`** (`CrossDom λ=0.10 + EdgeCrisp`) vs `Raw_Input` (`17.65 / 0.6484`) and `Retinexformer` (`13.62 / 0.5412`). Fine-tuned `ExDark YOLOv8n` reaches **`64.27%`** vs `64.91%` raw mAP@0.5.
+> **Latest Verified Results (`26 Dec 2026` — see [REPORT.md](REPORT.md) & [Paper_2.pdf](Paper_2.pdf)):**
+> - **Collapse-Fix (CF) Objective:** Retinex `L` supervision, illumination-guided attention, spatial SNR priors, and MI gate diversity (`L` per-image spatial std `0.0098 → 0.0468`, **4.8×** vs `p1_a_40ep`; pooled `val35` pixel std `0.0011 → 0.0644`, **58×** vs `Clean_D_130ep`; `val35` LPIPS `0.1761 → 0.1589`). *Saturation caveat:* `L_gdiv` drives spatial gates to near-binary routing in `CF_Full_40ep` (`95.5% max>0.95`, `H=0.025`) and `L_RST_Full600` (`97.6%`, `H=0.014`), whereas `L_MIR_120ep_EMA` remains soft (`H=1.085`).
+> - **Compression & Scaling (`L_MIR` 5.48M & `L_RST` 2.89M):** `11.3×` fewer params and `11.9×` fewer GMACs than 32.56M HybridMIRNet. Under identical 40ep 450-pair short budgets (note: `L_MIR` includes Clean-D distillation), 3-seed `L_MIR` (`22.63 val35 / 21.00 eval15`) beats `Retinexformer` (`21.68 / 20.34`) and `SNR-Net` (`21.07 / 19.60`; repo default `nframes=5`, `39.12M`).
+> - **Zero-Leakage `LOL-v2 Synthetic` (`val50`-selected):** `L_RST Syn384` reaches **`26.17 dB`** (`4× flip TTA`) / **`26.20 dB / 0.9436 SSIM / 0.0455 LPIPS`** (`8× D4 TTA`; **`29.80 dB GT-mean / 0.9446 SSIM`** EMA), beating `Retinexformer` (`25.67 dB / 0.9287 SSIM`), `CIDNet-oP` (`25.71 dB`), and `HVI-CIDNet` GT-mean (`29.56 dB`).
+> - **Exploratory `LOL-v1` Cloud Scaling & `DCDM` Merge:** `eval15`-monitored `Full600` (`2.89M`) reaches `23.79` (1-pass) / `23.85 dB / 0.8501 SSIM` (`8× TTA`) on `eval15` and **`26.19 dB` (1-pass) / `26.35 dB` (`8× TTA`)** on strictly unseen `LOL-v2 Real` **`strict-14`** (legacy GT-dedup `94` retains overlapping inputs and is overlap-inflated). Oracle-tuned **`DCDM`** (`eval15`-tuned `λ_illum=0`) reaches `24.02 dB` (`SynRaw_Body_0.08`) and `23.92 dB / 0.1118 LPIPS` (`DCDM_SynEMA_BFR_0.08`, default in `app.py`).
+> - **Unpaired 5-Bench (`N=128`) & Live App (`isp_finish.py` + `app.py`):** Macro 5-set mean (image-pooled `N=128` in parentheses): `Full600 + AutoDeblock + EdgeCrisp` **`16.86 / 0.6708`** (`16.96 / 0.6764`), `DCDM_BFR_0.08` **`16.38 / 0.6655`** (`16.49 / 0.6703`), `CrossDom λ=0.10 + EdgeCrisp` **`16.01 / 0.6669`** vs `Raw_Input` (`17.65 / 0.6484`; pooled `18.28 / 0.6443`) and `Retinexformer_LOLv1` (`13.62 / 0.5412`; pooled `14.29 / 0.5580`, with `19/128` negative `BRISQUE` and `37/128` images `>20%` clipped vs `0/128` for `DCDM_ISP`). Fine-tuned `ExDark YOLOv8n` reaches `64.27%` vs `64.91%` raw mAP@0.5 (`-0.64%`).
 
 ---
 
@@ -113,13 +113,14 @@ python train_hybrid.py --config D --train_low data/LOL/our485/low --train_high d
 | EnlightenGAN | IEEE TIP 2021 (Unpaired) | 8.64 M | `17.48` | `0.651` |
 | MIRNet (Paper) | ECCV 2020 (Supervised) | 31.79 M | `24.14` | `0.830` |
 | HybridMIRNet (Config A, 20 epochs) | Curve Branch Only (`eval15`) | 0.074 M | `19.04` | `0.5678` |
-| **HybridMIRNet (Legacy, Config D, 130 epochs)** | **485 train, `eval15` selected** | **32.55 M** | **`22.02`** | **`0.8400`** |
+| HybridMIRNet (Legacy, Config D, 130 epochs) | 485 train, `eval15`-selected (leakage ablation) | 32.55 M | `22.02` | `0.8400` |
 | MIRNet Baseline (Clean B, 130 epochs) | 450 train, `val35` selected (`val35` / `eval15`) | 32.21 M | `22.85` / `21.18` | `0.8772` / `0.8287` |
 | **HybridMIRNet (Clean D, 130 epochs)** | 450 train, `val35` selected (`val35` / `eval15`) | 32.55 M | `22.72` / `21.41` | `0.8837` / `0.8341` |
-| **`L_RST Full600 Soup` (`LOL-v1 → v2R` 94)** | Zero-crop `600×400`, `8× D4 TTA` | **2.89 M** | **`31.64` (`32.47` GT)** | **`0.9093`** |
-| **`L_RST Syn384` (In-Domain, `val50`)** | Zero-leak `384×384`, `8× D4 TTA` | **2.89 M** | **`26.20` (`29.80` GT)** | **`0.9436` (`0.9446` GT)** |
-| **`L_RST DCDM_SynRaw_Body_0.08` (`eval15`)** | Decoupled Real+Syn merge (`0` extra cost) | **2.89 M** | **`24.02` (`27.23` GT)** | **`0.8529`** (`26.02` strict14) |
-| **`L_RST DCDM_BFR_0.08` (`eval15` / `v2R`)** | Default in `app.py` (`0.0791` v2R LPIPS) | **2.89 M** | **`23.92` / `30.51`** | **`0.8523` / `0.9059`** |
+| **`L_RST Syn384` (In-Domain, `val50`, zero-leak)** | `384×384`, `4×TTA` / `8× D4 TTA` | **2.89 M** | **`26.17` / `26.20` (`29.80` GT)** | **`0.9432` / `0.9436` (`0.9446` GT)** |
+| **`L_RST Full600 Ep15` (`LOL-v1 → v2R` `strict-14`)** | Zero input+GT overlap, `1-pass` / `8× D4 TTA` | **2.89 M** | **`26.19` / `26.35` (`31.32` GT)** | **`0.8780` / `0.8852`** |
+| `L_RST Full600` (`eval15`-monitored, exploratory) | Zero-crop `600×400`, `1-pass` / `8× D4 TTA` | 2.89 M | `23.79` / `23.85` (`26.81` GT) | `0.8501` |
+| `DCDM_SynRaw_Body_0.08` (`eval15`, oracle-tuned) | Decoupled Real+Syn merge (`0` extra cost) | 2.89 M | `24.02` (`27.23` GT) | `0.8529` (`26.02` strict14) |
+| `DCDM_SynEMA_BFR_0.08` (`eval15`, default `app.py`) | Oracle-tuned merge (`0.1190` strict14 LPIPS) | 2.89 M | `23.92` (`27.27` GT) | `0.8523` |
 
 Full logs, 3-seed ablations (`B–G`), `D-MEF`, `HK-EC`, `CrossDom`/`DCDM`, `LOL-v2`, `N=128` 5-bench unpaired, and `ExDark` tables are in [`REPORT.md`](REPORT.md) and [`Paper_2.pdf`](Paper_2.pdf) (10 pp, portal-ready). Legacy baseline PDFs (`HybridMIRNet_IEEE_Paper.pdf`, `HybridMIRNet_10page.pdf`) are preserved untouched.
 

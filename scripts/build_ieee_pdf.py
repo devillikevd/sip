@@ -433,7 +433,7 @@ def build_pdf():
                     ["4: Residual head", "75,715", "18.11", "0.99%"],
                     ["Total HybridMIRNet", "32,548,771", "1,834.30", "100%"],
                 ], [1.22 * inch, 0.85 * inch, 0.78 * inch, 0.68 * inch], bold_last_row=True),
-                Paragraph("*Analytical pre-Phase-2 MACs (32.55M); Table XI reports thop.profile across Phase-2 variants (32.56M D: 1,861.6; A: 12.15).", s_tbl_note),
+                Paragraph("*Analytical pre-CF MACs (32.55M); Table XI reports thop.profile across CF-enabled variants (32.56M D: 1,861.6; A: 12.15).", s_tbl_note),
             ]))
         elif idx == 3:
             story.append(eq_box(1))
@@ -494,19 +494,19 @@ def build_pdf():
                 Paragraph(TC["Tab04"], s_tbl_cap),
                 ieee_table([
                     ["Method", "Venue", "Params (M)", "PSNR ↑", "SSIM ↑"],
-                    ["Zero-DCE [5]", "CVPR 20", "0.079", "14.86", "0.559"],
-                    ["Zero-DCE++ [6]", "TPAMI 22", "0.011", "14.86", "0.550"],
-                    ["RetinexNet [14]", "BMVC 18", "0.84", "16.77", "0.560"],
-                    ["EnlightenGAN [17]", "TIP 21", "8.64*", "17.48", "0.651"],
-                    ["KinD [15]", "ACM MM 19", "8.02", "17.65†", "0.775†"],
-                    ["URetinex-Net [16]", "CVPR 22", "0.40", "21.33", "0.835"],
-                    ["Restormer [8]", "CVPR 22", "26.13", "22.37", "0.816"],
-                    ["LLFormer [22]", "AAAI 23", "24.52", "23.65", "0.816"],
-                    ["MIRNet [7]", "ECCV 20", "31.79", "24.14", "0.830"],
-                    ["SNR-Net [21]", "CVPR 22", "4.01", "24.61", "0.842"],
-                    ["HVI-CIDNet [11]", "CVPR 25", "1.88", "24.74", "—"],
-                    ["Retinexformer [23]", "ICCV 23", "1.61", "25.16", "0.845"],
-                    ["MacNet [24]", "TMM 26", "—", "25.87", "0.848"],
+                    ["Zero-DCE [3]", "CVPR 20", "0.079", "14.86", "0.559"],
+                    ["Zero-DCE++ [4]", "TPAMI 22", "0.011", "14.86", "0.550"],
+                    ["RetinexNet [11]", "BMVC 18", "0.84", "16.77", "0.560"],
+                    ["EnlightenGAN [14]", "TIP 21", "8.64*", "17.48", "0.651"],
+                    ["KinD [12]", "ACM MM 19", "8.02", "17.65†", "0.775†"],
+                    ["URetinex-Net [13]", "CVPR 22", "0.40", "21.33", "0.835"],
+                    ["Restormer [6]", "CVPR 22", "26.13", "22.37", "0.816"],
+                    ["LLFormer [24]", "AAAI 23", "24.52", "23.65", "0.816"],
+                    ["MIRNet [5]", "ECCV 20", "31.79", "24.14", "0.830"],
+                    ["SNR-Net [8]", "CVPR 22", "4.01", "24.61", "0.842"],
+                    ["HVI-CIDNet [21]", "CVPR 25", "1.88", "24.74", "—"],
+                    ["Retinexformer [7]", "ICCV 23", "1.61", "25.16", "0.845"],
+                    ["MacNet [25]", "TMM 26", "—", "25.87", "0.848"],
                     ["Clean MIRNet (Ours, val35)", "130ep", "32.21", "21.18", "0.829"],
                     ["Clean HybridMIRNet (Ours)", "Proposed", "32.55", "21.41", "0.834"],
                     ["Clean Hybrid (4× TTA)", "Proposed", "32.55", "21.43", "0.836"],
@@ -514,7 +514,7 @@ def build_pdf():
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
                     ["L_RST (600‡, 1-pass/8×TTA)", "Proposed", "2.89", "23.79/23.85", "0.850"],
                 ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 19], font_size=5.55, vpad=1.15),
-                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 eval15-monitored (exploratory). Oracle-tuned DCDM reported only in Sec. V-D.", s_tbl_note),
+                Paragraph("*[7] lists 114.35M. †[7] lists 20.86/0.790. ‡All-485 600×400 eval15-monitored (exploratory). Oracle-tuned DCDM reported only in Sec. V-D.", s_tbl_note),
             ]))
 
     add_heading(story, "V. RESULTS", s_h1, min_space=75.0)
@@ -611,18 +611,18 @@ def build_pdf():
                 Paragraph("All rows aggregate 3 seeds (42, 123, 456; mean ± std, ddof=1).", s_tbl_note),
             ]))
         elif idx == 8:
-            t8_rows = [["Model (LOL-v1 Trained)", "Real PSNR/SSIM/LPIPS", "Syn PSNR/SSIM/LPIPS"]]
+            t8_rows = [["Model (Train Protocol)", "Real PSNR/SSIM/LPIPS", "Syn PSNR/SSIM/LPIPS"]]
             for tag, lbl in [
-                ("A_20ep", "A (20ep Curve)"),
-                ("B_15ep_s42", "B (15ep s42)"),
-                ("C_15ep_s42", "C (15ep s42)"),
-                ("D_15ep_s42", "D (15ep s42)"),
-                ("E_15ep_s42", "E (15ep s42)"),
-                ("F_15ep_s42", "F (15ep s42)"),
-                ("G_15ep_s42", "G (15ep s42)"),
-                ("B_130ep_clean", "B (130ep Clean)"),
-                ("D_130ep_clean", "D (130ep Clean)"),
-                ("D_130ep_legacy", "D (130ep Legacy)"),
+                ("A_20ep", "A (20ep Curve)§"),
+                ("B_15ep_s42", "B (15ep s42)§"),
+                ("C_15ep_s42", "C (15ep s42)§"),
+                ("D_15ep_s42", "D (15ep s42)§"),
+                ("E_15ep_s42", "E (15ep s42)§"),
+                ("F_15ep_s42", "F (15ep s42)§"),
+                ("G_15ep_s42", "G (15ep s42)§"),
+                ("B_130ep_clean", "B (130ep Clean)§"),
+                ("D_130ep_clean", "D (130ep Clean)§"),
+                ("D_130ep_legacy", "D (130ep Legacy)§"),
             ]:
                 sr = comp[tag]["splits"]["lolv2_real"]["summary"]
                 ss = comp[tag]["splits"]["lolv2_syn"]["summary"]
@@ -631,17 +631,17 @@ def build_pdf():
                     f"{sr['psnr']:.2f} / {sr['ssim']:.3f} / {sr['lpips']:.3f}",
                     f"{ss['psnr']:.2f} / {ss['ssim']:.3f} / {ss['lpips']:.3f}",
                 ])
-            t8_rows.append(["L_MIR (Kaggle 384, dedup 94)", "23.31 / 0.875 / 0.136", "15.18 / 0.709 / 0.289"])
+            t8_rows.append(["L_MIR (Kaggle 384, strict 14)*", "21.34 / 0.835 / 0.193", "15.18 / 0.709 / 0.289"])
             t8_rows.append(["L_RST (LOL1→v2R, strict 14)*", "26.35 / 0.885 / 0.134", "—"])
             t8_rows.append(["L_RST (In-Domain Syn, val50)†", "—", "26.20 / 0.944 / 0.046"])
-            t8_rows.append(["Retinexformer (LOLv2 Official)", "22.94 / 0.840 / 0.171", "25.67 / 0.929 / —"])
+            t8_rows.append(["Retinexformer (LOLv2 Off.)‡", "22.94 / 0.840 / 0.171", "25.67 / 0.929 / 0.059"])
             t8_rows.append(["L_MIR (In-Domain LOL-v2 Train)", "19.82 / 0.818 / 0.229", "22.31 / 0.904 / 0.096"])
             t8_rows.append(["Retinexformer (SameSplit 40ep)", "20.93 / 0.824 / 0.215", "16.48 / 0.772 / 0.251"])
             t8_rows.append(["SNR-Net (SameSplit 40ep)", "19.94 / 0.803 / 0.267", "16.82 / 0.755 / 0.282"])
             story.append(KeepTogether([
                 Paragraph(TC["Tab08"], s_tbl_cap),
-                ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[12, 13], font_size=5.35, vpad=1.05),
-                Paragraph("*Zero input+GT overlap (legacy GT-dedup 94 soup: 31.64 / 0.909 / 0.086, likely overlap-inflated). †8×TTA; 1-pass: 26.17; EMA: 29.80 GT.", s_tbl_note),
+                ieee_table(t8_rows, [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[12, 13], font_size=5.35, vpad=1.02),
+                Paragraph("§Legacy overlapping LOL-v2 Real (100 pairs); strict-14 1-pass: B130 23.97/0.866, D130 20.42/0.844, E40 20.16/0.829, L_MIR120 20.75/0.826, RF_LOL1 24.59/0.846. *Zero overlap (GT-dedup 94: L_MIR 23.31, L_RST 31.64). †8×TTA; 4×TTA: 26.17; EMA: 29.80 GT. ‡Real col. GT-dedup 94 (strict-14: 22.06/0.821/0.205).", s_tbl_note),
             ]))
         elif idx == 10:
             story.append(_EnqueueFloat(t_f14_15, items_f14_15))
@@ -665,10 +665,6 @@ def build_pdf():
                 ], [1.33 * inch, 1.10 * inch, 1.10 * inch], bold_rows=[6], font_size=5.85, vpad=1.35),
             ]))
         elif idx == 13:
-            lime_s = clean["unpaired"]["LIME"]["summary"]
-            dicm_s = clean["unpaired"]["DICM"]["summary"]
-            def _u(s, key, m):
-                return f"{s[key][f'{m}_mean']:.2f}±{s[key][f'{m}_std']:.1f}" if m == "brisque" else f"{s[key][f'{m}_mean']:.3f}±{s[key][f'{m}_std']:.2f}"
             story.append(KeepTogether([
                 Paragraph(TC["Tab10"], s_tbl_cap),
                 ieee_table([
@@ -679,8 +675,9 @@ def build_pdf():
                     ["L_RST-Ep94+EG", "21.1/.717", "21.0/.700", "26.7/.647", "18.0/.706", "17.5/.463", "20.9/.646"],
                     ["L_RST+ISP(v1)", "19.3/.753", "20.0/.715", "24.1/.696", "17.0/.657", "16.3/.466", "19.3/.658"],
                     ["CrossDom+Crisp", "17.6/.736", "17.1/.709", "19.0/.709", "15.5/.683", "10.9/.497", "16.0/.667"],
-                    ["F600+AutoDeblk+Crisp", "19.4/.742", "17.8/.718", "20.4/.712", "14.9/.678", "11.9/.504", "16.9/.671"],
-                ], [0.76 * inch, 0.46 * inch, 0.47 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[5, 6, 7], font_size=5.05, vpad=1.02),
+                    ["DCDM+Deblk+Crisp", "18.9/.733", "17.4/.712", "19.7/.704", "14.6/.682", "11.3/.496", "16.4/.666"],
+                    ["F600+Deblk+Crisp", "19.4/.742", "17.8/.718", "20.4/.712", "14.9/.678", "11.9/.504", "16.9/.671"],
+                ], [0.76 * inch, 0.46 * inch, 0.47 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch, 0.46 * inch], bold_rows=[6, 7, 8], font_size=5.0, vpad=0.92),
             ]))
             story.append(fig_block("Results/phase3_pareto.png", "Fig. 16. Accuracy–efficiency Pareto frontier (PSNR vs. GMACs and Params) across HybridMIRNet variants and literature baselines.", width=COL_W, max_h=1.56 * inch))
             story.append(KeepTogether([
@@ -724,37 +721,37 @@ def build_pdf():
 
     add_heading(story, "REFERENCES", s_h1, min_space=70.0)
     refs = [
-        "[1] Z. Liang, C. Li, S. Zhou, R. Feng, and C. C. Loy, \"Iterative prompt learning for unsupervised backlit image enhancement,\" in <i>Proc. CVPR</i>, 2023, pp. 8094–8103.",
-        "[2] Z. Fu, Y. Yang, X. Tu, Y. Huang, X. Ding, and K.-K. Ma, \"Learning a simple low-light image enhancer from paired low-light instances,\" in <i>Proc. CVPR</i>, 2023, pp. 22252–22261.",
-        "[3] E. H. Land, \"The Retinex theory of color vision,\" <i>Sci. Am.</i>, vol. 237, no. 6, pp. 108–129, 1977.",
-        "[4] X. Guo, Y. Li, and H. Ling, \"LIME: Low-light image enhancement via illumination map estimation,\" <i>IEEE Trans. Image Process.</i>, vol. 26, no. 2, pp. 982–993, 2017.",
-        "[5] C. Guo et al., \"Zero-reference deep curve estimation for low-light image enhancement,\" in <i>Proc. CVPR</i>, 2020, pp. 1780–1789.",
-        "[6] C. Li, C. Guo, and C. C. Loy, \"Learning to enhance low-light image via zero-reference deep curve estimation,\" <i>IEEE TPAMI</i>, vol. 44, no. 8, pp. 4225–4238, 2022.",
-        "[7] S. W. Zamir et al., \"Learning enriched features for real image restoration and enhancement,\" in <i>Proc. ECCV</i>, 2020, pp. 492–511.",
-        "[8] S. W. Zamir et al., \"Restormer: Efficient Transformer for high-resolution image restoration,\" in <i>Proc. CVPR</i>, 2022, pp. 5728–5739.",
-        "[9] W. Wang, H. Yang, J. Fu, and J. Liu, \"Zero-reference low-light enhancement via physical quadruple priors,\" in <i>Proc. CVPR</i>, 2024, pp. 26057–26066.",
-        "[10] J. Hou, Z. Zhu, J. Hou, H. Liu, H. Zeng, and H. Yuan, \"Global structure-aware diffusion process for low-light image enhancement,\" in <i>Proc. NeurIPS</i>, 2023.",
-        "[11] Q. Yan et al., \"HVI: A new color space for low-light image enhancement,\" in <i>Proc. CVPR</i>, 2025.",
-        "[12] J. Wang, K. C. K. Chan, and C. C. Loy, \"Exploring CLIP for assessing the look and feel of images,\" in <i>Proc. AAAI</i>, 2023, pp. 2555–2563.",
-        "[13] S. Yang, M. Ding, Y. Wu, Z. Li, and J. Zhang, \"Implicit neural representation for cooperative low-light image enhancement,\" in <i>Proc. ICCV</i>, 2023, pp. 12918–12927.",
-        "[14] C. Wei et al., \"Deep Retinex decomposition for low-light enhancement,\" in <i>Proc. BMVC</i>, 2018.",
-        "[15] Y. Zhang, J. Zhang, and X. Guo, \"Kindling the darkness: A practical low-light image enhancer,\" in <i>Proc. ACM MM</i>, 2019, pp. 1632–1640.",
-        "[16] W. Wu et al., \"URetinex-Net: Retinex-based deep unfolding network for low-light image enhancement,\" in <i>Proc. CVPR</i>, 2022, pp. 5901–5910.",
-        "[17] Y. Jiang et al., \"EnlightenGAN: Deep light enhancement without paired supervision,\" <i>IEEE TIP</i>, vol. 30, pp. 2340–2349, 2021.",
-        "[18] L. Ma et al., \"Toward fast, flexible, and robust low-light image enhancement,\" in <i>Proc. CVPR</i>, 2022, pp. 5637–5646.",
-        "[19] S. W. Zamir et al., \"Learning enriched features for fast image restoration and enhancement,\" <i>IEEE TPAMI</i>, vol. 45, no. 2, pp. 1934–1948, 2023.",
-        "[20] Z. Wang et al., \"Uformer: A general U-shaped Transformer for image restoration,\" in <i>Proc. CVPR</i>, 2022, pp. 17683–17693.",
-        "[21] X. Xu et al., \"SNR-aware low-light image enhancement,\" in <i>Proc. CVPR</i>, 2022, pp. 17714–17724.",
-        "[22] T. Wang et al., \"Ultra-high-definition low-light image enhancement: A benchmark and Transformer-based method,\" in <i>Proc. AAAI</i>, 2023, pp. 2654–2662.",
-        "[23] Y. Cai et al., \"Retinexformer: One-stage Retinex-based Transformer for low-light image enhancement,\" in <i>Proc. ICCV</i>, 2023, pp. 12504–12513.",
-        "[24] P.-G. Jing et al., \"MacNet: Multi-scale alternating compensation network with illumination smoothness for low-light image enhancement,\" <i>IEEE Trans. Multimedia</i>, vol. 28, pp. 13031–13042, 2026.",
-        "[25] Z. Wang et al., \"Image quality assessment: From error visibility to structural similarity,\" <i>IEEE TIP</i>, vol. 13, no. 4, pp. 600–612, 2004.",
-        "[26] R. Zhang et al., \"The unreasonable effectiveness of deep features as a perceptual metric,\" in <i>Proc. CVPR</i>, 2018, pp. 586–595.",
-        "[27] A. Mittal, A. K. Moorthy, and A. C. Bovik, \"No-reference image quality assessment in the spatial domain,\" <i>IEEE TIP</i>, vol. 21, no. 12, pp. 4695–4708, 2012.",
-        "[28] C. Lee, C. Lee, and C.-S. Kim, \"Contrast enhancement based on layered difference representation of 2D histograms,\" <i>IEEE TIP</i>, vol. 22, no. 12, pp. 5372–5384, 2013.",
-        "[29] S. Wang, J. Zheng, H.-M. Hu, and B. Li, \"Naturalness preserved enhancement algorithm for non-uniform illumination images,\" <i>IEEE TIP</i>, vol. 22, no. 9, pp. 3538–3548, 2013.",
-        "[30] K. Ma, K. Zeng, and Z. Wang, \"Perceptual quality assessment for multi-exposure image fusion,\" <i>IEEE TIP</i>, vol. 24, no. 11, pp. 3345–3356, 2015.",
-        "[31] V. Vonikakis, \"Busting image enhancement and tone-mapping algorithms: A collection of the most challenging cases,\" Dataset, 2022.",
+        "[1] E. H. Land, \"The Retinex theory of color vision,\" <i>Sci. Am.</i>, vol. 237, no. 6, pp. 108–129, 1977.",
+        "[2] X. Guo, Y. Li, and H. Ling, \"LIME: Low-light image enhancement via illumination map estimation,\" <i>IEEE Trans. Image Process.</i>, vol. 26, no. 2, pp. 982–993, 2017.",
+        "[3] C. Guo et al., \"Zero-reference deep curve estimation for low-light image enhancement,\" in <i>Proc. CVPR</i>, 2020, pp. 1780–1789.",
+        "[4] C. Li, C. Guo, and C. C. Loy, \"Learning to enhance low-light image via zero-reference deep curve estimation,\" <i>IEEE TPAMI</i>, vol. 44, no. 8, pp. 4225–4238, 2022.",
+        "[5] S. W. Zamir et al., \"Learning enriched features for real image restoration and enhancement,\" in <i>Proc. ECCV</i>, 2020, pp. 492–511.",
+        "[6] S. W. Zamir et al., \"Restormer: Efficient Transformer for high-resolution image restoration,\" in <i>Proc. CVPR</i>, 2022, pp. 5728–5739.",
+        "[7] Y. Cai et al., \"Retinexformer: One-stage Retinex-based Transformer for low-light image enhancement,\" in <i>Proc. ICCV</i>, 2023, pp. 12504–12513.",
+        "[8] X. Xu et al., \"SNR-aware low-light image enhancement,\" in <i>Proc. CVPR</i>, 2022, pp. 17714–17724.",
+        "[9] J. Wang, K. C. K. Chan, and C. C. Loy, \"Exploring CLIP for assessing the look and feel of images,\" in <i>Proc. AAAI</i>, 2023, pp. 2555–2563.",
+        "[10] A. Mittal, A. K. Moorthy, and A. C. Bovik, \"No-reference image quality assessment in the spatial domain,\" <i>IEEE TIP</i>, vol. 21, no. 12, pp. 4695–4708, 2012.",
+        "[11] C. Wei et al., \"Deep Retinex decomposition for low-light enhancement,\" in <i>Proc. BMVC</i>, 2018.",
+        "[12] Y. Zhang, J. Zhang, and X. Guo, \"Kindling the darkness: A practical low-light image enhancer,\" in <i>Proc. ACM MM</i>, 2019, pp. 1632–1640.",
+        "[13] W. Wu et al., \"URetinex-Net: Retinex-based deep unfolding network for low-light image enhancement,\" in <i>Proc. CVPR</i>, 2022, pp. 5901–5910.",
+        "[14] Y. Jiang et al., \"EnlightenGAN: Deep light enhancement without paired supervision,\" <i>IEEE TIP</i>, vol. 30, pp. 2340–2349, 2021.",
+        "[15] L. Ma et al., \"Toward fast, flexible, and robust low-light image enhancement,\" in <i>Proc. CVPR</i>, 2022, pp. 5637–5646.",
+        "[16] Z. Fu, Y. Yang, X. Tu, Y. Huang, X. Ding, and K.-K. Ma, \"Learning a simple low-light image enhancer from paired low-light instances,\" in <i>Proc. CVPR</i>, 2023, pp. 22252–22261.",
+        "[17] Z. Liang, C. Li, S. Zhou, R. Feng, and C. C. Loy, \"Iterative prompt learning for unsupervised backlit image enhancement,\" in <i>Proc. CVPR</i>, 2023, pp. 8094–8103.",
+        "[18] S. Yang, M. Ding, Y. Wu, Z. Li, and J. Zhang, \"Implicit neural representation for cooperative low-light image enhancement,\" in <i>Proc. ICCV</i>, 2023, pp. 12918–12927.",
+        "[19] W. Wang, H. Yang, J. Fu, and J. Liu, \"Zero-reference low-light enhancement via physical quadruple priors,\" in <i>Proc. CVPR</i>, 2024, pp. 26057–26066.",
+        "[20] J. Hou, Z. Zhu, J. Hou, H. Liu, H. Zeng, and H. Yuan, \"Global structure-aware diffusion process for low-light image enhancement,\" in <i>Proc. NeurIPS</i>, 2023.",
+        "[21] Q. Yan et al., \"HVI: A new color space for low-light image enhancement,\" in <i>Proc. CVPR</i>, 2025.",
+        "[22] S. W. Zamir et al., \"Learning enriched features for fast image restoration and enhancement,\" <i>IEEE TPAMI</i>, vol. 45, no. 2, pp. 1934–1948, 2023.",
+        "[23] Z. Wang et al., \"Uformer: A general U-shaped Transformer for image restoration,\" in <i>Proc. CVPR</i>, 2022, pp. 17683–17693.",
+        "[24] T. Wang et al., \"Ultra-high-definition low-light image enhancement: A benchmark and Transformer-based method,\" in <i>Proc. AAAI</i>, 2023, pp. 2654–2662.",
+        "[25] P.-G. Jing et al., \"MacNet: Multi-scale alternating compensation network with illumination smoothness for low-light image enhancement,\" <i>IEEE Trans. Multimedia</i>, vol. 28, pp. 13031–13042, 2026.",
+        "[26] Z. Wang et al., \"Image quality assessment: From error visibility to structural similarity,\" <i>IEEE TIP</i>, vol. 13, no. 4, pp. 600–612, 2004.",
+        "[27] C. Lee, C. Lee, and C.-S. Kim, \"Contrast enhancement based on layered difference representation of 2D histograms,\" <i>IEEE TIP</i>, vol. 22, no. 12, pp. 5372–5384, 2013.",
+        "[28] S. Wang, J. Zheng, H.-M. Hu, and B. Li, \"Naturalness preserved enhancement algorithm for non-uniform illumination images,\" <i>IEEE TIP</i>, vol. 22, no. 9, pp. 3538–3548, 2013.",
+        "[29] K. Ma, K. Zeng, and Z. Wang, \"Perceptual quality assessment for multi-exposure image fusion,\" <i>IEEE TIP</i>, vol. 24, no. 11, pp. 3345–3356, 2015.",
+        "[30] V. Vonikakis, \"Busting image enhancement and tone-mapping algorithms: A collection of the most challenging cases,\" Dataset, 2022.",
+        "[31] R. Zhang et al., \"The unreasonable effectiveness of deep features as a perceptual metric,\" in <i>Proc. CVPR</i>, 2018, pp. 586–595.",
     ]
     for r in refs:
         story.append(Paragraph(r, s_ref))
