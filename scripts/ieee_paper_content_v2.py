@@ -26,7 +26,7 @@ SECTIONS: dict[str, list[str]] = {
         "MIRNet, we distill the full model into lightweight <i>L_MIR</i> (5.48M, 5.9× fewer parameters) and Restormer-hybrid "
         "<i>L_RST</i> (2.89M, 11.3× fewer parameters, 11.9× fewer GMACs). Under strict zero-leakage selection, <i>L_MIR</i> reaches "
         "22.91 dB on <i>val35</i> (surpassing 32.55M HybridMIRNet at 22.72 dB) and 23.31 dB after 384×384 refinement, while <i>L_RST</i> "
-        "(256→600 zero-crop, 8× TTA) achieves <b>23.85 dB / 0.8501 SSIM / 0.1282 LPIPS</b> on <i>eval15</i> (EMA: 0.1248 LPIPS / 26.95 GT; <i>DCDM</i> merge: <b>23.99 dB / 0.8533 SSIM / 0.1138 LPIPS / 9.92 ΔE<sub>76</sub></b>), "
+        "(256→600 zero-crop, 8× TTA) achieves <b>23.85 dB / 0.8501 SSIM / 0.1282 LPIPS</b> on <i>eval15</i> (EMA: 0.1248 LPIPS / 26.95 GT; <i>DCDM</i> merge: <b>24.02 dB / 0.8529 SSIM / 0.1124–0.1153 LPIPS / 9.90 ΔE<sub>76</sub></b>), "
         "<b>31.64 dB / 0.9093 SSIM / 0.0863 LPIPS</b> on MD5-deduplicated <i>LOL-v2 Real</i> (soup; 32.47 dB GT-mean; 26.35 dB on "
         "strictly unseen pairs, beating HVI-CIDNet and Retinexformer_LOLv2Real), and <b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> "
         "on unseen <i>LOL-v2 Synthetic</i> (29.80 dB GT-mean / 0.9446 SSIM with EMA, surpassing Retinexformer and CVPR 2025 CIDNet-oP/HVI-CIDNet). Under an identical 40-epoch 450-image split, 3-seed <i>L_MIR</i> (22.63 dB <i>val35</i>; 21.00 dB <i>eval15</i>) "
@@ -215,7 +215,7 @@ SECTIONS: dict[str, list[str]] = {
         "<b>26.20 dB / 0.9436 SSIM / 0.0455 LPIPS</b> (single-pass: 26.17 dB; Ep 80 EMA: <b>29.80 dB GT-mean / 0.9446 SSIM / 0.0449 LPIPS</b>), beating Retinexformer_LOLv2Syn (25.67 / 29.03 dB, 0.9287 SSIM), CIDNet-oP (25.71 dB, 0.942 SSIM), and HVI-CIDNet GT-mean (29.56 dB). "
         "Table VIII separates transfer (<i>LOL-v1</i>→<i>LOL-v2 Real</i>) and in-domain (<i>LOL-v2 Syn</i>) rows explicitly. "
         "Freezing Stage-1 <i>illumination</i> (<i>DCDM</i>) beats uniform merging across <i>λ</i>∈[0.05,0.25] (+0.40 dB <i>eval15</i>, +0.78 dB strict 14 at <i>λ</i>=0.25): "
-        "<i>DCDM_Raw_Body</i> (0.10) hits <b>23.99 dB / 0.8533 / 0.1138 / 9.92 ΔE<sub>76</sub></b> (27.27 GT), while <i>DCDM_BFR</i> (0.08) sets <b>0.0791 LPIPS</b> on <i>v2R</i> (94) and 0.1190 on strict 14 (uniform <i>λ</i>=0.10: 0.1088 / 27.54 GT).",
+        "<i>DCDM_SynRaw</i> (0.08) hits <b>24.02 dB / 0.8529 / 9.95 ΔE<sub>76</sub></b> (26.02 strict 14; Body 0.10: 24.00 / 0.8534 / 9.90 ΔE<sub>76</sub>), while <i>DCDM_BFR</i> (0.08) sets <b>0.0791 LPIPS</b> on <i>v2R</i> (94) and 0.1190 on strict 14 (uniform <i>λ</i>=0.10: 0.1088 / 27.54 GT).",
         "<i>E. Luminance Histograms, Training Stages, and Internal Map Diagnostics</i>",
         "On scene 23 (Fig. 10), Clean Config D yields visibly lower BT.601 luminance error than A–C. Histogram peaks (Fig. 11) "
         "favor clean supervised refinement: on scene 55, Clean B (177) and Clean D (169) stay closer to reference (205) than C (145) "
@@ -264,7 +264,7 @@ SECTIONS: dict[str, list[str]] = {
         "We identified and eliminated illumination-map and fusion-gate collapse in HybridMIRNet through supervised lighting targets, "
         "illumination-conditioned attention, SNR-weighted fusion, and gate-diversity penalties, expanding <i>L</i> spatial std 4.8× and "
         "<i>W<sub>s</sub></i> spatial std ~35×. Distilling into 5.48M <i>L_MIR</i> and 2.89M <i>L_RST</i> cuts parameters 5.9×–11.3× "
-        "while achieving 23.99 dB / 0.8533 SSIM on <i>eval15</i> (<i>DCDM_BFR</i>: 0.0791 <i>v2R</i> LPIPS), 31.64 dB on <i>LOL-v2 Real</i>, "
+        "while achieving 24.02 dB / 0.8529 SSIM on <i>eval15</i> (<i>DCDM_BFR</i>: 0.0791 <i>v2R</i> LPIPS), 31.64 dB on <i>LOL-v2 Real</i>, "
         "and 26.20 dB / 0.9436 SSIM on <i>LOL-v2 Synthetic</i> (Ep 80 EMA: 29.80 dB GT-mean), surpassing Retinexformer and SNR-Net under matched 40-epoch budgets, "
         "while <i>ExpGate</i> and ExDark fine-tuning restore unpaired naturalness and downstream detection.",
         "<b>ACKNOWLEDGMENT</b><br/>Computing facilities were provided by the CSE Department, IIIT Sonepat, Haryana. Automated editing "

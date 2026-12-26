@@ -512,9 +512,9 @@ def build_pdf():
                     ["L_MIR (Ours, 120ep EMA)", "Proposed", "5.48", "20.85", "0.824"],
                     ["L_MIR (Ours, All-485 60ep)", "Proposed", "5.48", "21.14", "0.817"],
                     ["L_RST (600‡, 1-pass/8×TTA)", "Proposed", "2.89", "23.79/23.85", "0.850"],
-                    ["L_RST DCDM (Body 0.10)§", "Proposed", "2.89", "23.99/27.27G", "0.853"],
+                    ["L_RST DCDM (Body 0.08)§", "Proposed", "2.89", "24.02/27.23G", "0.853"],
                 ], [1.26 * inch, 0.56 * inch, 0.50 * inch, 0.69 * inch, 0.52 * inch], bold_rows=[15, 19, 20], font_size=5.50, vpad=1.12),
-                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 monitored eval15. G: GT-mean. §Illum frozen real: 0.114 LPIPS, 9.92 ΔE76 (BFR 0.08: 0.112 / 0.079 v2R).", s_tbl_note),
+                Paragraph("*[23] lists 114.35M. †[23] lists 20.86/0.790. ‡All-485 600×400 monitored eval15. G: GT-mean. §Illum frozen real: 26.02 strict14, 9.95 ΔE76 (BFR 0.08: 24.02 / 0.112 LPIPS).", s_tbl_note),
             ]))
 
     add_heading(story, "V. RESULTS", s_h1, min_space=75.0)
